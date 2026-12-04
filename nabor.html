@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hledáme cold callery — Nexivo</title>
-  <meta name="description" content="Nexivo hledá cold callery na dlouhodobou spolupráci. Voláš firmám, nabízíš AI agenty. Vyplnění zabere cca 3 minuty.">
+  <meta name="description" content="Nexivo hledá cold callery na dlouhodobou spolupráci. Voláte firmám, nabízíte AI agenty. Vyplnění zabere cca 3 minuty.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://nexivoai.cz/nabor">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nexivoai.cz/nabor">
   <meta property="og:title" content="Hledáme cold callery na dlouhodobou spolupráci — Nexivo">
-  <meta property="og:description" content="Nemusíš být nejlepší caller na světě. Musíš se ale nebát zvednout telefon — každý den.">
+  <meta property="og:description" content="Nemusíte být nejlepší caller na světě. Musíte se ale nebát zvednout telefon — každý den.">
   <meta property="og:image" content="https://nexivoai.cz/brand/og-image.png?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -298,23 +298,23 @@
       var STORE_KEY = "nexivo-nabor-v1";
 
       var STEPS = [
-        { id: "jmeno", type: "text", q: "Jak se jmenuješ?", placeholder: "Jméno a příjmení", autocomplete: "name", min: 3, err: "Napiš prosím jméno a příjmení." },
-        { id: "callu_tydne", type: "choice", q: "Kolik cold callů aktuálně děláš týdně?", options: ["Nedělám cold cally", "Do 10", "10–30", "40+"] },
-        { id: "callu_denne", type: "choice", q: "Kolik cold callů jsi ochotný/á udělat KAŽDÝ DEN?", hint: "Každý den. Ne jednou za týden, když se ti chce.", hintAccent: true, options: ["Do 20", "20–40", "40–60", "60–100", "100+"] },
-        { id: "cas_denne", type: "choice", q: "Kolik času denně tomu reálně můžeš věnovat?", options: ["Méně než 1 hodinu", "1–2 hodiny", "2–4 hodiny", "4+ hodin / full-time"] },
-        { id: "pracovni_doba", type: "choice", q: "Můžeš volat v pracovní dny mezi 9:00 a 17:00?", hint: "Voláme firmám — majitelům a jednatelům.", options: ["Ano, kdykoliv", "Jen část dne", "Spíš ne"] },
-        { id: "zkusenost", type: "choice", q: "Jakou máš zkušenost s cold callingem nebo prodejem?", options: ["Žádnou — ale chci se to naučit", "Méně než 3 měsíce", "3–12 měsíců", "1 rok+"], more: { id: "zkusenost_detail", placeholder: "Řekni víc (kde, co jsi prodával/a) — nepovinné" } },
-        { id: "commitment", type: "scale", q: "Na škále 1–10: jak moc jsi odhodlaný/á se v cold callingu posunout?" },
-        { id: "delka_spoluprace", type: "choice", q: "Na jak dlouho vidíš naši spolupráci?", hint: "Nehledáme nikoho na měsíc. Hledáme lidi, kteří to s námi chtějí dělat dlouhodobě.", options: ["1–3 měsíce", "3–6 měsíců", "6–12 měsíců", "Rok a víc"] },
-        { id: "status", type: "choice", q: "Co aktuálně děláš?", options: ["Studuji", "Pracuji na plný úvazek", "Pracuji na částečný úvazek", "Podnikám / OSVČ", "Hledám práci"] },
-        { id: "proc", type: "textarea", q: "Proč chceš dělat cold calling? Co tě na tom láká?", placeholder: "Pár vět stačí.", min: 10, err: "Napiš prosím aspoň pár slov." },
-        { id: "obavy", type: "textarea", q: "Co tě na cold callingu nejvíc děsí nebo ti nejde?", hint: "Buď upřímný/á, není tu špatná odpověď.", placeholder: "Odmítnutí, nervozita, námitky…", min: 3, err: "Napiš prosím aspoň pár slov." },
-        { id: "odmena", type: "choice", q: "Jaký model odměny ti vyhovuje?", options: ["Čistě provize — víc zavolám, víc vydělám", "Fix + provize", "Hlavně fix"] },
-        { id: "vybaveni", type: "choice", q: "Máš klidné místo na volání, sluchátka s mikrofonem a stabilní internet?", options: ["Ano, všechno", "Něco z toho mi chybí", "Ne"] },
-        { id: "nahravani", type: "choice", q: "Jsi v pohodě s tím, že se hovory nahrávají a dáváme ti k nim zpětnou vazbu?", options: ["Jasně, chci se zlepšovat", "Spíš ano", "Spíš ne"] },
-        { id: "roleplay", type: "choice", q: "Dáš si s námi na prvním hovoru krátký roleplay cold callu?", hint: "Zahrajeme si 3 minuty: ty voláš, my jsme majitel firmy.", options: ["Ano", "Radši ne"] },
-        { id: "nastup", type: "choice", q: "Kdy můžeš začít?", options: ["Hned", "Do 2 týdnů", "Do měsíce", "Později"] },
-        { id: "kontakt", type: "contact", q: "Kam se ti máme ozvat?", hint: "Ozveme se do 48 hodin a domluvíme krátký hovor." }
+        { id: "jmeno", type: "text", q: "Jak se jmenujete?", placeholder: "Jméno a příjmení", autocomplete: "name", min: 3, err: "Napište prosím jméno a příjmení." },
+        { id: "callu_tydne", type: "choice", q: "Kolik cold callů aktuálně děláte týdně?", options: ["Nedělám cold cally", "Do 10", "10–30", "40+"] },
+        { id: "callu_denne", type: "choice", q: "Kolik cold callů jste ochotni udělat KAŽDÝ DEN?", hint: "Každý den. Ne jednou za týden, když se vám chce.", hintAccent: true, options: ["Do 20", "20–40", "40–60", "60–100", "100+"] },
+        { id: "cas_denne", type: "choice", q: "Kolik času denně tomu reálně můžete věnovat?", options: ["Méně než 1 hodinu", "1–2 hodiny", "2–4 hodiny", "4+ hodin / full-time"] },
+        { id: "pracovni_doba", type: "choice", q: "Můžete volat v pracovní dny mezi 9:00 a 17:00?", hint: "Voláme firmám — majitelům a jednatelům.", options: ["Ano, kdykoliv", "Jen část dne", "Spíš ne"] },
+        { id: "zkusenost", type: "choice", q: "Jakou máte zkušenost s cold callingem nebo prodejem?", options: ["Žádnou — ale chci se to naučit", "Méně než 3 měsíce", "3–12 měsíců", "1 rok+"], more: { id: "zkusenost_detail", placeholder: "Řekněte víc (kde, co jste prodával/a) — nepovinné" } },
+        { id: "commitment", type: "scale", q: "Na škále 1–10: jak moc jste odhodlaní se v cold callingu posunout?" },
+        { id: "delka_spoluprace", type: "choice", q: "Na jak dlouho vidíte naši spolupráci?", hint: "Nehledáme nikoho na měsíc. Hledáme lidi, kteří to s námi chtějí dělat dlouhodobě.", options: ["1–3 měsíce", "3–6 měsíců", "6–12 měsíců", "Rok a víc"] },
+        { id: "status", type: "choice", q: "Co aktuálně děláte?", options: ["Studuji", "Pracuji na plný úvazek", "Pracuji na částečný úvazek", "Podnikám / OSVČ", "Hledám práci"] },
+        { id: "proc", type: "textarea", q: "Proč chcete dělat cold calling? Co vás na tom láká?", placeholder: "Pár vět stačí.", min: 10, err: "Napište prosím aspoň pár slov." },
+        { id: "obavy", type: "textarea", q: "Co vás na cold callingu nejvíc děsí nebo vám nejde?", hint: "Buďte upřímní, není tu špatná odpověď.", placeholder: "Odmítnutí, nervozita, námitky…", min: 3, err: "Napište prosím aspoň pár slov." },
+        { id: "odmena", type: "choice", q: "Jaký model odměny vám vyhovuje?", options: ["Čistě provize — víc zavolám, víc vydělám", "Fix + provize", "Hlavně fix"] },
+        { id: "vybaveni", type: "choice", q: "Máte klidné místo na volání, sluchátka s mikrofonem a stabilní internet?", options: ["Ano, všechno", "Něco z toho mi chybí", "Ne"] },
+        { id: "nahravani", type: "choice", q: "Jste v pohodě s tím, že se hovory nahrávají a dáváme vám k nim zpětnou vazbu?", options: ["Jasně, chci se zlepšovat", "Spíš ano", "Spíš ne"] },
+        { id: "roleplay", type: "choice", q: "Dáte si s námi na prvním hovoru krátký roleplay cold callu?", hint: "Zahrajeme si 3 minuty: vy voláte, my jsme majitel firmy.", options: ["Ano", "Radši ne"] },
+        { id: "nastup", type: "choice", q: "Kdy můžete začít?", options: ["Hned", "Do 2 týdnů", "Do měsíce", "Později"] },
+        { id: "kontakt", type: "contact", q: "Kam se vám máme ozvat?", hint: "Ozveme se do 48 hodin a domluvíme krátký hovor." }
       ];
 
       var TOTAL = STEPS.length;
@@ -347,11 +347,11 @@
         return '<section class="step" data-step="intro">' +
           '<span class="eyebrow"><i></i>Nábor · práce na dálku</span>' +
           '<h1 class="hero-title">Hledáme <em>cold callery</em> na dlouhodobou spolupráci</h1>' +
-          '<p class="hero-sub">Nemusíš být nejlepší caller na světě. Musíš se ale <strong>nebát zvednout telefon — každý den.</strong> Vyplnění zabere cca 3 minuty.</p>' +
+          '<p class="hero-sub">Nemusíte být nejlepší caller na světě. Musíte se ale <strong>nebát zvednout telefon — každý den.</strong> Vyplnění zabere cca 3 minuty.</p>' +
           '<ul class="hero-facts">' +
-            '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Voláš firmám a nabízíš AI agenty, kteří jim šetří hodiny práce týdně.</li>' +
+            '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Voláte firmám a nabízíte AI agenty, kteří jim šetří hodiny práce týdně.</li>' +
             '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Odkudkoliv — stačí telefon, sluchátka a klid.</li>' +
-            '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Skript, zaškolení a zpětnou vazbu k hovorům dostaneš od nás.</li>' +
+            '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Skript, zaškolení a zpětnou vazbu k hovorům dostanete od nás.</li>' +
           '</ul>' +
           '<button type="button" class="btn" data-action="start">Jdu do toho' + ARROW + '</button>' +
         '</section>';
@@ -382,19 +382,19 @@
         } else if (s.type === "text") {
           body = '<div class="field"><input class="input" type="text" data-field="' + s.id + '" autocomplete="' + (s.autocomplete || "off") + '" placeholder="' + esc(s.placeholder) + '" value="' + esc(state[s.id] || "") + '" aria-labelledby="q-' + s.id + '"><p class="field__err">' + esc(s.err) + '</p></div>' +
             '<button type="button" class="btn" data-action="next">Pokračovat' + ARROW + '</button>' +
-            '<p class="kbd-hint">nebo stiskni <kbd>Enter</kbd></p>';
+            '<p class="kbd-hint">nebo stiskněte <kbd>Enter</kbd></p>';
         } else if (s.type === "textarea") {
           body = '<div class="field"><textarea class="textarea" data-field="' + s.id + '" rows="5" placeholder="' + esc(s.placeholder || "") + '" aria-labelledby="q-' + s.id + '">' + esc(state[s.id] || "") + '</textarea><p class="field__err">' + esc(s.err) + '</p></div>' +
             '<button type="button" class="btn" data-action="next">Pokračovat' + ARROW + '</button>';
         } else if (s.type === "contact") {
           body =
-            '<div class="field"><label for="f-email">E-mail</label><input class="input" id="f-email" type="email" inputmode="email" autocomplete="email" data-field="email" placeholder="tvuj@email.cz" value="' + esc(state.email || "") + '"><p class="field__err">Zadej prosím platný e-mail.</p></div>' +
-            '<div class="field"><label for="f-tel">Telefon</label><input class="input" id="f-tel" type="tel" inputmode="tel" autocomplete="tel" data-field="telefon" placeholder="+420 777 123 456" value="' + esc(state.telefon || "") + '"><p class="field__err">Zadej prosím telefonní číslo.</p></div>' +
-            '<div class="field"><label for="f-ig">Instagram <small>(nepovinné)</small></label><input class="input" id="f-ig" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-field="instagram" placeholder="@tvuj.instagram" value="' + esc(state.instagram || "") + '"></div>' +
+            '<div class="field"><label for="f-email">E-mail</label><input class="input" id="f-email" type="email" inputmode="email" autocomplete="email" data-field="email" placeholder="vas@email.cz" value="' + esc(state.email || "") + '"><p class="field__err">Zadejte prosím platný e-mail.</p></div>' +
+            '<div class="field"><label for="f-tel">Telefon</label><input class="input" id="f-tel" type="tel" inputmode="tel" autocomplete="tel" data-field="telefon" placeholder="+420 777 123 456" value="' + esc(state.telefon || "") + '"><p class="field__err">Zadejte prosím telefonní číslo.</p></div>' +
+            '<div class="field"><label for="f-ig">Instagram <small>(nepovinné)</small></label><input class="input" id="f-ig" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-field="instagram" placeholder="@vas.instagram" value="' + esc(state.instagram || "") + '"></div>' +
             '<div class="hp" aria-hidden="true"><label>Web <input type="text" data-field="_honey" tabindex="-1" autocomplete="off"></label></div>' +
             '<label class="consent" id="consent"><input type="checkbox" data-field="souhlas"' + (state.souhlas ? " checked" : "") + '><span>Souhlasím se zpracováním osobních údajů za účelem výběrového řízení podle <a href="/gdpr" target="_blank" rel="noopener">zásad ochrany osobních údajů</a>.</span></label>' +
             '<button type="button" class="btn" data-action="submit"><span class="btn__label">Odeslat přihlášku</span>' + ARROW + '</button>' +
-            '<p class="send-err" id="send-err">Odeslání se nepovedlo. Zkus to prosím znovu, nebo napiš na <a href="mailto:roman@nexivoai.cz">roman@nexivoai.cz</a>.</p>';
+            '<p class="send-err" id="send-err">Odeslání se nepovedlo. Zkuste to prosím znovu, nebo napište na <a href="mailto:roman@nexivoai.cz">roman@nexivoai.cz</a>.</p>';
         }
 
         return '<section class="step" data-step="' + s.id + '">' + head + body + '</section>';
@@ -405,13 +405,13 @@
         return '<section class="step done" data-step="done">' +
           '<span class="done__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
           '<h1 class="hero-title">Díky' + (name ? ", " + esc(name) : "") + '. <em>Máme to.</em></h1>' +
-          '<p class="hero-sub">Tvoji přihlášku jsme dostali. Co bude dál:</p>' +
+          '<p class="hero-sub">Vaši přihlášku jsme dostali. Co bude dál:</p>' +
           '<ol class="done__list">' +
             '<li><div>Odpovědi projdeme <span>— do 48 hodin.</span></div></li>' +
             '<li><div>Ozveme se na telefon nebo e-mail <span>a domluvíme 15minutový hovor.</span></div></li>' +
-            '<li><div>Na hovoru krátký roleplay <span>— a když to sedne, začínáš se skriptem a zaškolením.</span></div></li>' +
+            '<li><div>Na hovoru krátký roleplay <span>— a když to sedne, začínáte se skriptem a zaškolením.</span></div></li>' +
           '</ol>' +
-          '<p class="done__links">Mezitím se podívej, co prodáváme: <a href="/">nexivoai.cz</a></p>' +
+          '<p class="done__links">Mezitím se podívejte, co prodáváme: <a href="/">nexivoai.cz</a></p>' +
         '</section>';
       }
 
