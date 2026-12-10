@@ -16,7 +16,30 @@ function agentWord(count) {
   return count === 1 ? "agenta" : "agentů";
 }
 
-function priceFor(count) {
+// Produktové kódy u platby fakturou: místo běžného agenta se fakturuje jiný produkt za vlastní cenu,
+// vždy jeden kus a bez množstevní slevy (počet z formuláře se ignoruje).
+const PRODUCT_CODES = {
+  SOC: { tag: "socialni-site", item: "agenta pro sociální sítě", unitPrice: 34900 }
+};
+
+function parseProductCode(kod) {
+  return PRODUCT_CODES[String(kod || "").trim().toUpperCase()] || null;
+}
+
+function priceFor(count, product) {
+  if (product) {
+    return {
+      count: 1,
+      unitPrice: product.unitPrice,
+      subtotal: product.unitPrice,
+      rate: 0,
+      discount: 0,
+      total: product.unitPrice,
+      product,
+      item: `aktivace ${product.item}`,
+      label: `Aktivace ${product.item}`
+    };
+  }
   const subtotal = UNIT_PRICE * count;
   const rate = discountRate(count);
   const discount = Math.round(subtotal * rate);
@@ -27,6 +50,8 @@ function priceFor(count) {
     rate,
     discount,
     total: subtotal - discount,
+    product: null,
+    item: `aktivace ${count} ${agentWord(count)}`,
     label: `Aktivace ${count} ${agentWord(count)}`
   };
 }
@@ -83,7 +108,8 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Neplatné údaje.", fields: problems });
   }
 
-  const price = priceFor(data.pocet_agentu);
+  const product = data.platba === "faktura" ? parseProductCode(data.kod) : null;
+  const price = priceFor(data.pocet_agentu, product);
   const depositPct = data.platba === "faktura" ? parseDepositCode(data.kod) : null;
   const deposit = depositPct ? depositFor(price, depositPct) : null;
   const result = { ok: true, platba: data.platba };
@@ -160,7 +186,7 @@ function validate(d) {
   if (!d.consent) bad.push("consent");
   if (!Number.isInteger(d.pocet_agentu) || d.pocet_agentu < 1 || d.pocet_agentu > MAX_AGENTS) bad.push("pocet_agentu");
   // Neznámý kód se dřív tiše ignoroval a klient dostal fakturu na plnou cenu bez varování.
-  if (d.kod && d.platba === "faktura" && !parseDepositCode(d.kod)) bad.push("kod");
+  if (d.kod && d.platba === "faktura" && !parseDepositCode(d.kod) && !parseProductCode(d.kod)) bad.push("kod");
   return bad;
 }
 
@@ -245,10 +271,10 @@ async function createInvoice(d, price, subject, deposit) {
       currency: "CZK",
       language: "cz",
       vat_price_mode: "from_total_with_vat",
-      custom_id: `nexivo-aktivace-${d.ico}-${d.pocet_agentu}${deposit ? `-zaloha${deposit.pct}` : ""}`,
+      custom_id: `nexivo-aktivace-${d.ico}-${price.product ? price.product.tag : price.count}${deposit ? `-zaloha${deposit.pct}` : ""}`,
       note: `Jednorázová aktivace účtu Nexivo — ${TYP_LABEL[d.typ]}. Kontakt: ${d.jmeno} ${d.prijmeni}, ${d.email}, ${d.telefon}.` +
         (deposit ? ` Záloha ${deposit.pct} % z celkové ceny ${price.total.toLocaleString("cs-CZ")} Kč.` : ""),
-      tags: deposit ? ["aktivace", "nexivo-ai", "zaloha"] : ["aktivace", "nexivo-ai"],
+      tags: ["aktivace", "nexivo-ai", ...(price.product ? [price.product.tag] : []), ...(deposit ? ["zaloha"] : [])],
       lines: invoiceLines(price, deposit)
     })
   });
@@ -274,7 +300,7 @@ async function createInvoice(d, price, subject, deposit) {
 // sleva. Se zálohovým kódem (nexivoNN) se místo toho vystaví jediná položka na NN %
 // z konečné (už slevněné) ceny, s názvem předsazeným "Záloha za ...".
 function invoiceLines(price, deposit) {
-  const baseName = `${PRODUCT_NAME} — aktivace ${price.count} ${agentWord(price.count)}`;
+  const baseName = `${PRODUCT_NAME} — ${price.item}`;
 
   if (deposit) {
     return [{
@@ -337,7 +363,7 @@ async function sendInvoiceEmail(d, price, invoice, deposit) {
     html: `
       <p>Dobrý den, ${esc(d.jmeno)},</p>
       <p>děkujeme za aktivaci účtu Nexivo. V příloze odkazu najdete ${popis}
-         <strong>${esc(invoice.number)}</strong> za aktivaci ${price.count} ${esc(agentWord(price.count))}
+         <strong>${esc(invoice.number)}</strong> za ${esc(price.item)}
          (${amount.toLocaleString("cs-CZ")} Kč), splatnou ${esc(invoice.due_on || "")}.</p>
       <p><a href="${esc(invoice.public_html_url)}">Zobrazit a zaplatit fakturu</a></p>
       <p>Jakmile platbu zaevidujeme, ozveme se s dalšími kroky k nastavení agentů.</p>
@@ -355,7 +381,7 @@ async function notifyOwner(d, price, result, deposit) {
     ["IČO", d.ico],
     ["Adresa", `${d.ulice}, ${d.psc} ${d.mesto}`],
     ["Typ", TYP_LABEL[d.typ]],
-    ["Počet agentů", `${d.pocet_agentu} — ${price.label}`],
+    ["Počet agentů", price.product ? `${price.label} (kód ${d.kod.toUpperCase()}, počet z formuláře ${d.pocet_agentu} ignorován)` : `${d.pocet_agentu} — ${price.label}`],
     ["Cena před slevou", `${price.subtotal.toLocaleString("cs-CZ")} Kč`],
     ["Sleva", price.discount > 0 ? `${Math.round(price.rate * 100)} % — ${price.discount.toLocaleString("cs-CZ")} Kč` : "—"],
     d.platba === "faktura"
@@ -385,7 +411,7 @@ async function notifyOwner(d, price, result, deposit) {
   return sendEmail({
     to: NOTIFY_EMAIL,
     replyTo: d.email,
-    subject: `Nová aktivace — ${d.firma} (${d.pocet_agentu} agentů, ${d.platba})`,
+    subject: `Nová aktivace — ${d.firma} (${price.product ? price.product.item : `${d.pocet_agentu} agentů`}, ${d.platba})`,
     html
   });
 }

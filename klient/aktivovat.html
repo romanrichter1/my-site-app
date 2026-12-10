@@ -249,6 +249,7 @@
 
     /* ── AGENT PICKER ── */
     .agent-picker { display: flex; flex-direction: column; align-items: center; padding: 12px 0 40px; }
+    .agent-picker[hidden] { display: none; }
     .agent-picker__value {
       font-family: var(--font-display); font-weight: 400; font-size: 104px; line-height: 1;
       letter-spacing: -0.03em; color: var(--ink); font-variation-settings: "opsz" 144;
@@ -407,11 +408,11 @@
     <section class="pane" data-pane="2">
       <div class="pane__head">
         <span class="eyebrow">Poslední krok</span>
-        <h1>Kolik AI agentů potřebujete?</h1>
-        <p>Počet můžete kdykoliv později upravit v klientském portálu.</p>
+        <h1 id="step2-title">Kolik AI agentů potřebujete?</h1>
+        <p id="step2-sub">Počet můžete kdykoliv později upravit v klientském portálu.</p>
       </div>
 
-      <div class="agent-picker">
+      <div class="agent-picker" id="agent-picker">
         <div class="agent-picker__value" id="agent-value">3</div>
         <div class="agent-picker__unit">AI agentů</div>
         <div class="agent-picker__bars" id="agent-bars" role="slider" tabindex="0"
@@ -632,6 +633,20 @@
       label.textContent = form.elements["platba"].value === "faktura" ? "Dokončit aktivaci" : "Pokračovat k platbě";
     }
     document.getElementById("to-step2").addEventListener("click", updateSubmitLabel);
+
+    // Kód SOC = jeden agent pro sociální sítě za vlastní cenu, počet agentů se nevybírá.
+    function isSocialCode() {
+      return form.elements["platba"].value === "faktura" && form.elements["kod"].value.trim().toUpperCase() === "SOC";
+    }
+    document.getElementById("to-step2").addEventListener("click", () => {
+      const social = isSocialCode();
+      document.getElementById("agent-picker").hidden = social;
+      document.getElementById("step2-title").textContent = social ? "AI agent pro sociální sítě" : "Kolik AI agentů potřebujete?";
+      document.getElementById("step2-sub").textContent = social
+        ? "Aktivujete jednoho agenta pro sociální sítě. Fakturu vystavíme po dokončení."
+        : "Počet můžete kdykoliv později upravit v klientském portálu.";
+      if (social) { agentCount = 1; renderAgents(); }
+    });
 
     // ── submit: send data, then redirect to Stripe (karta) or show confirmation (faktura) ──
     form.addEventListener("submit", (e) => {

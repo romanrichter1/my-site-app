@@ -205,7 +205,7 @@ Stripe Payment Links pro kartu musí být nastavené jako opakovaná měsíční
 
 Ochrana: jen POST, kontrola `Origin`, honeypot pole `website`, serverová validace všech polí.
 
-**Kódy (jen u faktury):** `DEPOSIT_CODES` v `api/aktivace.js`, zatím jen `NEXIVO50` = zálohová faktura na 50 % z ceny po slevě (doplatek se fakturuje ručně). Neznámý kód API odmítne (400, pole `kod`), formulář to klientovi řekne. Stripe dostává `client_reference_id = ico-<IČO>-<N>agentu` a `prefilled_email`.
+**Kódy (jen u faktury):** `DEPOSIT_CODES` v `api/aktivace.js`, zatím jen `NEXIVO50` = zálohová faktura na 50 % z ceny po slevě (doplatek se fakturuje ručně). `SOC` = produktový kód (`PRODUCT_CODES`): jedna faktura na agenta pro sociální sítě za 34 900 Kč, vždy 1 kus, bez množstevní slevy; formulář pak skryje výběr počtu agentů. Neznámý kód API odmítne (400, pole `kod`), formulář to klientovi řekne. Stripe dostává `client_reference_id = ico-<IČO>-<N>agentu` a `prefilled_email`.
 
 **Proměnné prostředí ve Vercelu** (nastaveno v Production):
 `FAKTUROID_SLUG`, `FAKTUROID_CLIENT_ID`, `FAKTUROID_CLIENT_SECRET`, `FAKTUROID_USER_AGENT`,
