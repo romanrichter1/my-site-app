@@ -16,14 +16,43 @@ function agentWord(count) {
   return count === 1 ? "agenta" : "agentů";
 }
 
-// Produktové kódy u platby fakturou: místo běžného agenta se fakturuje jiný produkt za vlastní cenu,
-// vždy jeden kus a bez množstevní slevy (počet z formuláře se ignoruje).
+// Produktové kódy: místo běžné aktivace agentů se fakturuje jiný produkt za vlastní cenu, vždy jeden kus
+// a bez množstevní slevy. `payment` = u kterých způsobů platby kód platí.
+//   SOC   — aktivace agenta pro sociální sítě (jen faktura)
+//   START — startovací poplatek pro klienty, kteří platí agenty měsíčně nebo nemají na celou aktivaci;
+//           u karty vede na Stripe odkaz s měsíčním předplatným + jednorázovým poplatkem.
 const PRODUCT_CODES = {
-  SOC: { tag: "socialni-site", item: "agenta pro sociální sítě", unitPrice: 34900 }
+  SOC: { tag: "socialni-site", item: "aktivace agenta pro sociální sítě", unitName: "agent", unitPrice: 34900, payment: ["faktura"] },
+  START: { tag: "startovaci-poplatek", item: "startovací poplatek", unitName: "", unitPrice: 9900, payment: ["faktura", "karta"], noDeposit: true }
 };
 
-function parseProductCode(kod) {
-  return PRODUCT_CODES[String(kod || "").trim().toUpperCase()] || null;
+// Zálohové kódy (jen faktura) → % z konečné (už slevněné) ceny.
+const DEPOSIT_CODES = { NEXIVO50: 50 };
+
+// Zkratky pro obchodníky: jeden kód místo dvou.
+const CODE_ALIASES = { SOC50: ["SOC", "NEXIVO50"] };
+
+// Pole Kód může obsahovat víc kódů oddělených mezerou, čárkou nebo +, např. "SOC NEXIVO50".
+function parseCodes(kod, platba) {
+  const tokens = String(kod || "").toUpperCase().split(/[\s,;+]+/).filter(Boolean)
+    .flatMap((t) => CODE_ALIASES[t] || [t]);
+  const out = { product: null, depositPct: null, error: null };
+  const fail = (msg) => ({ ...out, error: msg });
+
+  for (const t of tokens) {
+    if (PRODUCT_CODES[t]) {
+      if (out.product && out.product !== PRODUCT_CODES[t]) return fail("Tyto kódy nejde kombinovat.");
+      if (!PRODUCT_CODES[t].payment.includes(platba)) return fail(`Kód ${t} platí jen při platbě fakturou.`);
+      out.product = PRODUCT_CODES[t];
+    } else if (DEPOSIT_CODES[t]) {
+      if (platba !== "faktura") return fail(`Kód ${t} platí jen při platbě fakturou.`);
+      out.depositPct = DEPOSIT_CODES[t];
+    } else {
+      return fail(`Kód ${t} neexistuje. Zkontrolujte ho prosím, nebo pole nechte prázdné.`);
+    }
+  }
+  if (out.product && out.product.noDeposit && out.depositPct) return fail("Startovací poplatek se platí celý, záloha k němu nejde.");
+  return out;
 }
 
 function priceFor(count, product) {
@@ -36,8 +65,9 @@ function priceFor(count, product) {
       discount: 0,
       total: product.unitPrice,
       product,
-      item: `aktivace ${product.item}`,
-      label: `Aktivace ${product.item}`
+      agents: count,
+      item: product.item,
+      label: product.item.charAt(0).toUpperCase() + product.item.slice(1)
     };
   }
   const subtotal = UNIT_PRICE * count;
@@ -51,18 +81,10 @@ function priceFor(count, product) {
     discount,
     total: subtotal - discount,
     product: null,
+    agents: count,
     item: `aktivace ${count} ${agentWord(count)}`,
     label: `Aktivace ${count} ${agentWord(count)}`
   };
-}
-
-// Platné zálohové kódy u platby fakturou → % z konečné (už slevněné) ceny.
-// Zatím jen NEXIVO50, další kódy se dopíší sem časem.
-const DEPOSIT_CODES = { NEXIVO50: 50 };
-
-function parseDepositCode(kod) {
-  const key = String(kod || "").trim().toUpperCase();
-  return DEPOSIT_CODES[key] || null;
 }
 
 function depositFor(price, pct) {
@@ -104,15 +126,15 @@ module.exports = async function handler(req, res) {
 
   const data = normalize(body);
   const problems = validate(data);
+  const codes = parseCodes(data.kod, data.platba);
+  if (codes.error) problems.push("kod");
   if (problems.length) {
-    return res.status(400).json({ error: "Neplatné údaje.", fields: problems });
+    return res.status(400).json({ error: "Neplatné údaje.", fields: problems, kod_chyba: codes.error || undefined });
   }
 
-  const product = data.platba === "faktura" ? parseProductCode(data.kod) : null;
-  const price = priceFor(data.pocet_agentu, product);
-  const depositPct = data.platba === "faktura" ? parseDepositCode(data.kod) : null;
-  const deposit = depositPct ? depositFor(price, depositPct) : null;
-  const result = { ok: true, platba: data.platba };
+  const price = priceFor(data.pocet_agentu, codes.product);
+  const deposit = codes.depositPct ? depositFor(price, codes.depositPct) : null;
+  const result = { ok: true, platba: data.platba, produkt: codes.product ? codes.product.tag : null };
 
   try {
     // Odběratele zakládáme vždy, i u platby kartou — jinak by se kontakt nikde neuložil.
@@ -185,8 +207,6 @@ function validate(d) {
   if (!TYP_LABEL[d.typ]) bad.push("typ");
   if (!d.consent) bad.push("consent");
   if (!Number.isInteger(d.pocet_agentu) || d.pocet_agentu < 1 || d.pocet_agentu > MAX_AGENTS) bad.push("pocet_agentu");
-  // Neznámý kód se dřív tiše ignoroval a klient dostal fakturu na plnou cenu bez varování.
-  if (d.kod && d.platba === "faktura" && !parseDepositCode(d.kod) && !parseProductCode(d.kod)) bad.push("kod");
   return bad;
 }
 
@@ -272,7 +292,9 @@ async function createInvoice(d, price, subject, deposit) {
       language: "cz",
       vat_price_mode: "from_total_with_vat",
       custom_id: `nexivo-aktivace-${d.ico}-${price.product ? price.product.tag : price.count}${deposit ? `-zaloha${deposit.pct}` : ""}`,
-      note: `Jednorázová aktivace účtu Nexivo — ${TYP_LABEL[d.typ]}. Kontakt: ${d.jmeno} ${d.prijmeni}, ${d.email}, ${d.telefon}.` +
+      note: (price.product === PRODUCT_CODES.START
+        ? `Startovací poplatek Nexivo — ${TYP_LABEL[d.typ]}. Počet agentů zvolený ve formuláři: ${price.agents}. Kontakt`
+        : `Jednorázová aktivace účtu Nexivo — ${TYP_LABEL[d.typ]}. Kontakt`) + `: ${d.jmeno} ${d.prijmeni}, ${d.email}, ${d.telefon}.` +
         (deposit ? ` Záloha ${deposit.pct} % z celkové ceny ${price.total.toLocaleString("cs-CZ")} Kč.` : ""),
       tags: ["aktivace", "nexivo-ai", ...(price.product ? [price.product.tag] : []), ...(deposit ? ["zaloha"] : [])],
       lines: invoiceLines(price, deposit)
@@ -315,7 +337,7 @@ function invoiceLines(price, deposit) {
   const lines = [{
     name: baseName,
     quantity: String(price.count),
-    unit_name: "agent",
+    unit_name: price.product ? price.product.unitName : "agent",
     unit_price: String(price.unitPrice),
     vat_rate: VAT_RATE
   }];
@@ -381,12 +403,13 @@ async function notifyOwner(d, price, result, deposit) {
     ["IČO", d.ico],
     ["Adresa", `${d.ulice}, ${d.psc} ${d.mesto}`],
     ["Typ", TYP_LABEL[d.typ]],
-    ["Počet agentů", price.product ? `${price.label} (kód ${d.kod.toUpperCase()}, počet z formuláře ${d.pocet_agentu} ignorován)` : `${d.pocet_agentu} — ${price.label}`],
+    ["Počet agentů", price.product ? `${price.label} (kód ${d.kod.toUpperCase()}, ve formuláři ${d.pocet_agentu} ${agentWord(d.pocet_agentu)})` : `${d.pocet_agentu} — ${price.label}`],
     ["Cena před slevou", `${price.subtotal.toLocaleString("cs-CZ")} Kč`],
     ["Sleva", price.discount > 0 ? `${Math.round(price.rate * 100)} % — ${price.discount.toLocaleString("cs-CZ")} Kč` : "—"],
     d.platba === "faktura"
       ? ["Cena celkem", `${price.total.toLocaleString("cs-CZ")} Kč jednorázově`]
-      : ["Předplatné", `${d.pocet_agentu}× agent měsíčně přes Stripe (Payment Link)`],
+      : ["Předplatné", `${d.pocet_agentu}× agent měsíčně přes Stripe (Payment Link)` +
+          (price.product === PRODUCT_CODES.START ? ` + startovací poplatek ${price.total.toLocaleString("cs-CZ")} Kč` : "")],
     ["Platba", d.platba === "faktura" ? "Faktura" : "Kartou online (Stripe)"]
   ];
 

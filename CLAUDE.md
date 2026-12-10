@@ -205,7 +205,19 @@ Stripe Payment Links pro kartu musí být nastavené jako opakovaná měsíční
 
 Ochrana: jen POST, kontrola `Origin`, honeypot pole `website`, serverová validace všech polí.
 
-**Kódy (jen u faktury):** `DEPOSIT_CODES` v `api/aktivace.js`, zatím jen `NEXIVO50` = zálohová faktura na 50 % z ceny po slevě (doplatek se fakturuje ručně). `SOC` = produktový kód (`PRODUCT_CODES`): jedna faktura na agenta pro sociální sítě za 34 900 Kč, vždy 1 kus, bez množstevní slevy; formulář pak skryje výběr počtu agentů. Neznámý kód API odmítne (400, pole `kod`), formulář to klientovi řekne. Stripe dostává `client_reference_id = ico-<IČO>-<N>agentu` a `prefilled_email`.
+**Kódy od obchodníků** (`PRODUCT_CODES`, `DEPOSIT_CODES`, `CODE_ALIASES` v `api/aktivace.js`; pole Kód je vidět u obou plateb, víc kódů jde oddělit mezerou):
+
+| Kód | Platba | Faktura |
+|-----|--------|---------|
+| `NEXIVO50` | faktura | záloha 50 % z ceny agentů po slevě (doplatek ručně) |
+| `SOC` | faktura | agent pro sociální sítě 34 900 Kč, 1 ks, bez slevy; formulář skryje výběr počtu |
+| `SOC50` (= `SOC NEXIVO50`) | faktura | záloha 50 % na agenta pro sociální sítě = 17 450 Kč |
+| `START` | faktura | startovací poplatek 9 900 Kč, počet agentů jde do poznámky faktury |
+| `START` | karta | redirect na `STRIPE_START_LINKS[n]` v `klient/aktivovat.html` = měsíční předplatné n agentů + jednorázově 9 900 Kč |
+
+`START` nejde se zálohou, `SOC` + `START` nejde. Neznámý / nepovolený kód API odmítne (400, `kod_chyba`) a formulář text zobrazí.
+Dokud je v `STRIPE_START_LINKS` `TODO`, karta + START jen uloží kontakt do Fakturoidu a klient dostane hlášku, že odkaz přijde e-mailem.
+Stripe dostává `client_reference_id = ico-<IČO>-<N>agentu` a `prefilled_email`.
 
 **Proměnné prostředí ve Vercelu** (nastaveno v Production):
 `FAKTUROID_SLUG`, `FAKTUROID_CLIENT_ID`, `FAKTUROID_CLIENT_SECRET`, `FAKTUROID_USER_AGENT`,

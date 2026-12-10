@@ -371,7 +371,7 @@
         <input type="hidden" name="platba" required>
         <span class="err">Vyberte prosím způsob platby.</span>
 
-        <div class="field" id="kod-field" hidden>
+        <div class="field" id="kod-field">
           <label for="f-kod">Kód (nepovinné)</label>
           <input id="f-kod" name="kod" type="text" placeholder="Máte-li kód od obchodníka" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">
         </div>
@@ -480,6 +480,14 @@
       4: "https://buy.stripe.com/6oUcMYazn3AE9dE5rA1B60d",
       5: "https://buy.stripe.com/3cI9AM22R9Z275w5rA1B60e"
     };
+    // Měsíční předplatné N agentů + jednorázový startovací poplatek 9 900 Kč (kód START). Doplnit ze Stripe.
+    const STRIPE_START_LINKS = {
+      1: "TODO",
+      2: "TODO",
+      3: "TODO",
+      4: "TODO",
+      5: "TODO"
+    };
     const FORM_ENDPOINT = "/api/aktivace";
 
     const form = document.getElementById("activate-form");
@@ -498,9 +506,6 @@
           btn.classList.add("is-selected");
           hiddenInput.value = btn.getAttribute("data-value");
           row.closest(".block").setAttribute("data-error", "false");
-          if (groupName === "platba") {
-            document.getElementById("kod-field").hidden = btn.getAttribute("data-value") !== "faktura";
-          }
         });
       });
     });
@@ -634,17 +639,29 @@
     }
     document.getElementById("to-step2").addEventListener("click", updateSubmitLabel);
 
-    // Kód SOC = jeden agent pro sociální sítě za vlastní cenu, počet agentů se nevybírá.
-    function isSocialCode() {
-      return form.elements["platba"].value === "faktura" && form.elements["kod"].value.trim().toUpperCase() === "SOC";
+    // Kódy od obchodníků (server je ověří znovu): SOC = agent pro sociální sítě, START = startovací poplatek,
+    // NEXIVO50 = záloha 50 %, SOC50 = SOC + NEXIVO50. Víc kódů jde oddělit mezerou.
+    function codeTokens() {
+      return form.elements["kod"].value.toUpperCase().split(/[\s,;+]+/).filter(Boolean)
+        .flatMap((t) => (t === "SOC50" ? ["SOC", "NEXIVO50"] : [t]));
     }
+    const hasCode = (c) => codeTokens().includes(c);
+
     document.getElementById("to-step2").addEventListener("click", () => {
-      const social = isSocialCode();
+      const social = hasCode("SOC");
+      const start = hasCode("START");
+      const isInvoice = form.elements["platba"].value === "faktura";
       document.getElementById("agent-picker").hidden = social;
-      document.getElementById("step2-title").textContent = social ? "AI agent pro sociální sítě" : "Kolik AI agentů potřebujete?";
+      document.getElementById("step2-title").textContent = social
+        ? "AI agent pro sociální sítě"
+        : start ? "Kolik agentů budete platit měsíčně?" : "Kolik AI agentů potřebujete?";
       document.getElementById("step2-sub").textContent = social
         ? "Aktivujete jednoho agenta pro sociální sítě. Fakturu vystavíme po dokončení."
-        : "Počet můžete kdykoliv později upravit v klientském portálu.";
+        : start
+          ? (isInvoice
+            ? "Startovací poplatek 9 900 Kč vám vyfakturujeme hned po dokončení."
+            : "Dnes zaplatíte startovací poplatek 9 900 Kč a první měsíc, dál se agenti platí měsíčně.")
+          : "Počet můžete kdykoliv později upravit v klientském portálu.";
       if (social) { agentCount = 1; renderAgents(); }
     });
 
@@ -653,12 +670,8 @@
       e.preventDefault();
 
       const isInvoice = form.elements["platba"].value === "faktura";
-      const stripeLink = STRIPE_LINKS[agentCount];
-
-      if (!isInvoice && (!stripeLink || stripeLink.includes("TODO"))) {
-        alert(`Platba pro ${agentCount} agentů zatím není nastavená. Napište nám prosím na roman@nexivoai.cz, ozveme se s odkazem k platbě.`);
-        return;
-      }
+      const stripeLink = (hasCode("START") ? STRIPE_START_LINKS : STRIPE_LINKS)[agentCount];
+      const linkMissing = !stripeLink || stripeLink.includes("TODO");
 
       const btn = document.getElementById("submit-btn");
       const originalLabel = btn.querySelector(".cta__label").textContent;
@@ -677,9 +690,7 @@
       })
         .then((res) => res.json().catch(() => ({})).then((data) => {
           if (!res.ok) {
-            if (Array.isArray(data.fields) && data.fields.includes("kod")) {
-              throw new Error("Zadaný kód neexistuje. Zkontrolujte ho prosím, nebo pole nechte prázdné.");
-            }
+            if (data.kod_chyba) throw new Error(data.kod_chyba);
             throw new Error(data.error || "Odeslání selhalo.");
           }
           return data;
@@ -703,6 +714,11 @@
             document.querySelector('[data-pane="3"]').setAttribute("data-active", "true");
             document.querySelector(".steps").hidden = true;
             window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (linkMissing) {
+            // Kontakt už je ve Fakturoidu, takže se neztratí; platební odkaz pošleme ručně.
+            btn.disabled = false;
+            btn.querySelector(".cta__label").textContent = originalLabel;
+            alert("Vaše údaje máme. Online platba pro tuto volbu ještě není spuštěná, platební odkaz vám pošleme e-mailem do 24 hodin.");
           } else {
             const url = new URL(stripeLink);
             // Stripe bere jen písmena bez diakritiky, číslice, - a _; jinak referenci zahodí. IČO páruje platbu s fakturoidem.
