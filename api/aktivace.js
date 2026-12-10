@@ -49,7 +49,8 @@ const TYP_LABEL = { osvc: "OSVČ", majitel: "Majitel firmy", osobni: "Osobní po
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "roman@nexivoai.cz";
 const MAIL_FROM = process.env.MAIL_FROM || "Nexivo <aktivace@nexivoai.cz>";
 const USER_AGENT = process.env.FAKTUROID_USER_AGENT || "Nexivo Web (roman@nexivoai.cz)";
-const VAT_RATE = process.env.FAKTUROID_VAT_RATE ?? "21";
+// RIVENTI s.r.o. není plátce DPH (identified_person), takže bez proměnné se fakturuje bez DPH.
+const VAT_RATE = process.env.FAKTUROID_VAT_RATE ?? "0";
 // Splatnost 0 = faktura je splatná v den vystavení; klient ji rovnou zaplatí přes odkaz.
 const DUE_DAYS = Number(process.env.FAKTUROID_DUE_DAYS ?? 0);
 
@@ -158,6 +159,8 @@ function validate(d) {
   if (!TYP_LABEL[d.typ]) bad.push("typ");
   if (!d.consent) bad.push("consent");
   if (!Number.isInteger(d.pocet_agentu) || d.pocet_agentu < 1 || d.pocet_agentu > MAX_AGENTS) bad.push("pocet_agentu");
+  // Neznámý kód se dřív tiše ignoroval a klient dostal fakturu na plnou cenu bez varování.
+  if (d.kod && d.platba === "faktura" && !parseDepositCode(d.kod)) bad.push("kod");
   return bad;
 }
 
@@ -355,7 +358,9 @@ async function notifyOwner(d, price, result, deposit) {
     ["Počet agentů", `${d.pocet_agentu} — ${price.label}`],
     ["Cena před slevou", `${price.subtotal.toLocaleString("cs-CZ")} Kč`],
     ["Sleva", price.discount > 0 ? `${Math.round(price.rate * 100)} % — ${price.discount.toLocaleString("cs-CZ")} Kč` : "—"],
-    ["Cena celkem", `${price.total.toLocaleString("cs-CZ")} Kč jednorázově`],
+    d.platba === "faktura"
+      ? ["Cena celkem", `${price.total.toLocaleString("cs-CZ")} Kč jednorázově`]
+      : ["Předplatné", `${d.pocet_agentu}× agent měsíčně přes Stripe (Payment Link)`],
     ["Platba", d.platba === "faktura" ? "Faktura" : "Kartou online (Stripe)"]
   ];
 

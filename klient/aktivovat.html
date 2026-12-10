@@ -372,7 +372,7 @@
 
         <div class="field" id="kod-field" hidden>
           <label for="f-kod">Kód (nepovinné)</label>
-          <input id="f-kod" name="kod" type="text" placeholder="např. JAKUB10" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">
+          <input id="f-kod" name="kod" type="text" placeholder="Máte-li kód od obchodníka" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">
         </div>
       </div>
 
@@ -661,7 +661,12 @@
         body: JSON.stringify(payload)
       })
         .then((res) => res.json().catch(() => ({})).then((data) => {
-          if (!res.ok) throw new Error(data.error || "Odeslání selhalo.");
+          if (!res.ok) {
+            if (Array.isArray(data.fields) && data.fields.includes("kod")) {
+              throw new Error("Zadaný kód neexistuje. Zkontrolujte ho prosím, nebo pole nechte prázdné.");
+            }
+            throw new Error(data.error || "Odeslání selhalo.");
+          }
           return data;
         }))
         .then((data) => {
@@ -685,7 +690,9 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
             const url = new URL(stripeLink);
-            url.searchParams.set("client_reference_id", `${payload.jmeno}-${payload.prijmeni}-${agentCount}agentu`);
+            // Stripe bere jen písmena bez diakritiky, číslice, - a _; jinak referenci zahodí. IČO páruje platbu s fakturoidem.
+            url.searchParams.set("client_reference_id", `ico-${String(payload.ico).replace(/\D/g, "")}-${agentCount}agentu`);
+            url.searchParams.set("prefilled_email", payload.email);
             window.location.href = url.toString();
           }
         })
