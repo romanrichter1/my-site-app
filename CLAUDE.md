@@ -216,7 +216,9 @@ Ochrana: jen POST, kontrola `Origin`, honeypot pole `website`, serverová valida
 | `START` | karta | redirect na `STRIPE_START_LINKS[n]` v `klient/aktivovat.html` = měsíční předplatné n agentů + jednorázově 9 900 Kč |
 
 `START` nejde se zálohou, `SOC` + `START` nejde. Neznámý / nepovolený kód API odmítne (400, `kod_chyba`) a formulář text zobrazí.
-Dokud je v `STRIPE_START_LINKS` `TODO`, karta + START jen uloží kontakt do Fakturoidu a klient dostane hlášku, že odkaz přijde e-mailem.
+`STRIPE_START_LINKS` (Stripe produkt „Startovací poplatek“ `prod_Vn5ix6pt9MCtch`, cena `price_1UlVXM6M06IkGJPqutIU9Uy4` = 9 900 Kč jednorázově, + měsíční cena balíčku N agentů):
+1 `14AaEQbDr7QUahIdY61B60f`, 2 `3cI7sEbDrc7a1Lcg6e1B60g`, 3 `aFa4gs7nbgnq3Tk3js1B60h`, 4 `14A3cocHvb361Lc6vE1B60i`, 5 `eVqcMYazngnq0H8dY61B60j` (buy.stripe.com/…).
+Kdyby odkaz chyběl (`TODO`), karta + START jen uloží kontakt do Fakturoidu a klient dostane hlášku, že odkaz přijde e-mailem.
 Stripe dostává `client_reference_id = ico-<IČO>-<N>agentu` a `prefilled_email`.
 
 **Proměnné prostředí ve Vercelu** (nastaveno v Production):
