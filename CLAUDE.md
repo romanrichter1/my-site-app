@@ -34,6 +34,8 @@ No build system, no package manager. All files are standalone HTML with inline o
 │   ├── nexivo-logo.png         ← Logo (wordmark) — používá se všude na světlém pozadí
 │   ├── nexivo-logo-inverse.png ← Totéž pro tmavé pozadí (patička)
 │   └── ...
+├── brand-kit/                  ← podklady pro člověka na reklamu (mimo deploy, .vercelignore): brief.html → Nexivo-brand-brief.pdf (3 strany A4)
+│                                  a Nexivo-brand-kit.zip (logo, ikona, OG, fotky týmu, hotové Reels). Po změně spustit `bash brand-kit/build.sh`
 └── klient/
     ├── index.html              ← Login page (nexivoai.cz/klient) → real portal at /portal
     └── aktivovat.html          ← Account activation + invoice
@@ -224,6 +226,18 @@ After deploy, always push to GitHub: `git push origin main`
 **Domain:** nexivoai.cz (aliased in Vercel)
 
 ---
+
+## Cookie lišta + Meta Pixel (`assets/nexivo-consent.js`)
+
+Sdílený skript (`defer` v hlavičce) na: index, nexivo_inquiry, kontakt, business, tym, kariera, navod, gdpr, obchodni-podminky, schuzka, klient/aktivovat.
+Načítá ho i portál (`nikec17/nexivo-portal`, index.html), ale lištu a pixel zapne jen na `/vyzkouset`, ne v portálu klientů.
+Nepřidávat na nabor, klient/index, šablony e-mailů a ukázky (barbershop, tictactoe).
+
+- **`META_PIXEL_ID` v souboru je prázdné → nic se nezobrazí ani nenačte.** Po vyplnění ID se zapne lišta, pixel a odkaz „Nastavení cookies“ v patičce (`[data-cookie-settings]`, jinak `hidden`).
+- Souhlas v `localStorage` `nexivo-consent` (verze 1, platí 12 měsíců). „Jen nezbytné“ je stejně výrazné jako „Přijmout vše“ (požadavek ÚOOÚ).
+- Události přes `window.nexivoTrack(event, params)`, bez souhlasu se zahodí: `PageView`, `Lead` (odeslaná poptávka), `Schedule` (Calendly `calendly.event_scheduled`
+  nebo stránka `/schuzka`, jen jednou za relaci), `InitiateCheckout` (aktivace účtu), `StartTrial` (registrace zkoušky v portálu).
+- `gdpr.html` sekce `#cookies` a seznam zpracovatelů uvádí Meta Platforms Ireland.
 
 ## Conventions
 

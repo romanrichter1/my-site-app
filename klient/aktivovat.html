@@ -286,6 +286,7 @@
       .agent-picker__bars .bar { width: 30px; }
     }
   </style>
+  <script src="/assets/nexivo-consent.js" defer></script>
 </head>
 <body>
 
@@ -665,6 +666,7 @@
           return data;
         }))
         .then((data) => {
+          if (window.nexivoTrack) window.nexivoTrack("InitiateCheckout", { num_items: agentCount, content_name: isInvoice ? "faktura" : "karta" });
           if (isInvoice) {
             document.getElementById("success-title").textContent = `Děkujeme, ${payload.jmeno}. Máte hotovo.`;
             if (data.faktura && data.faktura.url) {

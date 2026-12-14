@@ -37,6 +37,7 @@
     .done__small a { color: var(--ink-1000); text-decoration: underline; text-underline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .done__check, .done__check svg { animation: none; stroke-dashoffset: 0; } }
   </style>
+  <script src="/assets/nexivo-consent.js" defer></script>
 </head>
 <body>
 
@@ -67,5 +68,12 @@
     </div>
   </main>
 
+  <script>
+    window.addEventListener("load", function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("nexivo-scheduled") === "1"; sessionStorage.setItem("nexivo-scheduled", "1"); } catch (e) {}
+      if (!seen && window.nexivoTrack) window.nexivoTrack("Schedule");
+    });
+  </script>
 </body>
 </html>

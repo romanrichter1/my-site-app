@@ -600,6 +600,7 @@
       .pay-panel { grid-template-columns: 1fr; }
     }
   </style>
+  <script src="/assets/nexivo-consent.js" defer></script>
 </head>
 <body data-screen-label="Inquiry — Mám zájem">
 
@@ -977,6 +978,7 @@
         return;
       }
       hint.hidden = true;
+      if (window.nexivoTrack) window.nexivoTrack("Lead", { content_name: currentPlanKey });
 
       document.body.classList.add("is-thanked");
       document.querySelector('[data-state="form"]').setAttribute("data-active", "false");

@@ -67,6 +67,7 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nexivo", "item": "https://nexivoai.cz/"}, {"@type": "ListItem", "position": 2, "name": "Ochrana osobních údajů", "item": "https://nexivoai.cz/gdpr"}]}
   </script>
+  <script src="/assets/nexivo-consent.js" defer></script>
 </head>
 <body data-screen-label="GDPR">
 
@@ -132,6 +133,7 @@
         <li><strong>Calendly, Inc.</strong> — rezervační systém pro domlouvání konzultací.</li>
         <li><strong>Stripe, Inc.</strong> — zpracování plateb.</li>
         <li><strong>Stripe Payments Europe, Ltd.</strong> — zpracování plateb kartou v rámci zkušební verze a předplatného.</li>
+        <li><strong>Meta Platforms Ireland Ltd.</strong> — měření reklamy na Facebooku a Instagramu (Meta Pixel), jen se souhlasem s marketingovými cookies.</li>
         <li><strong>Hetzner Online GmbH</strong> (Německo) — hosting serveru klientského portálu, na kterém jsou uložena data klientů a AI agentů.</li>
         <li><strong>Google Ireland Limited</strong> — odesílání systémových e-mailů portálu (potvrzení e-mailu, nové heslo, připomínky) přes Google Workspace.</li>
         <li><strong>OpenRouter</strong> — směrování dotazů k AI modelům; předávají se mu obsah příchozích e-mailů a obchodní text potřebný k přípravě návrhů (u služby E-mailový asistent a dalších AI agentů).</li>
@@ -167,8 +169,10 @@
         <p>Svá práva můžete uplatnit na e-mailu <a href="mailto:info@nexivoai.cz">info@nexivoai.cz</a>.</p>
       </div>
 
-      <h2>8. Cookies</h2>
-      <p>Web používá pouze technické cookies nutné pro provoz a případně analytické nástroje pro měření návštěvnosti. Cookies si můžete kdykoliv zakázat v nastavení prohlížeče.</p>
+      <h2 id="cookies">8. Cookies</h2>
+      <p><strong>Nezbytné cookies a místní úložiště</strong> používáme bez souhlasu, protože bez nich web nefunguje (např. zapamatování vaší volby cookies, přihlášení do klientského portálu, rozpracovaný formulář).</p>
+      <p><strong>Marketingové cookies</strong> používáme jen s vaším souhlasem. Jde o nástroj Meta Pixel společnosti Meta Platforms Ireland Ltd., který nám pomáhá měřit výsledky reklamy na Facebooku a Instagramu (např. zda návštěvník z reklamy odeslal poptávku, domluvil si schůzku nebo založil zkušební účet) a zobrazovat reklamu relevantním lidem. Údaje mohou být předány společnosti Meta Platforms, Inc. do USA na základě rámce EU–US Data Privacy Framework. Souhlas platí 12 měsíců.</p>
+      <p>Souhlas můžete kdykoliv odvolat nebo změnit odkazem <a href="#cookies" data-cookie-settings>Nastavení cookies</a> v patičce webu. Cookies můžete také zakázat v nastavení prohlížeče.</p>
 
       <h2>9. Zabezpečení</h2>
       <p>Přijali jsme přiměřená technická a organizační opatření k ochraně osobních údajů proti neoprávněnému přístupu, ztrátě nebo zneužití.</p>
@@ -204,7 +208,7 @@
     </div>
     <div class="footer__bottom">
       <span>© 2026 Nexivo je značka společnosti RIVENTI s.r.o. · IČO 19892292 · Korunní 108, 101 00 Praha 10</span>
-      <span class="footer__legal"><a href="/gdpr">GDPR</a> · <a href="/obchodni-podminky">Obchodní podmínky</a></span>
+      <span class="footer__legal"><a href="/gdpr">GDPR</a> · <a href="/obchodni-podminky">Obchodní podmínky</a><span data-cookie-settings hidden> · <a href="/gdpr#cookies">Nastavení cookies</a></span></span>
     </div>
   </footer>
 
