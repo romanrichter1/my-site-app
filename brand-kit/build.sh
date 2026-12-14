@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Rebuilds Nexivo-brand-kit.zip and the brief PDF from the originals in the repo. Run from the repo root.
+# Needs playwright and @resvg/resvg-js resolvable by node (e.g. NODE_PATH=/path/to/node_modules).
 set -euo pipefail
 OUT=brand-kit/Nexivo-brand-kit
 rm -rf "$OUT" brand-kit/Nexivo-brand-kit.zip
 mkdir -p "$OUT"/{01-logo,02-socialni-site,03-fotky-tymu,04-hotova-videa}
 node brand-kit/pdf.js
 cp brand-kit/Nexivo-brand-brief.pdf "$OUT/"
-cp assets/nexivo-logo.png "$OUT/01-logo/nexivo-logo-svetle-pozadi.png"
-cp assets/nexivo-logo-inverse.png "$OUT/01-logo/nexivo-logo-tmave-pozadi.png"
+node brand-kit/export-logo.js "$OUT/01-logo"
 cp brand/logo.svg "$OUT/01-logo/ikona-n.svg"
 cp brand/icon-1024.png "$OUT/01-logo/ikona-n-1024.png"
 cp brand/icon-2048.png "$OUT/01-logo/ikona-n-2048.png"

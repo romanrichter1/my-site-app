@@ -30,6 +30,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── icons/                      ← android-chrome-192/512.png (rounded, transparent corners), maskable-512.png (80 % safe zone on #C5E832)
 ├── brand/                      ← logo.svg = vector MASTER of the app icon (1024 viewBox); icon-4096/2048/1024.png,
 │                                  icon-1024-appstore.png (opaque, square), og-image.png = OG/Twitter náhled odkazu na všech stránkách (icon + wordmark on #1C1C1C)
+│                                  wordmark.svg / wordmark-inverse.svg = vektorový MASTER loga „nexivo“ (obtažený z assets/nexivo-logo.png 1:1, čtvereček #AED102)
 ├── assets/
 │   ├── nexivo-logo.png         ← Logo (wordmark) — používá se všude na světlém pozadí
 │   ├── nexivo-logo-inverse.png ← Totéž pro tmavé pozadí (patička)
