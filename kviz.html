@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolik poptávek vám utíká? | Test za 60 sekund – Nexivo</title>
+  <meta name="description" content="Odpovězte na 7 otázek a zjistěte, kolik poptávek a peněz vám měsíčně utíká kvůli pomalé odpovědi. Zdarma, za 60 sekund.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://nexivoai.cz/kviz">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nexivoai.cz/kviz">
+  <meta property="og:title" content="Kolik poptávek vám utíká? Test za 60 sekund">
+  <meta property="og:description" content="7 otázek, osobní odhad a 3 konkrétní doporučení pro vaši firmu.">
+  <meta property="og:image" content="https://nexivoai.cz/brand/og-image.png?v=1">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Nexivo">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/site.webmanifest?v=2">
+  <meta name="theme-color" content="#F7F5EF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <link rel="stylesheet" href="nexivo_marketing.css">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script>
+    window.CALENDLY_URL = "https://calendly.com/romecrichter/nexivo";
+    window.KVIZ_WEBHOOK = "https://n8n.nexivoagency.eu/webhook/nexivo-kviz";
+    // Meta Pixel ID z Events Manageru. Prázdné = pixel se nenačte vůbec.
+    window.NEXIVO_PIXEL_ID = "";
+  </script>
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    .kz-nav { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1120px; margin: 0 auto; padding: 22px 32px; }
+    .kz-nav img { height: 30px; width: auto; }
+    .kz-nav span { font-size: 13px; color: var(--ink-500); }
+    .kz { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 24px 24px 80px; }
+
+    .kz-eyebrow { font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-1000); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .kz-eyebrow::before { content: ""; width: 6px; height: 6px; background: var(--lime-500); }
+    .kz-title { font-family: var(--font-display); font-weight: 400; font-size: 52px; line-height: 1.05; letter-spacing: -0.024em; margin: 0 0 18px; color: var(--ink-1000); text-wrap: balance; }
+    .kz-title em { color: var(--ink-500); }
+    .kz-lead { font-size: 18px; line-height: 1.55; color: var(--ink-500); margin: 0 0 30px; }
+    .kz-meta { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--ink-500); }
+    .kz-meta li { display: inline-flex; gap: 7px; align-items: center; }
+    .kz-meta svg { width: 16px; height: 16px; stroke: var(--ink-1000); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .kz .btn { padding: 17px 28px; font-size: 16px; }
+
+    .kz-step[hidden] { display: none; }
+    .kz-bar { height: 6px; background: var(--ink-100); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+    .kz-bar i { display: block; height: 100%; width: 0; background: var(--lime-500); transition: width .35s ease; }
+    .kz-count { font-size: 13px; color: var(--ink-500); margin-bottom: 28px; display: flex; justify-content: space-between; }
+    .kz-back { background: none; border: 0; padding: 0; font: inherit; color: var(--ink-500); cursor: pointer; text-decoration: underline; }
+    .kz-back[hidden] { display: none; }
+    .kz-q { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 1.12; letter-spacing: -0.018em; margin: 0 0 8px; text-wrap: balance; }
+    .kz-hint { color: var(--ink-500); font-size: 15px; margin: 0 0 24px; }
+    .kz-opts { display: grid; gap: 10px; }
+    .kz-opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--ink-100); border-radius: 16px; padding: 17px 18px; font: 500 16px/1.35 var(--font-sans); color: var(--ink-1000); cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
+    .kz-opt:hover { border-color: var(--ink-1000); transform: translateY(-1px); }
+    .kz-opt:focus-visible { outline: 2px solid var(--lime-500); outline-offset: 2px; }
+    .kz-opt[aria-pressed="true"] { border-color: var(--ink-1000); background: var(--lime-500); }
+    .kz-opt b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--bone-100); font-size: 13px; flex-shrink: 0; }
+    .kz-opt[aria-pressed="true"] b { background: var(--ink-1000); color: var(--lime-500); }
+
+    .kz-card { background: #fff; border-radius: 28px; box-shadow: var(--shadow-subtle); padding: 36px; }
+    .kz-teaser { display: flex; gap: 14px; align-items: center; background: var(--ink-1000); color: var(--bone-50); border-radius: 18px; padding: 18px 20px; margin: 0 0 24px; }
+    .kz-teaser b { font: 400 34px/1 var(--font-display); color: var(--lime-500); filter: blur(7px); user-select: none; }
+    .kz-teaser span { font-size: 15px; line-height: 1.45; color: var(--ink-300); }
+    .kz-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .kz-field label { font: 600 13px/1.2 var(--font-sans); color: var(--ink-1000); }
+    .kz-field label small { font-weight: 400; color: var(--ink-500); }
+    .kz-field input { font: 400 16px/1.4 var(--font-sans); padding: 14px; border: 1px solid var(--ink-200); border-radius: 12px; background: var(--bone-50); color: var(--ink-1000); }
+    .kz-field input:focus { outline: 2px solid var(--lime-500); outline-offset: 1px; border-color: var(--ink-1000); }
+    .kz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .kz-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .kz-consent { font-size: 13px; line-height: 1.5; color: var(--ink-500); margin: 6px 0 20px; }
+    .kz-consent a { color: var(--ink-1000); }
+    .kz-submit { width: 100%; justify-content: center; }
+    .kz-submit[disabled] { opacity: .6; cursor: wait; }
+    .kz-error { color: #B42318; font-size: 14px; margin: 12px 0 0; min-height: 20px; }
+
+    .kz-big { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 28px; }
+    .kz-big div { background: var(--ink-1000); color: var(--bone-50); border-radius: 22px; padding: 24px; }
+    .kz-big b { display: block; font: 400 44px/1 var(--font-display); color: var(--lime-500); margin-bottom: 8px; }
+    .kz-big span { font-size: 14.5px; line-height: 1.45; color: var(--ink-300); }
+    .kz-note { font-size: 13px; color: var(--ink-500); margin: -14px 0 28px; line-height: 1.5; }
+    .kz-recs { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; counter-reset: r; }
+    .kz-recs li { counter-increment: r; display: flex; gap: 14px; background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-subtle); font-size: 15.5px; line-height: 1.5; }
+    .kz-recs li::before { content: counter(r); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--lime-500); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .kz-recs strong { display: block; margin-bottom: 2px; }
+    .kz-next { background: var(--bone-100); border-radius: 24px; padding: 28px; }
+    .kz-next h3 { font: 400 26px/1.15 var(--font-display); margin: 0 0 8px; }
+    .kz-next p { margin: 0 0 20px; color: var(--ink-500); line-height: 1.55; }
+    .kz-next .lp-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .kz-foot { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--ink-500); }
+    .kz-foot a { color: inherit; }
+
+    .lp-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900; max-width: 620px; margin: 0 auto; background: #fff; border-radius: 20px; box-shadow: 0 18px 50px rgba(10,10,10,.18); padding: 18px 20px; display: flex; gap: 16px; align-items: center; font-size: 14px; line-height: 1.5; }
+    .lp-consent[hidden] { display: none; }
+    .lp-consent a { color: var(--ink-1000); }
+    .lp-consent__btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .lp-consent button { font: 600 14px/1 var(--font-sans); padding: 11px 16px; border-radius: 999px; border: 1px solid var(--ink-200); background: #fff; cursor: pointer; color: var(--ink-1000); }
+    .lp-consent button[data-consent="yes"] { background: var(--ink-1000); color: var(--bone-50); border-color: var(--ink-1000); }
+
+    @media (max-width: 700px) {
+      .kz-nav, .kz-foot { padding-left: 20px; padding-right: 20px; }
+      .kz { padding: 12px 20px 64px; }
+      .kz-title { font-size: 36px; }
+      .kz-q { font-size: 27px; }
+      .kz-card { padding: 24px 20px; }
+      .kz-row, .kz-big { grid-template-columns: 1fr; }
+      .kz-big b { font-size: 38px; }
+      .kz .btn { width: 100%; justify-content: center; }
+      .lp-consent { flex-direction: column; align-items: stretch; }
+      .lp-consent__btns button { flex: 1; }
+    }
+  </style>
+</head>
+<body data-screen-label="Kvíz">
+
+  <nav class="kz-nav">
+    <a href="/" aria-label="Nexivo"><img src="assets/nexivo-logo.png" alt="Nexivo" width="572" height="168"></a>
+    <span>Test zdarma · 60 sekund</span>
+  </nav>
+
+  <main class="kz">
+    <!-- INTRO -->
+    <section class="kz-step" data-step="intro">
+      <span class="kz-eyebrow" data-c="eyebrow">Test pro majitele firem</span>
+      <h1 class="kz-title" data-c="title">Kolik poptávek vám <em>každý měsíc uteče?</em></h1>
+      <p class="kz-lead" data-c="sub">Odpovězte na 7 krátkých otázek. Spočítáme, kolik zakázek a peněz vás stojí pomalá odpověď, a dostanete 3 konkrétní doporučení pro vaši firmu.</p>
+      <button type="button" class="btn btn--primary" data-start>Spustit test
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <ul class="kz-meta">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Zabere 60 sekund</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Výsledek hned</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Zdarma</li>
+      </ul>
+    </section>
+
+    <!-- OTÁZKY (vykreslí skript) -->
+    <section class="kz-step" data-step="quiz" hidden>
+      <div class="kz-bar" aria-hidden="true"><i></i></div>
+      <div class="kz-count"><span data-count></span><button type="button" class="kz-back" data-back>Zpět</button></div>
+      <h2 class="kz-q" data-q tabindex="-1"></h2>
+      <p class="kz-hint" data-hint></p>
+      <div class="kz-opts" data-opts></div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="kz-step" data-step="contact" hidden>
+      <div class="kz-bar" aria-hidden="true"><i style="width:100%"></i></div>
+      <div class="kz-count"><span>Hotovo</span><button type="button" class="kz-back" data-back-contact>Zpět</button></div>
+      <h2 class="kz-q" tabindex="-1" data-contact-title>Váš výsledek je připravený</h2>
+      <p class="kz-hint">Kam vám ho máme poslat? Ukážeme ho hned tady a kolega vám ho rád krátce vysvětlí po telefonu.</p>
+      <div class="kz-card">
+        <div class="kz-teaser"><b data-teaser>00 000 Kč</b><span>odhad peněz, které vám měsíčně utíkají v nevyřízených poptávkách</span></div>
+        <form data-form novalidate>
+          <div class="kz-row">
+            <div class="kz-field"><label for="kz-name">Jméno</label><input id="kz-name" name="name" autocomplete="name" required></div>
+            <div class="kz-field"><label for="kz-company">Firma <small>(nepovinné)</small></label><input id="kz-company" name="company" autocomplete="organization"></div>
+          </div>
+          <div class="kz-row">
+            <div class="kz-field"><label for="kz-phone">Telefon</label><input id="kz-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="777 123 456" required></div>
+            <div class="kz-field"><label for="kz-email">E-mail <small>(nepovinné)</small></label><input id="kz-email" name="email" type="email" autocomplete="email"></div>
+          </div>
+          <div class="kz-hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="kz-consent">Odesláním souhlasíte, že vás Nexivo kontaktuje ohledně výsledku testu. Údaje zpracováváme podle <a href="/gdpr" target="_blank">zásad ochrany osobních údajů</a>, nikomu je neprodáváme.</p>
+          <button type="submit" class="btn btn--primary kz-submit">Zobrazit můj výsledek</button>
+          <p class="kz-error" role="alert" data-error></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VÝSLEDEK -->
+    <section class="kz-step" data-step="result" hidden>
+      <span class="kz-eyebrow">Váš výsledek</span>
+      <h2 class="kz-q" tabindex="-1" data-result-title></h2>
+      <div class="kz-big">
+        <div><b data-r-leads></b><span>poptávek měsíčně odhadem odejde ke konkurenci, než stihnete odpovědět</span></div>
+        <div><b data-r-kc></b><span>měsíčně v zakázkách, o které tím přicházíte</span></div>
+      </div>
+      <p class="kz-note">Hrubý odhad z vašich odpovědí. Počítáme opatrně: s dolní hranicí hodnoty zakázky a s tím, že získáte jen každou šestou až sedmou poptávku.</p>
+      <h3 class="kz-q" style="font-size:26px;margin-bottom:16px">3 doporučení pro vás</h3>
+      <ol class="kz-recs" data-recs></ol>
+      <div class="kz-next">
+        <h3 data-next-title>Co teď?</h3>
+        <p data-next-text>Do 24 hodin (v pracovní dny) vám zavolá kolega z Nexiva a ukáže, jak by to u vás fungovalo. Nechcete čekat? Vyberte si termín sami, nebo si agenta rovnou vyzkoušejte.</p>
+        <div class="lp-cta">
+          <a class="btn btn--primary" data-cta="calendly">Vybrat termín ukázky
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="/vyzkouset" data-trial>Vyzkoušet 3 dny zdarma</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kz-foot">
+    <span>© 2026 Nexivo je značka společnosti RIVENTI s.r.o. · IČO 19892292</span>
+    <span><a href="/gdpr">GDPR</a> · <a href="/obchodni-podminky">Obchodní podmínky</a> · <a href="#" data-consent-open>Cookies</a></span>
+  </footer>
+
+  <div id="booking-modal" class="bm" aria-hidden="true" inert>
+    <div class="bm__backdrop"></div>
+    <div class="bm__panel" role="dialog" aria-modal="true" aria-label="Domluvit ukázku">
+      <div class="bm__head">
+        <img class="bm__brand" src="assets/nexivo-logo.png" alt="Nexivo" width="572" height="168">
+        <button class="bm__close" aria-label="Zavřít"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="bm__body"><div id="booking-inline" class="bm__inline"></div></div>
+    </div>
+  </div>
+
+  <div class="lp-consent" role="dialog" aria-label="Souhlas s cookies" hidden>
+    <span>Rádi bychom měřili, které reklamy vás sem přivedly (Meta Pixel). Bez vašeho souhlasu nic neměříme. <a href="/gdpr">Více</a></span>
+    <span class="lp-consent__btns">
+      <button type="button" data-consent="no">Odmítnout</button>
+      <button type="button" data-consent="yes">Souhlasím</button>
+    </span>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    var $ = function (sel, root) { return (root || document).querySelector(sel); };
+    var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+    // ── Koncepty z reklamy: /kviz?c=<klíč> mění úvod ────────────────
+    var CONCEPTS = {
+      zmeskane: { eyebrow: 'Test pro firmy, které nestíhají odpovídat', title: 'Kolik poptávek vám uteče, <em>než stihnete odpovědět?</em>' },
+      vecery: { eyebrow: 'Test pro majitele, kteří večer sedí nad e-maily', title: 'Kolik vás stojí, <em>že na všechno odpovídáte sami?</em>' },
+      konkurence: { eyebrow: 'Vaše konkurence už odpovídá do minuty', title: 'Kolik zakázek vám <em>bere rychlejší konkurence?</em>' }
+    };
+    var conceptKey = CONCEPTS[params.get('c')] ? params.get('c') : '';
+    if (conceptKey) $$('[data-c]').forEach(function (el) {
+      var v = CONCEPTS[conceptKey][el.getAttribute('data-c')]; if (v) el.innerHTML = v;
+    });
+
+    // ── Otázky (klíče musí sedět s n8n workflow nexivo-kviz) ────────
+    var Q = [
+      { key: 'obor', q: 'Čím se vaše firma zabývá?', opts: [['remeslo', 'Řemeslo nebo stavba'], ['sluzby', 'Služby pro firmy nebo lidi'], ['salon', 'Salon, zdraví, krása'], ['ubytovani', 'Ubytování nebo gastro'], ['eshop', 'E-shop nebo obchod'], ['jine', 'Něco jiného']] },
+      { key: 'objem', q: 'Kolik poptávek a dotazů vám přijde za týden?', hint: 'E-maily, formuláře, zprávy, telefony dohromady.', opts: [['0-5', 'Do 5'], ['5-15', '5 až 15'], ['15-40', '15 až 40'], ['40+', 'Víc než 40']] },
+      { key: 'rychlost', q: 'Jak rychle obvykle odpovíte na novou poptávku?', opts: [['hodina', 'Do hodiny'], ['den', 'Ještě ten den'], ['druhy', 'Druhý den nebo později'], ['ruzne', 'Různě, jak to stihnu']] },
+      { key: 'vecer', q: 'Kdo odpovídá večer a o víkendu?', opts: [['ja', 'Já, z mobilu nebo po večerech'], ['nikdo', 'Nikdo, počká to do pondělí'], ['zamestnanec', 'Máme na to člověka']] },
+      { key: 'hodnota', q: 'Kolik má průměrná zakázka?', opts: [['do5', 'Do 5 000 Kč'], ['5-20', '5 000 až 20 000 Kč'], ['20-100', '20 000 až 100 000 Kč'], ['100+', 'Přes 100 000 Kč']] },
+      { key: 'zdrzuje', q: 'Co vás v práci nejvíc zdržuje?', opts: [['emaily', 'Odpovídání na e-maily'], ['telefon', 'Telefony a dotazy'], ['nabidky', 'Psaní nabídek a kalkulací'], ['terminy', 'Domlouvání a přesouvání termínů']] },
+      { key: 'kdy', q: 'Kdy byste to chtěli řešit?', opts: [['hned', 'Co nejdřív'], ['mesic', 'Během měsíce'], ['rozhlizim', 'Zatím se jen rozhlížím']] }
+    ];
+    var answers = {};
+    var idx = 0;
+
+    function show(step) {
+      $$('.kz-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== step; });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function renderQ() {
+      var item = Q[idx];
+      $('[data-count]').textContent = 'Otázka ' + (idx + 1) + ' ze ' + Q.length;
+      $('.kz-step[data-step="quiz"] .kz-bar i').style.width = (idx / Q.length * 100) + '%';
+      $('[data-q]').textContent = item.q;
+      $('[data-hint]').textContent = item.hint || '';
+      $('[data-hint]').hidden = !item.hint;
+      var box = $('[data-opts]');
+      box.innerHTML = '';
+      item.opts.forEach(function (o, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kz-opt';
+        b.setAttribute('aria-pressed', answers[item.key] === o[0] ? 'true' : 'false');
+        b.innerHTML = '<b>' + String.fromCharCode(65 + i) + '</b>';
+        b.appendChild(document.createTextNode(o[1]));
+        b.addEventListener('click', function () { pick(item.key, o[0], b); });
+        box.appendChild(b);
+      });
+      $('[data-q]').focus({ preventScroll: true });
+    }
+    function pick(key, val, btn) {
+      answers[key] = val;
+      $$('.kz-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      setTimeout(function () {
+        if (idx < Q.length - 1) { idx++; renderQ(); }
+        else { toContact(); }
+      }, 220);
+    }
+    $('[data-start]').addEventListener('click', function () {
+      track('trackCustom', 'QuizStart', { concept: conceptKey || 'none' });
+      show('quiz'); renderQ();
+    });
+    $('[data-back]').addEventListener('click', function () {
+      if (idx > 0) { idx--; renderQ(); } else { show('intro'); }
+    });
+    $('[data-back-contact]').addEventListener('click', function () { show('quiz'); renderQ(); });
+
+    // ── Odhad (stejný vzorec jako v n8n) ────────────────────────────
+    function estimate(a) {
+      var weekly = { '0-5': 3, '5-15': 10, '15-40': 25, '40+': 50 }[a.objem] || 0;
+      var loss = ({ hodina: 0.05, den: 0.15, druhy: 0.3, ruzne: 0.25 }[a.rychlost] || 0) + ({ nikdo: 0.1, ja: 0.05 }[a.vecer] || 0);
+      var value = { do5: 1500, '5-20': 5000, '20-100': 20000, '100+': 100000 }[a.hodnota] || 0;
+      var leads = Math.round(weekly * 4.3 * loss);
+      return { leads: leads, kc: Math.round(leads * 0.15 * value / 1000) * 1000 };
+    }
+    var fmt = function (n) { return n.toLocaleString('cs-CZ'); };
+
+    function toContact() {
+      track('trackCustom', 'QuizComplete', { concept: conceptKey || 'none' });
+      show('contact');
+      $('[data-contact-title]').focus({ preventScroll: true });
+      setTimeout(function () { $('#kz-name').focus(); }, 400);
+    }
+
+    // ── Doporučení podle odpovědí ───────────────────────────────────
+    function recommendations(a) {
+      var r = [];
+      if (a.rychlost !== 'hodina' || a.vecer === 'nikdo') r.push(['Odpovídejte do 5 minut, i večer', 'Kdo odpoví první, má největší šanci na zakázku. AI agent pošle zákazníkovi odpověď s otázkami a volnými termíny do minuty. Vy jen schválíte.']);
+      if (a.vecer === 'ja') r.push(['Vraťte si večery', 'Agent připraví odpovědi na poptávky i běžné e-maily za vás. Místo hodiny psaní večer jen projdete koncepty a kliknete „Odeslat“.']);
+      var by = {
+        emaily: ['Přestaňte psát stejné e-maily pořád dokola', 'Většina dotazů se opakuje. Agent je pozná, odpoví podle informací o vaší firmě a na vás nechá jen to, co opravdu potřebuje vás.'],
+        telefon: ['Méně telefonů během práce', 'Chat na webu a automatické odpovědi vyřeší běžné dotazy písemně. Telefon pak zvoní jen u věcí, které stojí za to.'],
+        nabidky: ['Nabídka za minuty, ne za večer', 'Agent z poptávky vytáhne, co zákazník chce, a připraví návrh nabídky podle vašeho ceníku. Vy ho jen zkontrolujete.'],
+        terminy: ['Termíny bez telefonování sem a tam', 'Zákazník dostane rovnou volné termíny z vašeho kalendáře, vybere si a agent mu den předem připomene schůzku.']
+      };
+      if (by[a.zdrzuje]) r.push(by[a.zdrzuje]);
+      r.push(['Mějte přehled o každé poptávce', 'Všechny poptávky na jednom místě, s tím, kdo odpověděl a co dál. Žádná se neztratí v e-mailu ani v hlavě.']);
+      r.push(['Připomínejte se zákazníkům, kteří neodpověděli', 'Často rozhodne až druhý nebo třetí kontakt. Agent se zákazníkovi slušně ozve znovu, abyste nemuseli hlídat, komu napsat.']);
+      return r.slice(0, 3);
+    }
+
+    // ── Odeslání ────────────────────────────────────────────────────
+    var form = $('[data-form]');
+    var errBox = $('[data-error]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errBox.textContent = '';
+      var data = new FormData(form);
+      var name = String(data.get('name') || '').trim();
+      var phone = String(data.get('phone') || '').trim();
+      var email = String(data.get('email') || '').trim();
+      if (name.length < 2) { errBox.textContent = 'Vyplňte prosím jméno.'; $('#kz-name').focus(); return; }
+      if (phone.replace(/\D/g, '').length < 9) { errBox.textContent = 'Vyplňte prosím telefon (aspoň 9 číslic).'; $('#kz-phone').focus(); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { errBox.textContent = 'E-mail nevypadá správně.'; $('#kz-email').focus(); return; }
+      var btn = $('.kz-submit');
+      btn.disabled = true; btn.textContent = 'Počítám…';
+      var payload = {
+        name: name, phone: phone, email: email,
+        company: String(data.get('company') || '').trim(),
+        website: String(data.get('website') || ''),
+        answers: answers, c: conceptKey,
+        utm: { source: params.get('utm_source') || '', campaign: params.get('utm_campaign') || '', content: params.get('utm_content') || '' },
+        test: params.get('test') === '1'
+      };
+      fetch(window.KVIZ_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.j.error || 'Odeslání se nepovedlo.');
+          track('track', 'Lead', { content_name: 'kviz-' + (conceptKey || 'none') });
+          showResult(name);
+        })
+        .catch(function (err) {
+          btn.disabled = false; btn.textContent = 'Zobrazit můj výsledek';
+          errBox.textContent = (err && err.message && err.message.indexOf('Vyplňte') === 0) ? err.message : 'Nepodařilo se odeslat. Zkuste to prosím znovu, nebo nám zavolejte.';
+        });
+    });
+
+    function showResult(name) {
+      var est = estimate(answers);
+      var first = name.split(/\s+/)[0];
+      $('[data-result-title]').textContent = est.leads > 0
+        ? first + ', tady je, kolik vám utíká'
+        : first + ', odpovídáte rychle. Tady je, kde ještě ušetřit';
+      $('[data-r-leads]').textContent = fmt(est.leads);
+      $('[data-r-kc]').textContent = '~' + fmt(est.kc) + ' Kč';
+      var ol = $('[data-recs]');
+      ol.innerHTML = '';
+      recommendations(answers).forEach(function (r) {
+        var li = document.createElement('li');
+        var wrap = document.createElement('div');
+        var s = document.createElement('strong'); s.textContent = r[0];
+        wrap.appendChild(s); wrap.appendChild(document.createTextNode(r[1]));
+        li.appendChild(wrap); ol.appendChild(li);
+      });
+      if (answers.kdy === 'rozhlizim') {
+        $('[data-next-title]').textContent = 'Chcete to vidět v praxi?';
+        $('[data-next-text]').textContent = 'Nikam nespěcháte, chápeme. Nejrychleji si uděláte obrázek, když si agenta 3 dny zdarma vyzkoušíte na vlastních poptávkách.';
+      }
+      show('result');
+      $('[data-result-title]').focus({ preventScroll: true });
+    }
+
+    // Teaser: číslo rozmazané, ať je důvod vyplnit kontakt
+    $('[data-teaser]').textContent = '00 000 Kč';
+
+    // ── UTM do trialu ───────────────────────────────────────────────
+    var pass = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach(function (k) { if (params.get(k)) pass.set(k, params.get(k)); });
+    pass.set('c', 'kviz');
+    $$('[data-trial]').forEach(function (a) { a.href = '/vyzkouset?' + pass.toString(); });
+
+    // ── Meta Pixel jen se souhlasem ─────────────────────────────────
+    var KEY = 'nexivo-consent-marketing';
+    var queue = [];
+    function track(kind, name, data) {
+      if (window.fbq) window.fbq(kind, name, data || {}); else queue.push([kind, name, data || {}]);
+    }
+    function loadPixel() {
+      var id = window.NEXIVO_PIXEL_ID;
+      if (!id || window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', id);
+      window.fbq('track', 'PageView');
+      queue.forEach(function (q) { window.fbq(q[0], q[1], q[2]); });
+      queue = [];
+    }
+    var bar = $('.lp-consent');
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    if (stored === 'yes') loadPixel(); else if (stored !== 'no') bar.hidden = false;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent]'); if (!b) return;
+      var v = b.getAttribute('data-consent');
+      try { localStorage.setItem(KEY, v); } catch (err) {}
+      bar.hidden = true;
+      if (v === 'yes') loadPixel();
+    });
+    $('[data-consent-open]').addEventListener('click', function (e) { e.preventDefault(); bar.hidden = false; });
+
+    // ── Calendly ────────────────────────────────────────────────────
+    var modal = $('#booking-modal');
+    var closeBtn = $('.bm__close', modal);
+    var initialized = false, lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.classList.add('bm--open'); modal.removeAttribute('inert'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (!initialized) {
+        initialized = true;
+        var init = function () {
+          var u = window.CALENDLY_URL + '?utm_source=meta&utm_campaign=kviz-' + (conceptKey || 'none')
+            + '&name=' + encodeURIComponent($('#kz-name').value) + '&email=' + encodeURIComponent($('#kz-email').value);
+          window.Calendly.initInlineWidget({ url: u, parentElement: $('#booking-inline') });
+        };
+        if (window.Calendly) init(); else window.addEventListener('load', init, { once: true });
+      }
+      setTimeout(function () { closeBtn.focus(); }, 50);
+    }
+    function close() {
+      modal.classList.remove('bm--open'); modal.setAttribute('inert', ''); modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    $$('[data-cta="calendly"]').forEach(function (el) {
+      el.style.cursor = 'pointer'; el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    $('.bm__backdrop', modal).addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.addEventListener('message', function (e) {
+      if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+        track('trackCustom', 'QuizBooked', { concept: conceptKey || 'none' });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
