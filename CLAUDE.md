@@ -23,7 +23,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nexivo_inquiry.html         ← Poptávkový formulář (nexivoai.cz/nexivo_inquiry)
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
-├── diktafon.html, diktafon.js  ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
+├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing
 ├── vercel.json                 ← cleanUrls + redirects
@@ -224,6 +224,9 @@ dlouhé ticho, dělí řeč na WAV úseky do 90 s (limit těla ve Vercelu je 4,5
   Volitelné: `DIKTAFON_STT_MODEL`, `DIKTAFON_TEXT_MODEL`.
 - Kapitoly: hlasem („další kapitola, název…“, rozpozná AI) nebo tlačítkem (úsek s `title: true` = řeč do první pauzy).
   V uloženém textu je název řádek `# Název`; editor ho dělí na kapitoly, export znak # vynechá.
+- Po zastavení se z textu sám složí Word (`diktafon-docx.js`: titul, obsah s odkazy, kapitoly na nové stránce, bez knihoven)
+  a `?akce=mail` ho pošle přes Resend na adresu uloženou v zařízení. Čekající mail přežije výpadek i zavření stránky.
+  Potřebuje `RESEND_API_KEY` a ověřenou doménu odesílatele; volitelně `DIKTAFON_MAIL_FROM`.
 - Mikrofon povoluje hlavička `Permissions-Policy` ve `vercel.json`; bez ní nahrávání nefunguje.
 
 ---

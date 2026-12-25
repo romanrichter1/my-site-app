@@ -1,4 +1,4 @@
-// Diktafon: přepis zvukových úseků a jejich převod na knižní text přes OpenRouter.
+// Diktafon: přepis zvukových úseků, převod na knižní text (OpenRouter) a odeslání dokumentu mailem (Resend).
 // Nic neukládá — zvuk i texty drží jen prohlížeč.
 
 const crypto = require("crypto");
@@ -8,6 +8,8 @@ const STT_MODEL = process.env.DIKTAFON_STT_MODEL || "openai/whisper-large-v3";
 const TEXT_MODEL = process.env.DIKTAFON_TEXT_MODEL || "~anthropic/claude-sonnet-latest";
 const MAX_AUDIO = 4 * 1024 * 1024;
 const MAX_RAW = 20000;
+const MAX_DOC = 4 * 1024 * 1024;
+const MAIL_FROM = process.env.DIKTAFON_MAIL_FROM || "Diktafon <diktafon@nexivoai.cz>";
 
 const ALLOWED_ORIGINS = [
   "https://nexivoai.cz",
@@ -53,6 +55,7 @@ module.exports = async function handler(req, res) {
     if (req.query.akce === "overeni") return res.status(200).json({ ok: true });
     if (req.query.akce === "prepis") return await transcribe(req, res);
     if (req.query.akce === "uprava") return await edit(req, res);
+    if (req.query.akce === "mail") return await mail(req, res);
     return res.status(400).json({ error: "Neznámá akce." });
   } catch (err) {
     console.error("diktafon", err);
@@ -95,6 +98,39 @@ async function edit(req, res) {
   const text = String(choice?.message?.content || "").trim();
   if (!text || choice.finish_reason === "length") throw new Error(`Neúplná úprava (${choice?.finish_reason}).`);
   return res.status(200).json({ text: text === "[prázdné]" ? "" : text });
+}
+
+async function mail(req, res) {
+  const { komu, nazev, dokument, klic } = req.body || {};
+  const title = String(nazev || "").replace(/\s+/g, " ").trim().slice(0, 120) || "Nahrávka";
+  const doc = String(dokument || "");
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(String(komu || ""))) return res.status(400).json({ error: "E-mailová adresa není správně." });
+  // Každý .docx je zip, jeho base64 proto začíná „UEsD“.
+  if (!doc.startsWith("UEsD") || doc.length > MAX_DOC) return res.status(400).json({ error: "Dokument se nepodařilo připravit." });
+  if (!process.env.RESEND_API_KEY) return res.status(501).json({ error: "Odesílání mailů ještě není nastavené: na serveru chybí RESEND_API_KEY. Dokument si zatím stáhněte." });
+
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      // Opakovaný pokus po výpadku signálu nesmí poslat tentýž dokument dvakrát.
+      "Idempotency-Key": `diktafon-${String(klic || "").replace(/[^\w-]/g, "").slice(0, 80) || crypto.randomUUID()}`
+    },
+    body: JSON.stringify({
+      from: MAIL_FROM,
+      to: [komu],
+      subject: title,
+      text: `Dobrý den,\n\nv příloze je dokument „${title}“ z vašeho diktování.\n\nDiktafon Nexivo`,
+      attachments: [{ filename: `${title.replace(/[\\/:*?"<>|]+/g, "-")}.docx`, content: doc }]
+    })
+  });
+  if (!r.ok) {
+    const err = new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 500)}`);
+    err.publicMessage = "Dokument se nepodařilo odeslat mailem.";
+    throw err;
+  }
+  return res.status(200).json({ ok: true });
 }
 
 async function call(path, body) {

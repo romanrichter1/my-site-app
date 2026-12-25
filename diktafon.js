@@ -173,6 +173,7 @@ async function begin(rec, chapter) {
       me.seg = new Segmenter(me.rec.id, 0);
     }
     me.seg.onTitle = () => { if (live === me) { me.titled = Date.now(); beep(me); } };
+    me.from = me.seg.n;
     if (chapter) me.seg.chapter();
     await starting;
   } catch (e) {
@@ -254,6 +255,7 @@ async function finish() {
   let bad = null;
   if (me.seg) await me.seg.end().catch((e) => { bad = e; });
   if (!me.rec) return;
+  if (me.seg && me.seg.n > me.from) await queueMail(me.rec);
   await show(me.rec);
   if (bad) fail("Poslední část zvuku se nepodařilo uložit. V zařízení nejspíš došlo místo.");
   work();
@@ -291,6 +293,7 @@ async function work() {
     do {
       again = false;
       for (const rec of [...recs]) await convert(rec);
+      for (const rec of [...recs]) await sendMail(rec);
     } while (again);
     problem = ""; retry = 0;
   } catch (e) {
@@ -345,8 +348,42 @@ async function convert(rec) {
   }
 }
 
+/* ---------- dokument a mail ---------- */
+const mailTo = () => localStorage.getItem("diktafon-mail") || "";
+const makeDoc = (rec) => buildDocx(rec.name.trim() || "Bez názvu", parse(rec.clean).map((c, i) => ({ title: c.h ? label(c, i) : "", body: c.body })));
+const toBase64 = (blob) => new Promise((ok, no) => {
+  const r = new FileReader();
+  r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => no(r.error);
+  r.readAsDataURL(blob);
+});
+async function queueMail(rec) {
+  rec.mail = Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  rec.mailErr = ""; rec.sent = null;
+  await saveRec(rec);
+}
+async function sendMail(rec) {
+  const to = mailTo(), key = rec.mail;
+  if (!key || !to || gone(rec) || rec.importing || (live && live.rec === rec)) return;
+  if ((await segsOf(rec.id)).some((g) => g.n >= rec.edited)) return;
+  if (rec.clean.trim()) {
+    rec.mailing = true; paint();
+    try {
+      await api("mail", JSON.stringify({ komu: to, nazev: rec.name, klic: key, dokument: await toBase64(makeDoc(rec)) }));
+      rec.sent = to;
+    } catch (e) {
+      // Výpadek spojení a 5xx zkoušíme znovu; ostatní chyby čekají na člověka.
+      if (!e.status || e.status === 502 || e.status === 401) throw e;
+      rec.mailErr = e.message;
+    } finally { rec.mailing = false; }
+  }
+  if (gone(rec)) return;
+  if (rec.mail === key) rec.mail = null;
+  await saveRec(rec);
+  paint();
+}
+
 /* ---------- nahrávky ---------- */
-const saveRec = (r) => putRec({ id: r.id, name: r.name, created: r.created, clean: r.clean, prev: r.prev, edited: r.edited });
+const saveRec = (r) => putRec({ id: r.id, name: r.name, created: r.created, clean: r.clean, prev: r.prev, edited: r.edited, mail: r.mail || null, sent: r.sent || null });
 const upgrade = (r) => Object.assign(r, { gen: 0, busy: false });
 async function newRec(name) {
   const d = new Date();
@@ -383,6 +420,7 @@ async function importFile(file) {
     }
     await seg.end();
     rec.importing = false;
+    if (seg.n) await queueMail(rec);
     homeMsg("");
     await show(rec);
     work();
@@ -400,7 +438,12 @@ function fail(t) { $("err").textContent = t || ""; $("err").hidden = !t; }
 const words = (t) => (t.match(/\S+/g) || []).length;
 const wordy = (n) => `${n.toLocaleString("cs-CZ")} ${n === 1 ? "slovo" : n > 1 && n < 5 ? "slova" : "slov"}`;
 
+function mailForm(where) {
+  if (where === "home") $("homeMsg").before($("mail")); else $(where).append($("mail"));
+  $("to").value = mailTo();
+}
 function home() {
+  mailForm("home");
   open = null; stopAudio(); screen("home");
   $("list").replaceChildren(...recs.map((r) => {
     const li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("small");
@@ -412,6 +455,7 @@ function home() {
 async function show(rec) {
   open = rec; screen("detail"); fail(""); resetDel();
   $("name").value = rec.name;
+  mailForm("home");
   pick("text"); fillText();
   await paint();
 }
@@ -496,7 +540,12 @@ async function paint() {
   const secs = segs.reduce((a, g) => a + g.dur, 0);
   set("status", (left ? `Přepisuji řeč, zbývá úseků: ${left}` : rec.busy || pending ? "Skládám knižní text" : segs.length ? "Hotovo" : "Nezachytil jsem žádnou řeč")
     + (segs.length ? `, ${clock(secs)} řeči, ${wordy(words(plain(rec.clean)))}` : ""));
-  if (problem && pending) fail(problem); else if (!pending) fail("");
+  const to = mailTo();
+  set("sent", rec.mailing ? "Posílám dokument do mailu" : rec.mail && to ? `Dokument odejde na ${to}, jakmile bude hotový.` : rec.sent ? `Dokument odeslán na ${rec.sent}` : "");
+  if (rec.mail && !to && $("mail").parentNode !== $("mailSlot")) mailForm("mailSlot");
+  const waiting = pending || (rec.mail && to);
+  if (problem && waiting) fail(problem); else if (!waiting) fail(rec.mailErr);
+  $("send").disabled = $("word").disabled = !!pending || !rec.clean.trim() || !!rec.mailing;
   $("redo").disabled = !segs.length || !!pending;
   $("undo").hidden = !rec.prev || !!pending;
   const key = rec.id + ":" + segs.map((g) => g.n + ":" + (g.text === null)).join();
@@ -549,12 +598,27 @@ $("copy").onclick = async () => {
   catch { $("copy").textContent = "Nešlo to, stáhněte .txt"; }
   setTimeout(() => { $("copy").textContent = "Kopírovat"; }, 1800);
 };
-$("save").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + plain(open.clean)], { type: "text/plain;charset=utf-8" }));
-  a.download = (open.name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "nahravka") + ".txt";
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+$("mail").onsubmit = async (e) => {
+  e.preventDefault();
+  const v = $("to").value.trim();
+  if (v && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(v)) { $("mailMsg").textContent = "Zkontrolujte adresu, takhle neodejde."; return; }
+  localStorage.setItem("diktafon-mail", v);
+  $("mailMsg").textContent = v ? "Uloženo. Každý dokument sem odejde sám." : "Dokumenty se posílat nebudou.";
+  if (v && open) { if (!open.mail) await queueMail(open); mailForm("home"); }
+  paint(); work();
 };
+$("send").onclick = async () => {
+  if (!mailTo()) { mailForm("mailSlot"); $("to").focus(); return; }
+  await queueMail(open); paint(); work();
+};
+$("word").onclick = () => download(makeDoc(open), ".docx");
+$("save").onclick = () => download(new Blob(["\ufeff" + plain(open.clean)], { type: "text/plain;charset=utf-8" }), ".txt");
+function download(blob, ext) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (open.name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "nahravka") + ext;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
 $("redo").onclick = async () => {
   const r = open;
   r.prev = r.clean; r.clean = ""; r.edited = 0; r.gen++;
