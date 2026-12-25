@@ -32,7 +32,7 @@ let recs = [], open = null, live = null, tab = "text";
 /* ---------- dělení řeči na úseky, dlouhé ticho se zahazuje ---------- */
 class Segmenter {
   constructor(rec, n) {
-    Object.assign(this, { rec, n, pre: [], mins: [], bucket: 1, bn: 0, ema: 0, active: false, quiet: 0, writes: Promise.resolve(), error: null });
+    Object.assign(this, { rec, n, pre: [], mins: [], bucket: 1, bn: 0, ema: 0, active: false, title: false, quiet: 0, writes: Promise.resolve(), error: null });
     this.fresh();
   }
   fresh() { this.frames = []; this.voiced = 0; this.saved = 0; }
@@ -54,16 +54,21 @@ class Segmenter {
     } else this.quiet++;
     if (this.active) {
       this.frames.push(f);
-      if (this.quiet > 1.5 * FPS) this.active = false;
+      if (this.quiet > 1.5 * FPS) {
+        this.active = false;
+        // Název kapitoly je to, co zazní mezi klepnutím a první pauzou.
+        if (this.title) { this.close(); return; }
+      }
     } else { this.pre.push(f); if (this.pre.length > .5 * FPS) this.pre.shift(); }
 
     const len = this.frames.length;
     if (len >= 90 * FPS || (!this.active && ((len >= 25 * FPS) || (len && this.quiet > 6 * FPS)))) this.close();
     else if (len - this.saved >= 5 * FPS) this.store(false);
   }
+  chapter() { if (!this.title) this.close(); this.title = true; this.active = false; }
   store(closed) {
     this.saved = this.frames.length;
-    const { rec, n } = this, key = [rec, n];
+    const { rec, n, title } = this, key = [rec, n];
     if (closed && this.voiced < 10) {
       this.write((s) => { s("segs").delete(key); s("pcm").delete(key); });
       return false;
@@ -71,7 +76,7 @@ class Segmenter {
     const pcm = new Int16Array(this.frames.length * FRAME);
     this.frames.forEach((f, i) => pcm.set(f, i * FRAME));
     this.write((s) => {
-      s("segs").put({ rec, n, closed, dur: pcm.length / RATE, text: null });
+      s("segs").put({ rec, n, closed, title, dur: pcm.length / RATE, text: null });
       s("pcm").put(pcm.buffer, key);
     });
     return true;
@@ -81,7 +86,10 @@ class Segmenter {
       .then(() => { this.error = null; }, (e) => { this.error = e; });
   }
   close() {
-    if (this.frames.length && this.store(true)) { this.n++; this.writes.then(work); }
+    if (this.frames.length && this.store(true)) {
+      this.n++; this.writes.then(work);
+      if (this.title) { this.title = false; if (this.onTitle) this.onTitle(); }
+    }
     this.fresh();
   }
   async end() { this.close(); await this.writes; if (this.error) throw this.error; }
@@ -145,13 +153,13 @@ async function keepAwake() {
 }
 document.addEventListener("visibilitychange", keepAwake);
 
-async function begin(rec) {
+async function begin(rec, chapter) {
   if (live) return;
   const me = live = { rec, started: Date.now(), lost: 0, restarting: false };
   $("rec").hidden = false;
   $("state").textContent = "Zapínám mikrofon";
   $("sub").textContent = "Pokud se telefon zeptá, povolte přístup k mikrofonu.";
-  const mic = me.mic = new Mic((f) => me.seg && me.seg.push(f));
+  const mic = me.mic = new Mic((f) => { if (me.seg && Date.now() > (me.deaf || 0)) me.seg.push(f); });
   try {
     if (!navigator.mediaDevices) throw new Error("nomic");
     const starting = mic.start();
@@ -164,6 +172,8 @@ async function begin(rec) {
       me.isNew = true;
       me.seg = new Segmenter(me.rec.id, 0);
     }
+    me.seg.onTitle = () => { if (live === me) { me.titled = Date.now(); beep(me); } };
+    if (chapter) me.seg.chapter();
     await starting;
   } catch (e) {
     mic.stop();
@@ -179,6 +189,16 @@ async function begin(rec) {
   me.started = Date.now();
   keepAwake();
   me.timer = setInterval(() => tick(me), 100);
+}
+
+function beep(me) {
+  const ctx = me.mic.ctx;
+  if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.value = 880; g.gain.value = .25;
+  o.connect(g).connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime + .15);
+  me.deaf = Date.now() + 250;
 }
 
 const hist = Array(21).fill(0);
@@ -213,9 +233,10 @@ function tick(me) {
   const storageBad = me.seg.error;
   $("rec").className = dead || storageBad ? "bad" : me.seg.active ? "" : "pause";
   set("time", clock((now - me.started - me.lost - (me.deadSince ? now - me.deadSince : 0)) / 1000));
-  set("state", storageBad ? "Zvuk se neukládá" : dead ? "Mikrofon neběží" : me.seg.active ? "Poslouchám" : "Čekám, až budete mluvit");
+  set("state", storageBad ? "Zvuk se neukládá" : dead ? "Mikrofon neběží" : me.seg.title ? "Řekněte název kapitoly" : now - me.titled < 5000 ? "Název mám, pokračujte" : me.seg.active ? "Poslouchám" : "Čekám, až budete mluvit");
   set("sub", storageBad ? "V telefonu nejspíš došlo místo. Zastavte nahrávání a uvolněte ho."
     : dead ? "Zkouším ho znovu zapnout. Bezpečně zastavte a podívejte se na telefon."
+    : me.seg.title ? "Po názvu chvíli počkejte. Až pípnu, mluvte dál."
     : me.lost > 3000 ? `Nahrávání mezitím ${clock(me.lost / 1000)} stálo. Teď zase běží.`
     : navigator.onLine ? "Nahrávání běží i při dlouhé pauze." : "Bez signálu. Nahrávám dál a text se dopíše později.");
   hist.push(dead ? 0 : me.seg.level || 0); hist.shift();
@@ -308,7 +329,7 @@ async function convert(rec) {
     const recording = live && live.rec === rec || rec.importing;
     // Za jízdy upravujeme jen plné dávky, zbytek až po zastavení, aby AI měla celé myšlenky.
     if (recording && take.length === ready.length) return;
-    const prepis = take.map((g) => g.text).join("\n").trim(), gen = rec.gen;
+    const prepis = take.map((g) => g.title ? `[NOVÁ KAPITOLA: ${g.text}]` : g.text).join("\n").trim(), gen = rec.gen;
     let text = "";
     if (prepis) {
       rec.busy = true; paint();
@@ -383,7 +404,7 @@ function home() {
   open = null; stopAudio(); screen("home");
   $("list").replaceChildren(...recs.map((r) => {
     const li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("b"), s = document.createElement("small");
-    n.textContent = r.name || "Bez názvu"; s.textContent = wordy(words(r.clean));
+    n.textContent = r.name || "Bez názvu"; s.textContent = wordy(words(plain(r.clean)));
     b.append(n, s); b.onclick = () => show(r); li.append(b);
     return li;
   }));
@@ -394,18 +415,70 @@ async function show(rec) {
   pick("text"); fillText();
   await paint();
 }
-function grow() { const t = $("text"), y = window.scrollY; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; window.scrollTo(0, y); }
+/* Kapitoly drží jeden text, název kapitoly je řádek začínající znakem #. */
+function parse(t) {
+  const out = [{ h: false, title: "", body: "" }];
+  for (const line of t.split("\n")) {
+    const m = /^#(?: (.*))?$/.exec(line);
+    if (m) out.push({ h: true, title: (m[1] || "").trim(), body: "" });
+    else out[out.length - 1].body += line + "\n";
+  }
+  for (const c of out) c.body = c.body.trim();
+  if (out.length > 1 && !out[0].body) out.shift();
+  return out;
+}
+const join = (cs) => cs.map((c) => (c.h ? `# ${c.title}\n\n` : "") + c.body).join("\n\n").trim();
+const label = (c, i) => c.title || `Kapitola ${i + 1}`;
+const plain = (t) => { const cs = parse(t); return cs.map((c, i) => (c.h ? label(c, i) + "\n\n" : "") + c.body).join("\n\n\n").trim(); };
+function grow(t) { const y = window.scrollY; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; window.scrollTo(0, y); }
+const growAll = () => $("text").querySelectorAll("textarea").forEach(grow);
+function toc(cs) {
+  $("toc").hidden = tab !== "text" || cs.length < 2;
+  $("toc").replaceChildren(...cs.map((c, i) => {
+    const b = document.createElement("button");
+    b.textContent = label(c, i);
+    b.onclick = () => $("text").children[i].scrollIntoView({ behavior: "smooth" });
+    return b;
+  }));
+}
 function fillText() {
-  const t = $("text"), a = t.selectionStart, b = t.selectionEnd, focus = document.activeElement === t;
-  t.value = open.clean;
-  if (focus) t.setSelectionRange(a, b);
-  grow();
+  const rec = open, cs = parse(rec.clean), box = $("text"), was = document.activeElement;
+  const at = box.contains(was) && was.dataset.i ? [was.tagName, was.dataset.i, was.selectionStart, was.selectionEnd] : null;
+  const changed = () => { rec.clean = join(cs); later(rec); };
+  box.replaceChildren(...cs.map((c, i) => {
+    const el = document.createElement("section"), h = document.createElement("input"), t = document.createElement("textarea");
+    h.value = c.title; h.dataset.i = t.dataset.i = i;
+    h.placeholder = c.h ? `Kapitola ${i + 1}` : "Název kapitoly";
+    h.setAttribute("aria-label", `Název kapitoly ${i + 1}`);
+    h.oninput = () => { c.title = h.value; if (c.title) c.h = true; toc(cs); changed(); };
+    t.value = c.body;
+    t.placeholder = "Text se tu objeví, jakmile se nahrávka převede.";
+    t.setAttribute("aria-label", `Text kapitoly ${i + 1}`);
+    t.oninput = () => { c.body = t.value; grow(t); changed(); };
+    el.append(h, t);
+    if (i) {
+      const b = document.createElement("button");
+      b.textContent = "Spojit s předchozí kapitolou";
+      b.onclick = () => {
+        cs[i - 1].body = [cs[i - 1].body, c.title, c.body].filter(Boolean).join("\n\n");
+        cs.splice(i, 1); changed(); fillText();
+      };
+      el.append(b);
+    }
+    return el;
+  }));
+  toc(cs); growAll();
+  if (at) {
+    const f = box.querySelector(`${at[0]}[data-i="${at[1]}"]`);
+    if (f) { f.focus({ preventScroll: true }); f.setSelectionRange(at[2], at[3]); }
+  }
 }
 function pick(which) {
   tab = which;
   $("text").hidden = which !== "text"; $("raw").hidden = which !== "raw";
   $("tabText").setAttribute("aria-selected", which === "text"); $("tabRaw").setAttribute("aria-selected", which === "raw");
-  if (which === "text") grow();
+  $("toc").hidden = which !== "text" || $("toc").children.length < 2;
+  if (which === "text") growAll();
   paint();
 }
 const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>', HALT = '<svg viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg>';
@@ -422,18 +495,18 @@ async function paint() {
   const pending = left || segs.some((g) => g.n >= rec.edited);
   const secs = segs.reduce((a, g) => a + g.dur, 0);
   set("status", (left ? `Přepisuji řeč, zbývá úseků: ${left}` : rec.busy || pending ? "Skládám knižní text" : segs.length ? "Hotovo" : "Nezachytil jsem žádnou řeč")
-    + (segs.length ? `, ${clock(secs)} řeči, ${wordy(words(rec.clean))}` : ""));
+    + (segs.length ? `, ${clock(secs)} řeči, ${wordy(words(plain(rec.clean)))}` : ""));
   if (problem && pending) fail(problem); else if (!pending) fail("");
   $("redo").disabled = !segs.length || !!pending;
   $("undo").hidden = !rec.prev || !!pending;
-  const key = rec.id + segs.map((g) => g.n + ":" + (g.text === null)).join();
+  const key = rec.id + ":" + segs.map((g) => g.n + ":" + (g.text === null)).join();
   if (tab !== "raw") { shown = ""; return; }
   if (key === shown) return;
   shown = key; stopAudio();
   $("raw").replaceChildren(...segs.map((g) => {
     const p = document.createElement("p"), b = document.createElement("button"), s = document.createElement("span");
     b.innerHTML = PLAY; b.setAttribute("aria-label", "Přehrát úsek " + (g.n + 1));
-    s.textContent = g.text === null ? "Čeká na přepis" : g.text || "Bez řeči";
+    s.textContent = (g.title ? "Název kapitoly: " : "") + (g.text === null ? "čeká na přepis" : g.text || "bez řeči");
     b.onclick = async () => {
       const same = audio && audio.btn === b;
       stopAudio();
@@ -460,6 +533,8 @@ $("gate").onsubmit = async (e) => {
 };
 $("new").onclick = () => { homeMsg(""); begin(null); };
 $("more").onclick = () => { stopAudio(); fail(""); begin(open); };
+$("moreChap").onclick = () => { stopAudio(); fail(""); begin(open, true); };
+$("chap").onclick = () => { if (live && live.timer) live.seg.chapter(); };
 $("stop").onclick = finish;
 $("back").onclick = home;
 $("file").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) importFile(f); };
@@ -467,17 +542,16 @@ $("tabText").onclick = () => pick("text");
 $("tabRaw").onclick = () => pick("raw");
 let saveTimer;
 const later = (rec) => { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveRec(rec).catch(() => fail("Změny se nepodařilo uložit. V zařízení nejspíš došlo místo.")), 300); };
-$("text").oninput = () => { open.clean = $("text").value; grow(); later(open); };
 $("name").oninput = () => { open.name = $("name").value; later(open); };
 window.addEventListener("pagehide", () => { if (open) saveRec(open); });
 $("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText(open.clean); $("copy").textContent = "Zkopírováno"; }
-  catch { $("text").select(); $("copy").textContent = "Text je označený"; }
+  try { await navigator.clipboard.writeText(plain(open.clean)); $("copy").textContent = "Zkopírováno"; }
+  catch { $("copy").textContent = "Nešlo to, stáhněte .txt"; }
   setTimeout(() => { $("copy").textContent = "Kopírovat"; }, 1800);
 };
 $("save").onclick = () => {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + open.clean], { type: "text/plain;charset=utf-8" }));
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + plain(open.clean)], { type: "text/plain;charset=utf-8" }));
   a.download = (open.name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "nahravka") + ".txt";
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };

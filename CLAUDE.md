@@ -222,6 +222,8 @@ dlouhé ticho, dělí řeč na WAV úseky do 90 s (limit těla ve Vercelu je 4,5
 - `?akce=prepis` → OpenRouter `/audio/transcriptions`, `?akce=uprava` → `/chat/completions` (prompt `RULES`).
 - **Povinné proměnné ve Vercelu:** `OPENROUTER_API_KEY`, `DIKTAFON_KOD` (dlouhý kód, pokusy se neomezují).
   Volitelné: `DIKTAFON_STT_MODEL`, `DIKTAFON_TEXT_MODEL`.
+- Kapitoly: hlasem („další kapitola, název…“, rozpozná AI) nebo tlačítkem (úsek s `title: true` = řeč do první pauzy).
+  V uloženém textu je název řádek `# Název`; editor ho dělí na kapitoly, export znak # vynechá.
 - Mikrofon povoluje hlavička `Permissions-Policy` ve `vercel.json`; bez ní nahrávání nefunguje.
 
 ---

@@ -47,7 +47,13 @@ main{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20
 .tabs{display:flex;gap:6px;margin:22px 0 14px}
 .tabs button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;font-weight:600;color:var(--ink-500)}
 .tabs [aria-selected=true]{background:var(--ink-1000);color:var(--bone-50)}
-#text{display:block;width:100%;min-height:46vh;border:0;border-radius:26px;background:#fff;padding:26px 24px;font:19px/1.7 Georgia,serif;resize:none;overflow:hidden;box-shadow:0 8px 30px rgba(10,10,10,.05)}
+#text{display:grid;gap:18px}
+#text section{border-radius:26px;background:#fff;box-shadow:0 8px 30px rgba(10,10,10,.05);padding:22px 24px;scroll-margin-top:16px}
+#text input{width:100%;border:0;background:none;padding:0;min-height:44px;font:600 27px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+#text section button{border:0;background:none;padding:0;min-height:44px;color:var(--ink-500);text-decoration:underline;font-size:15px}
+#toc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px}
+#toc button{flex:none;min-height:44px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 16px;border:1px solid var(--ink-200);border-radius:999px;background:#fff}
+#text textarea{display:block;width:100%;min-height:140px;border:0;background:none;padding:8px 0;font:19px/1.7 Georgia,serif;resize:none;overflow:hidden}
 #raw p{margin:0;padding:14px 0;border-top:1px solid var(--ink-100);display:grid;grid-template-columns:52px 1fr;gap:12px;overflow-wrap:anywhere}
 #raw p:first-child{border:0}
 #raw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink-200);background:#fff;padding:0}
@@ -60,7 +66,9 @@ main{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20
 #bars i{width:7px;height:100%;border-radius:9px;background:var(--lime-500);transform:scaleY(.05)}
 .pause #bars i{background:var(--ink-500)}
 .bad #state{color:#FF9A8A}
-#stop{width:100%;max-width:560px;min-height:128px;border:0;border-radius:32px;background:var(--bone-50);color:#0A0A0A;font-size:26px;font-weight:700}
+.keys{width:100%;max-width:560px;display:grid;gap:14px}
+#chap{min-height:128px;border:0;border-radius:32px;background:var(--lime-500);color:#0A0A0A;font-size:26px;font-weight:700}
+#stop{min-height:84px;border:0;border-radius:32px;background:var(--bone-50);color:#0A0A0A;font-size:21px;font-weight:700}
 </style>
 </head>
 <body>
@@ -86,7 +94,9 @@ main{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20
       <ul>
         <li>Spusťte nahrávání před jízdou, telefon dejte do držáku a na nabíječku.</li>
         <li>Displej musí zůstat rozsvícený. Stránka ho drží sama, jen telefon nezamykejte a nepřepínejte aplikaci.</li>
-        <li>Za jízdy můžete říct „nová kapitola“, „nový odstavec“ nebo „škrtni poslední větu“.</li>
+        <li>Další kapitolu založíte hlasem: „Další kapitola. Název: Cesta domů.“ A mluvíte dál.</li>
+        <li>Nebo klepněte na velké tlačítko Další kapitola, řekněte název a po pípnutí pokračujte v textu.</li>
+        <li>Funguje i „nový odstavec“ a „škrtni poslední větu“.</li>
         <li>Bez signálu se nahrává dál. Text se dopíše, až se připojení vrátí.</li>
       </ul>
       <p class="muted">Nahrávky zůstávají jen v tomto prohlížeči. K převodu na text se zvuk posílá přes službu OpenRouter. Hotový text si pravidelně ukládejte jinam.</p>
@@ -102,10 +112,12 @@ main{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20
       <button role="tab" id="tabText" aria-selected="true" aria-controls="text">Knižní text</button>
       <button role="tab" id="tabRaw" aria-selected="false" aria-controls="raw">Co jste řekli</button>
     </div>
-    <textarea id="text" aria-label="Knižní text" placeholder="Text se tu objeví, jakmile se nahrávka převede."></textarea>
+    <div id="toc" aria-label="Kapitoly" hidden></div>
+    <div id="text"></div>
     <div id="raw" class="card" hidden></div>
     <div class="row" style="margin-top:18px">
       <button class="btn primary" id="more">Pokračovat v mluvení</button>
+      <button class="btn primary" id="moreChap">Mluvit další kapitolu</button>
       <button class="btn" id="copy">Kopírovat</button>
       <button class="btn" id="save">Stáhnout .txt</button>
       <button class="btn" id="redo">Přepsat znovu</button>
@@ -121,7 +133,10 @@ main{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20
     <div id="state" role="status"></div><p id="sub"></p>
     <div id="bars" aria-hidden="true" style="justify-content:center"></div>
   </div>
-  <button id="stop">Zastavit a převést na text</button>
+  <div class="keys">
+    <button id="chap">Další kapitola</button>
+    <button id="stop">Zastavit a převést na text</button>
+  </div>
 </div>
 
 <script src="/diktafon.js" defer></script>
