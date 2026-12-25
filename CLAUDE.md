@@ -23,6 +23,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nexivo_inquiry.html         ← Poptávkový formulář (nexivoai.cz/nexivo_inquiry)
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
+├── diktafon.html, diktafon.js  ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing
 ├── vercel.json                 ← cleanUrls + redirects
@@ -209,6 +210,19 @@ Ochrana: jen POST, kontrola `Origin`, honeypot pole `website`, serverová valida
 `FAKTUROID_SLUG`, `FAKTUROID_CLIENT_ID`, `FAKTUROID_CLIENT_SECRET`, `FAKTUROID_USER_AGENT`,
 `FAKTUROID_VAT_RATE`, `FAKTUROID_DUE_DAYS`, `NOTIFY_EMAIL`.
 Volitelné, zatím nenastavené: `RESEND_API_KEY`, `MAIL_FROM` — bez nich se jen neposílají maily.
+
+---
+
+## Diktafon (`diktafon.html` + `diktafon.js` + `api/diktafon.js`)
+
+Dlouhé diktování v autě (iPhone, displej svítí) → knižní text. Klient bere PCM přes AudioWorklet, zahazuje
+dlouhé ticho, dělí řeč na WAV úseky do 90 s (limit těla ve Vercelu je 4,5 MB) a každých 5 s ukládá do IndexedDB.
+Úseky se přepisují průběžně, bez signálu čekají ve frontě. Server nic neukládá.
+
+- `?akce=prepis` → OpenRouter `/audio/transcriptions`, `?akce=uprava` → `/chat/completions` (prompt `RULES`).
+- **Povinné proměnné ve Vercelu:** `OPENROUTER_API_KEY`, `DIKTAFON_KOD` (dlouhý kód, pokusy se neomezují).
+  Volitelné: `DIKTAFON_STT_MODEL`, `DIKTAFON_TEXT_MODEL`.
+- Mikrofon povoluje hlavička `Permissions-Policy` ve `vercel.json`; bez ní nahrávání nefunguje.
 
 ---
 

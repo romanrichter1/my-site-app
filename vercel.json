@@ -46,7 +46,7 @@
   ],
   "headers": [
     {
-      "source": "/(business|maestro_barbershop|tictactoe|nexivo_coldemail|nexivo_email_mailchimp_penziony|schuzka)(.html)?",
+      "source": "/(business|maestro_barbershop|tictactoe|nexivo_coldemail|nexivo_email_mailchimp_penziony|schuzka|diktafon)(.html)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "source": "/(portal|portal/.*|vyzkouset)",
+      "source": "/(portal|portal/.*|vyzkouset|diktafon)",
       "headers": [
         {
           "key": "Permissions-Policy",
