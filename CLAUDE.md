@@ -141,6 +141,10 @@ Page is `noindex` (form page, not for search engines).
 **Portal + free trial (proxied, `vercel.json` rewrites):** `/portal/*` and `/vyzkouset` are served by the
 separate Vite app `nikec17/nexivo-portal` (nexivo-portal.vercel.app, built with `base: '/portal/'`).
 Trial clients and paying clients share the same portal; it adapts to the account's plan.
+
+**Videoeditor (proxied):** `/videoeditor/*` is served by the separate Node app `romanrichter1/nexivo-videoeditor` on Render
+(nexivo-strih.onrender.com, which accepts the `/videoeditor` prefix). Internal tool, `noindex`. AI and transcription calls go from the browser straight to Render.
+
 CTAs „Vyzkoušet zdarma“ (nav + hero) link to `/vyzkouset`.
 
 „Zapomenuté heslo?“ calls `resetPasswordForEmail` (redirect to `/portal/`, the portal shows the new-password form).

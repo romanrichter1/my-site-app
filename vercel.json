@@ -46,6 +46,15 @@
   ],
   "headers": [
     {
+      "source": "/videoeditor(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(business|maestro_barbershop|tictactoe|nexivo_coldemail|nexivo_email_mailchimp_penziony|schuzka)(.html)?",
       "headers": [
         {
@@ -90,6 +99,18 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/videoeditor",
+      "destination": "https://nexivo-strih.onrender.com/videoeditor/"
+    },
+    {
+      "source": "/videoeditor/",
+      "destination": "https://nexivo-strih.onrender.com/videoeditor/"
+    },
+    {
+      "source": "/videoeditor/:path*",
+      "destination": "https://nexivo-strih.onrender.com/videoeditor/:path*"
+    },
     {
       "source": "/vyzkouset",
       "destination": "https://nexivo-portal.vercel.app/portal/vyzkouset"
