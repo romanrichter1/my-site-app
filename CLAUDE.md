@@ -65,7 +65,7 @@ The "APPLE-STYLE LAYER" at the end of `nexivo_marketing.css` overrides the legac
 Positioning: Nexivo sells ONLY AI agents to service firms with 5+ employees. No prices on the site.
 
 Sections in order:
-- Hero (`.hero--center`: eyebrow pill → title with lime underline `.hero__mark` → sub → 2 CTAs → `.hero__checks` trust row incl. guarantee link → `.taskdemo` „Zadej úkol“ interactive demo below: 3 task chips, tool rail, steps, result card; autoplays until first click)
+- Hero (`.hero--center`: title with lime underline `.hero__mark` → sub → 2 CTAs → `.hero__checks` trust row incl. guarantee link → `.taskdemo` „Zadej úkol“ interactive demo below: 3 task chips, tool rail, steps, result card; autoplays until first click)
 - Agenti v akci (`#agenti`) — `[data-agtabs]` tabs, one agent at a time (Czech names as in the portal): result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile
 - Agent není ChatGPT (`#jak-agent-pracuje`) — `[data-vs-duel]` comparison scrubbed by scroll (GPT rows strike through, agent rows + checks pop in, score 0→4/4, `.vs__badge`), mobile toggle kept; `[data-flow]` steps lighting up
 - Pro koho (`#pro-koho`)
