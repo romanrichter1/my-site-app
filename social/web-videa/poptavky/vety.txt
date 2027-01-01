@@ -1,0 +1,11 @@
+0.35|Sobota, devět večer. Přijde vám poptávka.
+0.42|Vy jste s rodinou, tak si řeknete: odepíšu v pondělí.
+0.38|V pondělí zavoláte. A on už má někoho jiného.
+0.38|Ani nemuseli být levnější. Prostě se mu ozvali dřív.
+0.45|S agentem na poptávky to jde jinak.
+0.32|Zákazník napíše a do minuty máte připravenou odpověď, i s volným termínem.
+0.42|Vy ji jen schválíte. Klidně z gauče.
+0.4|Nejdřív si půl hodiny zavoláme, pak to napojíme na váš e-mail.
+0.16|A do čtrnácti dnů od podpisu to běží.
+0.45|Klikněte na Domluvit ukázku a vezměte s sebou jednu poptávku.
+0.18|Ukážeme vám, co by na ni agent napsal.

@@ -1,12 +1,13 @@
 // Usage (from repo root):
 //   python3 -m http.server 8790 &
-//   NODE_PATH=$(npm root -g) node social/tools/render-reel.js social/reels/<name>/index.html out.mp4 [seconds] [workers]
+//   NODE_PATH=$(npm root -g) node social/tools/render-reel.js social/reels/<name>/index.html out.mp4 [seconds] [workers] [1920x1080]
 // The page must expose window.TL (paused GSAP timeline) and window.READY (fonts promise).
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
-const [,, page, out, secsArg, workersArg] = process.argv;
+const [,, page, out, secsArg, workersArg, sizeArg] = process.argv;
 const FPS = 30, W = +(workersArg || 4);
+const [width, height] = (sizeArg || '1080x1920').split('x').map(Number);
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-'));
   const b = await chromium.launch();
@@ -16,7 +17,7 @@ const FPS = 30, W = +(workersArg || 4);
   await probe.close();
   const n = Math.round(FPS * secs) + 1, errs = [];
   await Promise.all(Array.from({ length: W }, async (_, w) => {
-    const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+    const p = await b.newPage({ viewport: { width, height } });
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://localhost:8790/${page}`, { waitUntil: 'load' });
     await p.evaluate(() => window.READY.then(() => {}));

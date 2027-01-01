@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Poptávky, video na web</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+#clock { left: 0; width: 100%; top: 250px; text-align: center; font-size: 560px; }
+#clock span { display: inline-block; }
+#notif { left: 300px; top: 330px; width: 1320px; padding: 54px 60px; display: flex; gap: 46px; align-items: center; }
+#notif b { display: block; font-size: 62px; letter-spacing: -.02em; } #notif p { font-size: 46px; line-height: 1.3; color: var(--grey); margin-top: 12px; }
+.app { width: 170px; height: 170px; border-radius: 42px; background: var(--lime); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.badge { width: 110px; height: 110px; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 62px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.tile { width: 400px; height: 430px; border-radius: 44px; background: #fff; box-shadow: 0 40px 90px rgba(0,0,0,.18); overflow: hidden; text-align: center; }
+.tile u { display: block; height: 104px; background: var(--ink); color: #fff; text-decoration: none; font-size: 44px; font-weight: 700; line-height: 104px; }
+.tile b { display: block; font-family: Fr; font-weight: 400; font-size: 250px; line-height: 300px; letter-spacing: -.04em; }
+.tile.on { background: var(--lime); }
+.bub { background: var(--ink); color: #fff; border-radius: 70px 70px 70px 16px; padding: 46px 76px 60px; }
+.stamp { border: 14px solid var(--lime); color: var(--lime); border-radius: 30px; padding: 16px 50px 24px; font-weight: 900; font-size: 150px; letter-spacing: .02em; line-height: 1; white-space: nowrap; }
+.lane { left: 130px; width: 1660px; height: 170px; border-radius: 99px; background: var(--bone3); }
+.run { height: 170px; border-radius: 99px; display: flex; align-items: center; justify-content: flex-end; padding-right: 50px; font-size: 62px; font-weight: 800; white-space: nowrap; left: 130px; }
+.mailc { width: 660px; padding: 46px 50px; } .mailc h4 { font-size: 46px; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; white-space: nowrap; } .mailc p { font-size: 42px; line-height: 1.36; }
+.slot { padding: 18px 34px; border-radius: 26px; background: var(--lime); color: var(--ink); font-size: 46px; font-weight: 800; white-space: nowrap; }
+#btn { left: 460px; top: 360px; width: 1000px; height: 300px; border-radius: 150px; background: var(--lime); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 40px; font-size: 150px; font-weight: 800; letter-spacing: -.04em; }
+.step { width: 560px; height: 640px; padding: 54px 50px; }
+.step .no { font-family: Fr; font-size: 110px; line-height: 1; } .step h3 { font-size: 74px; line-height: 1.06; letter-spacing: -.035em; position: absolute; left: 50px; right: 30px; bottom: 56px; }
+.step .ic { right: 44px; top: 44px; width: 210px; height: 210px; background: var(--lime); }
+#days i { position: absolute; width: 118px; height: 118px; border-radius: 28px; background: rgba(10,10,10,.13); }
+#days i::after { content: ""; position: absolute; inset: 0; border-radius: 28px; background: var(--ink); transform: scale(var(--k, 0)); }
+#cta { left: 410px; top: 400px; width: 1100px; height: 230px; border-radius: 120px; background: var(--lime); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 800; letter-spacing: -.035em; }
+</style></head>
+<body><div id="stage">
+
+<section class="sc ink" id="s1"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="moon" style="left:110px;top:60px;width:250px;height:250px;border-radius:50%;background:var(--lime)"><div class="ab" style="left:75px;top:-28px;width:235px;height:235px;border-radius:50%;background:var(--ink)"></div></div>
+  <div class="c d" id="sob" style="top:360px;font-size:400px">Sobota</div>
+  <div class="ab d" id="clock"><span>2</span><span>1</span><span id="col">:</span><span>0</span><span>4</span></div>
+  <div class="card" id="notif"><div class="app"><span data-i="mail" data-s="104"></span></div><div><b>Nová poptávka</b><p>Chtěli bychom zrekonstruovat koupelnu. Kdy můžete přijet?</p></div></div>
+  <div class="ab badge" id="bdg" style="left:1560px;top:282px">1</div>
+</div></section>
+
+<section class="sc bone" id="s2"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="fam" style="left:0;width:1920px;top:0;height:1080px">
+    <div class="c d" id="rod" style="top:120px;font-size:230px">Vy jste s <i>rodinou</i></div>
+    <svg class="ab" style="left:360px;top:430px;overflow:visible" width="1200" height="600" viewBox="0 0 1200 600">
+      <g id="sofa"><rect x="60" y="210" width="1080" height="330" rx="90" fill="#DDD8C8"/><rect x="0" y="290" width="190" height="270" rx="80" fill="#C5E832"/><rect x="1010" y="290" width="190" height="270" rx="80" fill="#C5E832"/></g>
+      <g class="per"><rect x="235" y="180" width="210" height="290" rx="100" fill="#0A0A0A"/><circle cx="340" cy="105" r="78" fill="#0A0A0A"/></g>
+      <g class="per"><rect x="765" y="190" width="200" height="280" rx="100" fill="#5E5E63"/><circle cx="865" cy="120" r="74" fill="#5E5E63"/></g>
+      <g class="per"><rect x="465" y="310" width="130" height="170" rx="64" fill="#C5E832"/><circle cx="530" cy="262" r="52" fill="#C5E832"/></g>
+      <g class="per"><rect x="620" y="330" width="120" height="150" rx="60" fill="#A1A1A6"/><circle cx="680" cy="284" r="48" fill="#A1A1A6"/></g>
+      <rect id="seat" x="100" y="430" width="1000" height="130" rx="60" fill="#EFEDE6" stroke="#DDD8C8" stroke-width="6"/>
+    </svg>
+  </div>
+  <div class="ab bub" id="bub" style="left:160px;top:120px"><span class="d" style="font-size:210px;display:block">„Odepíšu <i style="color:var(--lime)">v pondělí</i>.“</span></div>
+  <div class="ab tile" style="left:270px;top:510px"><u>sobota</u><b>6</b></div>
+  <div class="ab tile" style="left:760px;top:510px"><u>neděle</u><b>7</b></div>
+  <div class="ab tile on" style="left:1250px;top:510px"><u>pondělí</u><b>8</b></div>
+</div></section>
+
+<section class="sc ink" id="s3"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="call" style="inset:0">
+    <div class="ic" id="tel" style="left:770px;top:250px;width:380px;height:380px;background:var(--lime);color:var(--ink)"><span data-i="phone" data-s="210"></span></div>
+    <div class="c d" id="zav" style="top:690px;font-size:190px">V pondělí zavoláte</div>
+  </div>
+  <div class="ab" id="rep" style="inset:0">
+    <div class="c d" id="uz" style="top:150px;font-size:290px;width:1120px">Už má</div>
+    <div class="c d" id="jin" style="top:430px;font-size:330px"><i style="color:var(--lime)">někoho jiného</i></div>
+    <div class="ab stamp" id="pozde" style="left:1060px;top:150px">POZDĚ</div>
+  </div>
+</div></section>
+
+<section class="sc bone" id="s4"><div class="cam"><div class="dots"></div>
+  <div class="ab d" id="lev" style="left:130px;top:110px;font-size:230px">Levnější? <i id="ne">Nebyli.</i></div>
+  <div class="ab d" id="driv" style="left:130px;top:100px;font-size:280px">Ozvali se <span class="hl" id="hl4">dřív</span></div>
+  <div class="ab lane" style="top:470px"></div><div class="ab lane" style="top:690px"></div>
+  <div class="ab run" id="r1" style="top:470px;background:var(--lime);width:640px">Jiná firma</div>
+  <div class="ab run" id="r2" style="top:690px;background:var(--ink);color:#fff;width:300px">Vy</div>
+  <div class="ab" id="flag" style="left:1700px;top:440px;width:26px;height:450px;background:repeating-linear-gradient(0deg,var(--ink) 0 26px,#fff 26px 52px)"></div>
+  <div class="ab ic" id="ok4" style="left:1625px;top:465px;width:180px;height:180px;background:var(--ink);color:var(--lime)"><span data-i="check" data-s="120" data-w="3"></span></div>
+</div></section>
+
+<section class="sc lime" id="s5"><div class="cam"><div class="dots"></div>
+  <div class="ab d" id="a1" style="left:130px;top:150px;font-size:330px">S agentem</div>
+  <div class="ab d" id="a2" style="left:230px;top:540px;font-size:370px">to jde <i>jinak</i></div>
+  <img class="ab" id="logo5" src="../../../brand/icon-1024.png" style="left:1480px;top:90px;width:320px">
+</div></section>
+
+<section class="sc bone" id="s6"><div class="cam"><div class="dots"></div>
+  <div class="note">Ilustrativní ukázka</div>
+  <div class="ab d" id="h6" style="left:110px;top:80px;font-size:150px">Odpověď <span class="hl" id="hl6">do minuty</span></div>
+  <div class="ab pill" id="tim" style="left:1330px;top:112px;background:var(--ink);color:#fff;font-size:64px;font-variant-numeric:tabular-nums"><span style="width:30px;height:30px;border-radius:50%;background:var(--lime)"></span><span>0:<span id="sec">00</span></span></div>
+  <svg class="ab ln" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><path id="ln1" d="M760 570H1140" stroke="#0A0A0A" stroke-width="8" stroke-dasharray="4 26"/></svg>
+  <div class="card mailc" id="m1" style="left:110px;top:330px"><h4><span data-i="mail" data-s="62"></span>Poptávka 21:04</h4><p>Dobrý den, chtěli bychom zrekonstruovat koupelnu. Kdy byste se mohli přijet podívat?</p></div>
+  <img class="ab" id="ag6" src="../../../brand/icon-1024.png" style="left:830px;top:445px;width:250px">
+  <div class="card mailc" id="m2" style="left:1120px;top:330px;width:690px;height:560px;background:var(--ink);color:#fff"><h4 style="color:var(--lime)"><span data-i="chat" data-s="62"></span>Připraveno 21:05</h4><p id="typ">Dobrý den, rádi přijedeme. Pošlete prosím rozměry a pár fotek. Hodí se vám?</p>
+    <div class="ab slot" id="sl1" style="left:50px;bottom:56px">út 9:00</div><div class="ab slot" id="sl2" style="left:306px;bottom:56px">čt 14:30</div></div>
+</div></section>
+
+<section class="sc ink" id="s7"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="btn"><span id="bt1">Schválit</span></div>
+  <div class="ab" id="btn2" style="left:460px;top:360px;width:1000px;height:300px;border-radius:150px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:36px;font-size:130px;font-weight:800;letter-spacing:-.04em"><span data-i="check" data-s="150" data-w="3.2"></span>Schváleno</div>
+  <svg class="ab" id="cur" style="left:1210px;top:540px" width="230" height="230" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.800L10 19z" fill="#fff" stroke="#0A0A0A" stroke-width="1.200" stroke-linejoin="round"/></svg>
+  <div class="ab" id="gau" style="inset:0">
+    <div class="c d" id="gt" style="top:130px;font-size:300px">Klidně <i style="color:var(--lime)">z gauče</i></div>
+    <svg class="ab" id="gs" style="left:360px;top:500px" width="1200" height="520" viewBox="0 0 1200 520">
+      <rect x="60" y="120" width="1080" height="340" rx="90" fill="#3A3A3C"/><rect x="0" y="210" width="190" height="270" rx="80" fill="#C5E832"/><rect x="1010" y="210" width="190" height="270" rx="80" fill="#C5E832"/>
+      <rect x="290" y="250" width="620" height="130" rx="65" fill="#F7F5EF"/><circle cx="262" cy="235" r="82" fill="#F7F5EF"/><rect x="820" y="220" width="220" height="90" rx="45" fill="#F7F5EF" transform="rotate(-14 900 260)"/>
+      <g id="gp"><rect x="500" y="60" width="110" height="190" rx="22" fill="#C5E832"/><path d="M528 152l18 18 36-38" fill="none" stroke="#0A0A0A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="540" y="235" width="44" height="100" rx="22" fill="#F7F5EF"/></g>
+      <rect x="100" y="360" width="1000" height="120" rx="56" fill="#5E5E63"/>
+    </svg>
+  </div>
+</div></section>
+
+<section class="sc bone" id="s8"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="steps" style="inset:0">
+    <div class="ab d" id="h8" style="left:110px;top:70px;font-size:170px">Jak to probíhá</div>
+    <div class="card step" id="st1" style="left:110px;top:290px"><div class="no">1</div><div class="ic"><span data-i="phone" data-s="116"></span></div><h3>Půl hodiny si zavoláme</h3></div>
+    <div class="card step" id="st2" style="left:690px;top:290px"><div class="no">2</div><div class="ic"><span data-i="mail" data-s="116"></span></div><h3>Napojíme to na váš e-mail</h3></div>
+    <div class="card step" id="st3" style="left:1270px;top:290px;width:540px;background:var(--ink);color:#fff"><div class="no" style="color:var(--lime)">3</div><div class="ic" style="color:var(--ink)"><span data-i="check" data-s="116" data-w="3"></span></div><h3>Běží vám to</h3></div>
+  </div>
+  <div class="ab" id="big14" style="left:0;top:0;width:1920px;height:1080px;background:var(--lime)">
+    <div class="ab d" style="left:120px;top:110px;font-size:190px">Běží do</div>
+    <div class="ab d" id="n14" style="left:90px;top:230px;font-size:640px;letter-spacing:-.06em">0</div>
+    <div class="ab d" id="dnu" style="left:720px;top:570px;font-size:330px"><i>dnů</i></div>
+    <div class="ab" style="left:130px;top:880px;font-size:54px;font-weight:600" id="podp">od podpisu smlouvy</div>
+    <div class="ab" id="days" style="left:870px;top:190px"></div>
+  </div>
+</div></section>
+
+<section class="sc ink" id="s9"><div class="cam"><div class="dots"></div>
+  <div class="ab" id="e1" style="inset:0">
+    <div class="c d" id="kl" style="top:140px;font-size:220px">Chcete to vidět?</div>
+    <div class="ab" id="cta">Domluvit ukázku</div>
+    <svg class="ab" id="cur2" style="left:1290px;top:540px" width="210" height="210" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.800L10 19z" fill="#fff" stroke="#0A0A0A" stroke-width="1.200" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="ab" id="e2" style="inset:0">
+    <div class="ab d" id="vez" style="left:120px;top:150px;font-size:190px;line-height:1.02">Vezměte<br>s sebou <i style="color:var(--lime)">jednu<br>poptávku</i></div>
+    <div class="ab" id="env" style="left:1130px;top:200px;width:660px;height:640px">
+      <div class="ab" id="let" style="left:50px;top:170px;width:560px;height:430px;border-radius:26px;background:#fff;color:var(--ink);padding:40px 44px"><b style="font-size:44px;display:block;margin-bottom:26px">Odpověď agenta</b><s></s><s></s><s></s><s></s></div>
+      <svg class="ab" style="left:0;top:210px" width="660" height="430" viewBox="0 0 660 430"><path d="M0 40V390a40 40 0 0040 40H620a40 40 0 0040-40V40L330 270z" fill="#C5E832"/><path d="M0 395L250 215M660 395L410 215" stroke="#0A0A0A" stroke-opacity=".25" stroke-width="6" fill="none"/></svg>
+    </div>
+  </div>
+  <div class="ab" id="e3" style="inset:0">
+    <div class="c d" id="uvi" style="top:120px;font-size:168px">Uvidíte, co by <i style="color:var(--lime)">napsal agent</i></div>
+    <div class="ab" id="cta3" style="left:460px;top:370px;width:1000px;height:200px;border-radius:100px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:800;letter-spacing:-.035em">Domluvit ukázku</div>
+    <img class="ab" id="lg" src="../../../assets/nexivo-logo-inverse.png" style="left:740px;top:680px;width:440px">
+  </div>
+</div></section>
+<div id="wipe" class="ab" style="inset:0;pointer-events:none"></div>
+</div>
+<style>#let s { display: block; height: 26px; border-radius: 13px; background: #DDD8C8; margin-bottom: 26px; transform-origin: left; } #let s:last-child { width: 60%; background: var(--lime); }</style>
+<script src="../../tools/gsap.min.js"></script><script src="hlas.js"></script><script src="../kit.js"></script>
+<script>
+const { tl, $, $$, sfx, fly, rise, slam, pop, shake, rings, burst, marquee, floaters, wipe, scene, type, count } = K;
+// W(řádek, pauza) = čas, kdy po pauze v dané větě hlas pokračuje
+const S = i => T[i].s, W = (i, k = 0) => T[i].s + T[i].p[k][1];
+const C = [0, S(1) - .14, S(2) - .14, S(3) - .14, S(4) - .14, S(5) - .12, S(6) - .14, S(7) - .14, S(9) - .14, S(10) + T[10].d + 1.75];
+window.DUR = C[9];
+C.slice(0, 9).forEach((t, i) => scene('#s' + (i + 1), t, C[i + 1] + (i === 8 ? 1 : 0)));
+let t;
+
+/* 1 sobota 21:04 */
+floaters('#s1 .cam', ['mail', 'bell', 'chat'], 0, C[1], { color: '#F7F5EF', op: .16 });
+marquee('#s1 .cam', 'sobota večer ·', 760, 0, C[1]);
+fly('#sob', .0, { dur: .5, st: .025 });
+pop('#moon', .15, { snd: 0 });
+t = S(0) + .62;
+tl.to('#sob', { scale: 5, opacity: 0, duration: .22, ease: 'power3.in' }, t - .2);
+$$('#clock span').forEach((e, i) => tl.fromTo(e, { y: i % 2 ? 900 : -900, rotation: 40, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .34, ease: 'back.out(1.6)' }, t + i * .035));
+sfx(t, 'whoosh'); sfx(t + .18, 'thud', .6);
+tl.to('#col', { opacity: 0, duration: .01 }, t + .5).to('#col', { opacity: 1, duration: .01 }, t + .68);
+t = W(0);
+tl.to('#clock', { y: -235, scale: .36, opacity: .9, duration: .35, ease: 'expo.out' }, t - .08);
+tl.fromTo('#notif', { y: 900, rotation: 14, scale: .6, opacity: 0 }, { y: 60, rotation: -2, scale: 1, opacity: 1, duration: .42, ease: 'back.out(1.7)' }, t - .05);
+sfx(t, 'ding'); rings('#s1 .cam', 960, 560, t + .1, { r: 1900, n: 3 });
+pop('#bdg', t + .35, { snd: 'pop' });
+shake('#s1 .cam', t + .12, 14); tl.to('#notif', { rotation: 1.5, y: 48, duration: .9, ease: 'sine.inOut' }, t + .5);
+
+/* 2 rodina → odepíšu v pondělí */
+wipe(C[1], 'h', '#C5E832');
+rise('#rod', C[1] + .05);
+tl.fromTo('#sofa', { y: 500 }, { y: 0, duration: .4, ease: 'back.out(1.5)' }, C[1]);
+tl.fromTo('#seat', { y: 500 }, { y: 0, duration: .4, ease: 'back.out(1.5)' }, C[1]);
+$$('.per').forEach((e, i) => { const a = C[1] + .16 + i * .09;
+  tl.fromTo(e, { y: -900 }, { y: 0, duration: .36, ease: 'bounce.out' }, a); sfx(a + .12, 'pop', .6);
+  tl.to(e, { y: -34, duration: .17, yoyo: true, repeat: 3, ease: 'power1.out' }, a + .55); });
+t = W(1);
+tl.to('#fam', { y: -1200, duration: .28, ease: 'power3.in' }, t - .3); sfx(t - .25, 'whoosh');
+slam('#bub', t - .12, { from: .1, rot: -3, snd: .5 }); fly('#bub .d', t - .05, { dur: .45, st: .012, spread: .7, snd: 0 });
+$$('#s2 .tile').forEach((e, i) => { const a = t + .05 + i * .2;
+  tl.fromTo(e, { x: 1500, rotation: 60, opacity: 0 }, { x: 0, rotation: [-5, 3, 6][i], opacity: 1, duration: .4, ease: 'back.out(1.4)' }, a); sfx(a + .1, 'tick'); });
+tl.to('#s2 .tile.on', { scale: 1.14, duration: .2, ease: 'back.out(3)' }, t + .72);
+
+/* 3 zavoláte → už má někoho jiného */
+wipe(C[2], 'v', '#0A0A0A');
+floaters('#s3 .cam', ['phone', 'chat'], C[2], C[3], { color: '#F7F5EF', op: .14, n: 7 });
+pop('#tel', C[2] + .02); fly('#zav', C[2] + .08, { dur: .5, st: .014 });
+for (let i = 0; i < 10; i++) tl.to('#tel', { rotation: i % 2 ? -16 : 16, duration: .06 }, C[2] + .5 + i * .06);
+sfx(C[2] + .45, 'ring'); rings('#call', 960, 440, C[2] + .4, { r: 1300, n: 3 });
+t = W(2);
+tl.to('#call', { scale: .2, rotation: -30, opacity: 0, duration: .22, ease: 'power3.in' }, t - .2);
+slam('#uz', t - .05, { from: 5 }); shake('#s3 .cam', t + .23, 26);
+fly('#jin', t + .3, { dur: .5, st: .018 });
+slam('#pozde', t + .95, { from: 6, rot: 9 }); shake('#s3 .cam', t + 1.23, 34);
+burst('#rep', 1400, 260, t + 1.22, { n: 26, r: 700 });
+
+/* 4 závod */
+wipe(C[3], 'h', '#C5E832');
+tl.set('#driv', { autoAlpha: 0 }, C[3]);
+fly('#lev', C[3] + .03, { dur: .45, st: .014 });
+tl.fromTo('#s4 .lane', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: .35, stagger: .06, ease: 'expo.out' }, C[3] + .05);
+tl.fromTo('#flag', { y: -900 }, { y: 0, duration: .4, ease: 'bounce.out' }, C[3] + .2);
+tl.fromTo('#r1', { width: 170, color: 'rgba(10,10,10,0)' }, { width: 720, color: 'rgba(10,10,10,1)', duration: 1, ease: 'power2.out' }, C[3] + .25);
+tl.fromTo('#r2', { width: 170 }, { width: 330, duration: 1.3, ease: 'power1.out' }, C[3] + .25);
+tl.set('#ok4', { scale: 0 }, C[3]);
+t = W(3);
+tl.to('#lev', { x: -2200, duration: .24, ease: 'power3.in' }, t - .2);
+tl.set('#driv', { autoAlpha: 1 }, t); fly('#driv', t, { dur: .45, st: .014 });
+tl.to('#r1', { width: 1660, paddingRight: 220, duration: .4, ease: 'power4.in' }, t); sfx(t + .05, 'zoom');
+for (let i = 0; i < 14; i++) { const e = document.createElement('div'); e.className = 'ab'; e.style.cssText = `left:-700px;top:${455 + K.rnd(200)}px;width:${K.rnd(200, 620)}px;height:8px;border-radius:4px;background:#0A0A0A`; $('#s4 .cam').append(e);
+  tl.fromTo(e, { x: 0 }, { x: 3200, duration: .36, ease: 'power1.in' }, t + .03 + i * .024); }
+pop('#ok4', t + .42, { snd: 'ding' }); burst('#s4 .cam', 1715, 555, t + .42, { n: 40, r: 900, cols: ['#C5E832', '#0A0A0A', '#A1A1A6'] }); shake('#s4 .cam', t + .42, 18);
+tl.to('#hl4', { '--h': 1, duration: .3, ease: 'power3.out' }, t + .55);
+
+/* 5 obrat */
+wipe(C[4], 'circle', '#C5E832');
+marquee('#s5 .cam', 'odpověď termín schválení', 30, C[4], C[5], 1, 300); marquee('#s5 .cam', 'poptávka kalendář nabídka', 420, C[4], C[5], -1, 300); marquee('#s5 .cam', 'odpověď termín schválení', 790, C[4], C[5], 1, 300);
+fly('#a1', C[4] + .08, { dur: .5, st: .02 }); pop('#logo5', C[4] + .4, { rot: 10, snd: 'pop' });
+fly('#a2', S(4) + .75, { dur: .5, st: .016 }); rings('#s5 .cam', 1620, 250, C[4] + .45, { r: 2000, col: '#0A0A0A', n: 3, w: 10 });
+shake('#s5 .cam', C[4] + .5, 12);
+
+/* 6 agent odpovídá */
+wipe(C[5], 'v', '#0A0A0A');
+floaters('#s6 .cam', ['mail', 'cal', 'chat'], C[5], C[6], { op: .08, n: 8 });
+tl.fromTo('#m1', { x: -1300, rotation: -40 }, { x: 0, rotation: -3, duration: .5, ease: 'back.out(1.3)' }, C[5] + .02); sfx(C[5] + .1, 'whoosh');
+pop('#ag6', C[5] + .45); rings('#s6 .cam', 955, 570, C[5] + .6, { r: 900, n: 3, gap: .2 });
+tl.fromTo('#ln1', { strokeDashoffset: 600, opacity: 0 }, { strokeDashoffset: -600, opacity: 1, duration: 3.6, ease: 'none' }, C[5] + .5);
+for (let i = 0; i < 4; i++) tl.to('#ag6', { rotation: i % 2 ? 0 : 360, scale: i % 2 ? 1 : 1.1, duration: .5, ease: 'back.inOut(1.4)' }, C[5] + 1 + i * .55);
+pop('#tim', C[5] + .8, { snd: 'pop' }); count('#sec', 0, 47, C[5] + .9, 1.5, v => String(v).padStart(2, '0'));
+for (let i = 0; i < 9; i++) sfx(C[5] + .95 + i * .15, 'tick', .5);
+t = S(5) + 1.05;
+fly('#h6', t, { dur: .5, st: .014 }); tl.to('#hl6', { '--h': 1, duration: .3 }, t + .55);
+tl.fromTo('#m2', { x: 1300, rotation: 40 }, { x: 0, rotation: 2, duration: .5, ease: 'back.out(1.3)' }, t + .15); sfx(t + .2, 'whoosh');
+type('#typ', t + .55, 1.25);
+t = S(5) + 3.35; pop('#sl1', t, { snd: 'pop' }); pop('#sl2', t + .16, { snd: 'pop' });
+tl.to('#sl1,#sl2', { y: -20, duration: .16, yoyo: true, repeat: 1, stagger: .08 }, t + .6);
+
+/* 7 schválit, gauč */
+wipe(C[6], 'circle', '#0A0A0A');
+tl.set('#btn2,#gau', { autoAlpha: 0 }, C[6]);
+slam('#btn', C[6] + .02, { from: 3, snd: .6 }); tl.fromTo('#cur', { x: 900, y: 700 }, { x: 0, y: 0, duration: .42, ease: 'power3.out' }, C[6] + .2);
+t = S(6) + .62;
+tl.to('#cur', { scale: .8, duration: .07, yoyo: true, repeat: 1 }, t).to('#btn', { scale: .9, duration: .07 }, t); sfx(t, 'click');
+tl.set('#btn', { autoAlpha: 0 }, t + .08).set('#btn2', { autoAlpha: 1 }, t + .08).fromTo('#btn2', { scale: .9 }, { scale: 1.08, duration: .35, ease: 'back.out(3)' }, t + .08);
+sfx(t + .08, 'ding'); burst('#s7 .cam', 960, 510, t + .08, { n: 80, r: 1250 }); rings('#s7 .cam', 960, 510, t + .08, { r: 1900 });
+t = W(6);
+tl.to('#btn2,#cur', { y: -1200, duration: .26, ease: 'power3.in' }, t - .22); tl.set('#gau', { autoAlpha: 1 }, t - .02);
+fly('#gt', t - .02, { dur: .45, st: .016 }); tl.fromTo('#gs', { y: 700 }, { y: 0, duration: .45, ease: 'back.out(1.5)' }, t);
+tl.fromTo('#gp', { y: 300 }, { y: 0, duration: .35, ease: 'back.out(2.5)' }, t + .3); sfx(t + .35, 'pop');
+
+/* 8 postup */
+wipe(C[7], 'h', '#C5E832');
+tl.set('#big14', { clipPath: 'circle(0px at 1540px 610px)' }, C[7]);
+rise('#h8', C[7] + .05);
+tl.fromTo('#st1', { y: 1100, rotation: -30 }, { y: 0, rotation: -2, duration: .5, ease: 'back.out(1.3)' }, S(7) + .25); sfx(S(7) + .3, 'whoosh');
+tl.fromTo('#st2', { y: -1300, rotation: 30 }, { y: 0, rotation: 1.5, duration: .5, ease: 'back.out(1.3)' }, W(7) + .05); sfx(W(7) + .1, 'whoosh');
+tl.fromTo('#st3', { x: 1300, rotation: 50 }, { x: 0, rotation: -1.5, duration: .5, ease: 'back.out(1.3)' }, W(7) + .95); sfx(W(7) + 1, 'whoosh');
+$$('.step .ic').forEach((e, i) => { const a = [S(7) + .6, W(7) + .4, W(7) + 1.3][i]; pop(e, a); tl.to(e, { rotation: 14, duration: .1, yoyo: true, repeat: 5 }, a + .5); });
+t = S(8);
+tl.to('#big14', { clipPath: 'circle(2300px at 1540px 610px)', duration: .4, ease: 'power2.in' }, t - .2); sfx(t - .15, 'swish');
+for (let i = 0; i < 14; i++) { const e = document.createElement('i'); e.style.left = i % 7 * 136 + 'px'; e.style.top = (i / 7 | 0) * 136 + 'px'; $('#days').append(e);
+  tl.to(e, { '--k': 1, duration: .25, ease: 'back.out(2.5)' }, t + .15 + i * .065); sfx(t + .15 + i * .065, 'tick', .6); }
+count('#n14', 0, 14, t + .1, .95); rise('#dnu', t + .3); rise('#podp', t + .8, { st: .01 });
+tl.fromTo('#n14', { scale: .7 }, { scale: 1, duration: .9, ease: 'back.out(2)', transformOrigin: 'left center' }, t + .1);
+sfx(t + 1.05, 'ding'); burst('#big14', 420, 560, t + 1.05, { n: 50, r: 1100, cols: ['#0A0A0A', '#F7F5EF'] }); shake('#s8 .cam', t + 1.05, 14);
+
+/* 9 výzva */
+wipe(C[8], 'v', '#0A0A0A');
+floaters('#s9 .cam', ['mail', 'chat', 'cal', 'phone'], C[8], C[9], { color: '#F7F5EF', op: .13, n: 9 });
+tl.set('#e2,#e3', { autoAlpha: 0 }, C[8]);
+rise('#kl', C[8] + .05); slam('#cta', C[8] + .05, { from: 3, snd: .6 });
+tl.fromTo('#cur2', { x: 700, y: 700 }, { x: 0, y: 0, duration: .45, ease: 'power3.out' }, C[8] + .35);
+t = S(9) + 1.0; tl.to('#cur2', { scale: .8, duration: .07, yoyo: true, repeat: 1 }, t).to('#cta', { scale: .92, duration: .07, yoyo: true, repeat: 1 }, t); sfx(t, 'click'); rings('#e1', 960, 515, t, { r: 1800 });
+t = S(9) + 1.5;
+tl.to('#e1', { scale: 3, opacity: 0, duration: .22, ease: 'power3.in' }, t - .2).set('#e2', { autoAlpha: 1 }, t - .02);
+fly('#vez', t, { dur: .5, st: .012 }); tl.fromTo('#env', { x: 1100, rotation: 50 }, { x: 0, rotation: 5, duration: .5, ease: 'back.out(1.5)' }, t + .15);
+tl.fromTo('#let', { y: 60 }, { y: -180, duration: .5, ease: 'back.out(1.6)' }, t + .75); sfx(t + .8, 'pop');
+tl.fromTo('#let s', { scaleX: 0 }, { scaleX: 1, duration: .25, stagger: .12 }, t + 1);
+t = S(10) + .05;
+tl.to('#e2', { x: -2100, rotation: -8, duration: .25, ease: 'power3.in' }, t - .2).set('#e3', { autoAlpha: 1 }, t); sfx(t - .15, 'whoosh');
+fly('#uvi', t, { dur: .55, st: .012, snd: 0 }); pop('#cta3', t + .5); pop('#lg', t + .85, { snd: 0 });
+rings('#e3', 960, 470, t + .7, { r: 2200, n: 3 });
+tl.to('#cta3', { scale: 1.06, duration: .28, yoyo: true, repeat: 7, ease: 'sine.inOut' }, t + 1.2);
+sfx(S(10) + T[10].d + .1, 'ding'); burst('#e3', 960, 470, S(10) + T[10].d + .1, { n: 60, r: 1300 });
+tl.to({}, { duration: .01 }, C[9] - .01);
+</script></body></html>
