@@ -2297,3 +2297,21 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .hero__video .lp-video { max-width: none; }
 .btn--hero { padding: 19px 32.5px; gap: 12.5px; font-size: 20.2px; }
 .btn--hero .icon { width: 20px; height: 20px; }
+
+/* ---------- O majitelích ---------- */
+.section.owners { padding-top: 0; }
+.owners__card { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06); }
+.owners__photos { display: flex; justify-content: center; height: 400px; padding: 28px 16px 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #E3F59A, #F1F6D6 75%); }
+.owners__photo { margin: 0; flex: 0 1 330px; min-width: 0; }
+.owners__photo img { display: block; width: 100%; height: auto; }
+.owners__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; padding: 40px clamp(28px, 4vw, 56px); }
+.owners__copy .section__title { margin: 0; font-size: clamp(34px, 4vw, 50px); }
+.owners__copy p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-700, var(--ink-1000)); }
+.owners__copy .owners__name { font-size: 15px; line-height: 1.5; color: var(--ink-500); }
+.owners__name strong { display: block; font-size: 17px; font-weight: 600; color: var(--ink-1000); }
+@media (max-width: 768px) {
+  .owners__card { grid-template-columns: 1fr; }
+  .owners__photos { height: 330px; padding-top: 24px; }
+  .owners__photo { flex-basis: 270px; }
+  .owners__copy { padding: 28px 24px 32px; gap: 16px; }
+}
