@@ -24,8 +24,9 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
 ├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
-├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); místo na video = `data-video` na `.lp-video`
-│                                  (bez videa se blok na nexivoai.cz sám odstraní)
+├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
+├── lp-video.js                 ← Video na landing pages a /tym: samo se pustí bez zvuku, tlačítko „Zapnout zvuk“ ho pustí od začátku;
+│                                  bez `data-video` běží ukázkový klip `assets/video/ukazka.mp4` bez tlačítka (i na živém webu)
 ├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about, stejné místo na video; fotky z `assets/team/`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing
@@ -70,14 +71,12 @@ Positioning: Nexivo sells ONLY AI agents to service firms with 5+ employees. No 
 
 Sections in order:
 - Hero (`.hero--center`: eyebrow pill → title with lime underline `.hero__mark` → sub → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.taskdemo` „Zadej úkol“ interactive demo below: 3 task chips, tool rail, steps, result card; autoplays until first click)
-- Agenti v akci (`#agenti`) — `[data-agtabs]` tabs, one agent at a time (Czech names as in the portal): result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile
-- Agent není ChatGPT (`#jak-agent-pracuje`) — `[data-vs-duel]` comparison scrubbed by scroll (GPT rows strike through, agent rows + checks pop in, score 0→4/4, `.vs__badge`), mobile toggle kept; `[data-flow]` steps lighting up
-- Pro koho (`#pro-koho`)
+- Agenti v akci (`#agenti`) — `[data-agtabs]`, 3 tabs (inquiries, calendar, report), one agent at a time: result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile. Foot line = custom agents + price on request (`#pricing` id kept for old links)
+- Pro koho (`#pro-koho`) — construction firms first
 - Case study (`#case-study`, `.is-hidden` — show only with verified client consent)
-- Jak to funguje (`#jak-to-funguje`)
-- Další agenti (`#pricing` — id kept for old links; only agents not shown in the `#agenti` tabs) + price-on-request card
+- Jak to funguje (`#jak-to-funguje`) — 3 short steps „s námi“, self-serve trial only as a link (`#sami`)
 - Reference (`#reference`, `.is-hidden` — placeholder [DOPLNIT])
-- FAQ (`#faq`), Closing CTA, Footer
+- FAQ (`#faq`, 4 questions, keep in sync with the FAQPage JSON-LD), Closing CTA, Footer
 
 **Motion layer** (last `<script>` in `index.html`, styles at end of `nexivo_marketing.css`):
 GSAP 3.12.5 + ScrollTrigger (cdnjs), `defer`. Runs only when `html.js-motion` is set (head script;
@@ -85,7 +84,7 @@ skipped for reduced motion, removed if GSAP fails to load). **Everything moves o
 no Lenis/smooth-scroll library and no pointer-driven effects (cursor follower, magnetic buttons, tilt,
 spotlight, mouse parallax were removed: Roman found trackpad control broken).
 - `[data-split]` headings → masked word reveal; `[data-extend]` sections → clip-path grows to full bleed
-- **Hero is fully static** (Roman's call): no reveal, split, parallax, float or tilt anywhere inside `header.hero`; `.hero__layers` (grid, orbs, chips ≥ 1240 px) are static decoration, `.hero__mark` underline is drawn statically. Only the `.taskdemo` internals animate.
+- **Hero is fully static** (Roman's call): no reveal, split, parallax, float or tilt anywhere inside `header.hero`; `.hero__layers` (grid, orbs) are static decoration, `.hero__mark` underline is drawn statically. Only the `.taskdemo` internals animate.
 - Elements GSAP transforms must not have a CSS `transform` transition (see `transition-property` override)
 
 **Nav menu „Co vyřešíme“** (`details.nav__sub`, same markup in every page with the full nav; change it everywhere): items by client problem. `/#agtab-<id>` opens that agent tab.

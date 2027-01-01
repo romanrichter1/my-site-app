@@ -163,7 +163,7 @@
     </header>
 
     <section class="section section--tint" id="kdo-jsme">
-      <!-- Video: do data-video dejte cestu k souboru .mp4. Dokud je prázdné, na nexivoai.cz se blok nezobrazí. -->
+      <!-- Video: do data-video cesta k .mp4 (na šířku 16:9, s titulky). Prázdné = běží ukázkový klip assets/video/ukazka.mp4. -->
       <div class="lp-video" data-video="" data-poster="">
         <span class="lp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <p><strong>Tady bude video</strong>Roman a Nicolas řeknou, proč Nexivo rozjeli</p>
@@ -252,7 +252,6 @@
       <ul>
         <li><a href="/#agenti">AI agenti</a></li>
         <li><a href="/#pro-koho">Pro koho</a></li>
-        <li><a href="/#pricing">Nabídka služeb</a></li>
         <li><a href="/#faq">FAQ</a></li>
       </ul>
     </div>
@@ -298,16 +297,6 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      const box = document.querySelector('.lp-video');
-      if (box.dataset.video) {
-        const v = document.createElement('video');
-        v.src = box.dataset.video; v.poster = box.dataset.poster;
-        v.controls = true; v.playsInline = true; v.preload = 'metadata';
-        box.replaceChildren(v);
-      } else if (location.hostname === 'nexivoai.cz') box.remove();
-    })();
-  </script>
+  <script src="lp-video.js"></script>
 </body>
 </html>

@@ -73,18 +73,21 @@
     <div class="hero__copy">
       <span class="hero__eyebrow">Pro majitele, kteří řídí firmu podle pocitu</span>
       <h1 class="hero__title"><span class="hero__line">Kolik vám dluží</span> <em class="hero__line"><span class="hero__mark">zákazníci?</span></em></h1>
+    </div>
+    <!-- Video: do data-video cesta k .mp4 (na šířku 16:9, s titulky). Prázdné = běží ukázkový klip assets/video/ukazka.mp4. -->
+    <div class="lp-video" data-video="" data-poster="">
+      <span class="lp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <p><strong>Tady bude video</strong>Roman za 60 vteřin ukáže, co v pondělí ráno najdete v mailu</p>
+    </div>
+    <div class="hero__copy">
       <p class="hero__sub">Když to nevíte z&nbsp;hlavy, nejste sami. Agent projde faktury, nabídky a&nbsp;zakázky a&nbsp;každé pondělí v&nbsp;sedm máte přehled v&nbsp;mailu.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" data-cta="calendly">Domluvit ukázku
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <a class="btn btn--secondary" href="/kviz?utm_source=web&amp;utm_campaign=penize">Udělat test zdarma</a>
       </div>
-      <a class="hero__quiz" href="/kviz?utm_source=web&amp;utm_campaign=penize"><span>Nejdřív si spočítejte, kolik vám utíká v poptávkách</span><small>Test zdarma, 60 vteřin</small></a>
-    </div>
-    <!-- Video: do data-video dejte cestu k souboru .mp4. Dokud je prázdné, na nexivoai.cz se blok nezobrazí. -->
-    <div class="lp-video" data-video="" data-poster="">
-      <span class="lp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <p><strong>Tady bude video</strong>Roman za 60 vteřin ukáže, co v pondělí ráno najdete v mailu</p>
+      <p class="lp-testnote">Test má 7 otázek a za 60 vteřin si spočítáte, kolik vám utíká v poptávkách.</p>
     </div>
   </header>
 
@@ -240,6 +243,7 @@
       <a class="btn btn--primary" data-cta="calendly">Domluvit ukázku
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+      <a class="btn closer__test" href="/kviz?utm_source=web&amp;utm_campaign=penize">Udělat test zdarma</a>
     </div>
   </section>
 
@@ -254,7 +258,6 @@
       <ul>
         <li><a href="/#agenti">AI agenti</a></li>
         <li><a href="/#pro-koho">Pro koho</a></li>
-        <li><a href="/#pricing">Nabídka služeb</a></li>
         <li><a href="/#faq">FAQ</a></li>
       </ul>
     </div>
@@ -395,16 +398,6 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      const box = document.querySelector('.lp-video');
-      if (box.dataset.video) {
-        const v = document.createElement('video');
-        v.src = box.dataset.video; v.poster = box.dataset.poster;
-        v.controls = true; v.playsInline = true; v.preload = 'metadata';
-        box.replaceChildren(v);
-      } else if (location.hostname === 'nexivoai.cz') box.remove();
-    })();
-  </script>
+  <script src="lp-video.js"></script>
 </body>
 </html>
