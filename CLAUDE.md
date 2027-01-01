@@ -26,7 +26,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
 ├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
 ├── lp-video.js                 ← Video na landing pages a /tym: samo se pustí bez zvuku, tlačítko „Zapnout zvuk“ ho pustí od začátku;
-│                                  bez `data-video` se blok na nexivoai.cz odstraní, v náhledu běží `assets/video/ukazka.mp4`
+│                                  bez `data-video` běží ukázkový klip `assets/video/ukazka.mp4` bez tlačítka (i na živém webu)
 ├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about, stejné místo na video; fotky z `assets/team/`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing

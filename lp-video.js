@@ -1,17 +1,22 @@
 (function () {
   const box = document.querySelector('.lp-video');
   if (!box) return;
-  const live = /(^|\.)nexivoai\.cz$/.test(location.hostname);
-  const src = box.dataset.video || (live ? '' : '/assets/video/ukazka.mp4');
-  if (!src) { box.remove(); return; }
+  const sample = !box.dataset.video;
 
   const v = document.createElement('video');
-  v.src = src;
+  v.src = box.dataset.video || '/assets/video/ukazka.mp4';
   if (box.dataset.poster) v.poster = box.dataset.poster;
   // Prohlížeče samy spustí jen ztlumené video, na iPhonu navíc jen s playsinline.
   v.muted = true; v.defaultMuted = true;
   v.playsInline = true; v.setAttribute('playsinline', '');
   v.preload = 'auto';
+
+  if (sample) {
+    v.loop = true; v.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.style.cursor = 'default';
+    box.replaceChildren(v);
+    return;
+  }
 
   const sound = document.createElement('button');
   sound.type = 'button';
