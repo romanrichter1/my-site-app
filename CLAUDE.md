@@ -24,7 +24,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
 ├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
-├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
+├── poptavky.html, vic-casu.html, bez-vas.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
 ├── lp-video.js                 ← Video na landing pages a /tym: samo se pustí bez zvuku, tlačítko „Zapnout zvuk“ ho pustí od začátku;
 │                                  bez `data-video` běží ukázkový klip `assets/video/ukazka.mp4` bez tlačítka (i na živém webu)
 ├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about, stejné místo na video; fotky z `assets/team/`
