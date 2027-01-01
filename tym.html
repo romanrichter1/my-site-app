@@ -39,6 +39,7 @@
     .fd img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.16); }
     .fd figcaption { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-500); }
     .fd strong { display: block; font: 400 24px/1.2 var(--font-display); color: var(--ink-1000); margin-bottom: 4px; }
+    #kdo-jsme .lp-video { margin: 0 auto clamp(56px, 7vw, 96px); text-align: center; }
     .fd-story p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: var(--ink-600); }
     .fd-story p:last-child { margin: 0; }
     .lp-cols.fd-cols { align-items: start; }
@@ -162,6 +163,11 @@
     </header>
 
     <section class="section section--tint" id="kdo-jsme">
+      <!-- Video: do data-video dejte cestu k souboru .mp4. Dokud je prázdné, na nexivoai.cz se blok nezobrazí. -->
+      <div class="lp-video" data-video="" data-poster="">
+        <span class="lp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <p><strong>Tady bude video</strong>Roman a Nicolas řeknou, proč Nexivo rozjeli</p>
+      </div>
       <div class="lp-cols fd-cols">
         <div>
           <span class="section__eyebrow">Kdo jsme</span>
@@ -292,5 +298,16 @@
     })();
   </script>
 
+  <script>
+    (function () {
+      const box = document.querySelector('.lp-video');
+      if (box.dataset.video) {
+        const v = document.createElement('video');
+        v.src = box.dataset.video; v.poster = box.dataset.poster;
+        v.controls = true; v.playsInline = true; v.preload = 'metadata';
+        box.replaceChildren(v);
+      } else if (location.hostname === 'nexivoai.cz') box.remove();
+    })();
+  </script>
 </body>
 </html>
