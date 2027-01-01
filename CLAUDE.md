@@ -24,7 +24,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
 ├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
-├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
+├── poptavky.html, vic-casu.html, bez-vas.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
 ├── lp-video.js                 ← Video na landing pages a /tym: samo se pustí bez zvuku, tlačítko „Zapnout zvuk“ ho pustí od začátku;
 │                                  bez `data-video` běží ukázkový klip `assets/video/ukazka.mp4` bez tlačítka (i na živém webu)
 ├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about, stejné místo na video; fotky z `assets/team/`
@@ -70,7 +70,7 @@ The "APPLE-STYLE LAYER" at the end of `nexivo_marketing.css` overrides the legac
 Positioning: Nexivo sells ONLY AI agents to service firms with 5+ employees. No prices on the site.
 
 Sections in order:
-- Hero (`.hero--center`: eyebrow pill → title with lime underline `.hero__mark` → sub → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.taskdemo` „Zadej úkol“ interactive demo below: 3 task chips, tool rail, steps, result card; autoplays until first click)
+- Hero (`.hero--center`: title with lime underline `.hero__mark` → sub → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.taskdemo` „Zadej úkol“ interactive demo below: 3 task chips, tool rail, steps, result card; autoplays until first click)
 - Agenti v akci (`#agenti`) — `[data-agtabs]`, 3 tabs (inquiries, calendar, report), one agent at a time: result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile. Foot line = custom agents + price on request (`#pricing` id kept for old links)
 - Pro koho (`#pro-koho`) — construction firms first
 - Case study (`#case-study`, `.is-hidden` — show only with verified client consent)
