@@ -71,7 +71,7 @@ Positioning: Nexivo sells ONLY AI agents to service firms with 5+ employees. No 
 
 Sections in order:
 - Hero (`.hero--center`: title with lime underline `.hero__mark` → sub → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.hero__video`: heading, company video `.lp-video` and CTA, like erevenue.cz)
-- O majitelích (`#o-majitelich`, `.owners`): small card under the company video, photo cut-out `assets/team/roman-majitel.webp` (transparent) + link to `/tym`. Nicolas is added as a second `.owners__photo` when his photo arrives
+- O majitelích (`#o-majitelich`, `.owners`, `.is-hidden` — show only once Nicolas's photo is in): small card under the company video, photo cut-out `assets/team/roman-majitel.webp` (transparent) + link to `/tym`. Nicolas is added as a second `.owners__photo` when his photo arrives
 - Agenti v akci (`#agenti`) — `[data-agtabs]`, 3 tabs (inquiries, calendar, report), one agent at a time: result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile. Foot line = custom agents + price on request (`#pricing` id kept for old links)
 - Pro koho (`#pro-koho`) — construction firms first
 - Case study (`#case-study`, `.is-hidden` — show only with verified client consent)
