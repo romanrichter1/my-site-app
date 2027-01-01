@@ -209,10 +209,20 @@
       <img src="assets/nexivo-logo.png" alt="Nexivo" width="572" height="168">
     </a>
     <div class="nav__links">
+      <details class="nav__sub">
+        <summary class="nav__link">Co vyřešíme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="nav__panel">
+          <a class="nav__item" href="/poptavky"><strong>Utíkají vám poptávky</strong><small>Odpověď máte hotovou do minuty, i večer</small></a>
+          <a class="nav__item" href="/vic-casu"><strong>Nezbývá vám čas</strong><small>E-maily a termíny vám připraví agent</small></a>
+          <a class="nav__item" href="/penize"><strong>Nemáte přehled o penězích</strong><small>Tržby a faktury v mailu každé pondělí</small></a>
+          <a class="nav__item nav__item--quiz" href="/kviz?utm_source=web&amp;utm_campaign=menu"><strong>Nevíte, kde začít?</strong><small>Test zdarma, 7 otázek za 60 vteřin</small></a>
+        </div>
+      </details>
       <a class="nav__link" href="/#agenti">Agenti</a>
       <a class="nav__link" href="/#pro-koho">Pro koho</a>
       <a class="nav__link" href="/#jak-to-funguje">Jak to funguje</a>
       <a class="nav__link" href="/#faq">FAQ</a>
+      <a class="nav__link" href="/tym">O nás</a>
       <a class="nav__link nav__link--mobile-only" href="/klient">Přihlásit</a>
       <a class="nav__link nav__link--mobile-cta" href="/#ukazka">Domluvit ukázku</a>
     </div>
@@ -401,7 +411,7 @@
     <div>
       <h2 class="footer__h">Firma</h2>
       <ul>
-        <li><a href="/tym">Tým</a></li>
+        <li><a href="/tym">O nás</a></li>
         <li><a href="/kariera">Kariéra</a></li>
         <li><a href="/kontakt">Kontakt</a></li>
       </ul>
@@ -545,10 +555,16 @@
           btn.setAttribute('aria-expanded', 'false');
         }
       });
-      nav.querySelectorAll('.nav__link').forEach(a => a.addEventListener('click', () => {
+      nav.querySelectorAll('a.nav__link, .nav__item').forEach(a => a.addEventListener('click', () => {
         nav.classList.remove('nav--open');
         btn.setAttribute('aria-expanded', 'false');
       }));
+      const sub = nav.querySelector('.nav__sub');
+      const closeSub = () => sub.removeAttribute('open');
+      document.addEventListener('click', e => { if (!sub.contains(e.target) || e.target.closest('.nav__item')) closeSub(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && sub.open) { closeSub(); sub.querySelector('summary').focus(); }
+      });
     })();
   </script>
 

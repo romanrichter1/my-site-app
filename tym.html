@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tým — lidé za AI agenty Nexivo</title>
-  <meta name="description" content="Nexivo založili Roman Richter (Head of Sales) a Nicolas Richter (CTO). Poznejte tým, který staví AI agenty pro servisní firmy v ČR a SR.">
+  <title>Roman a Nicolas Richterovi, zakladatelé Nexiva | nexivo.</title>
+  <meta name="description" content="Nexivo založili bratři Roman a Nicolas Richterovi. Roman vede obchod, Nicolas technologii. Poznejte lidi, kteří vám postaví AI agenta.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nexivoai.cz/tym">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nexivoai.cz/tym">
-  <meta property="og:title" content="Tým — lidé za AI agenty Nexivo">
-  <meta property="og:description" content="Nexivo založili Roman Richter (Head of Sales) a Nicolas Richter (CTO). Poznejte tým, který staví AI agenty pro servisní firmy v ČR a SR.">
+  <meta property="og:title" content="Roman a Nicolas Richterovi, zakladatelé Nexiva | nexivo.">
+  <meta property="og:description" content="Nexivo založili bratři Roman a Nicolas Richterovi. Roman vede obchod, Nicolas technologii. Poznejte lidi, kteří vám postaví AI agenta.">
   <meta property="og:image" content="https://nexivoai.cz/brand/og-image.png?v=1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,8 +18,8 @@
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Nexivo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tým — lidé za AI agenty Nexivo">
-  <meta name="twitter:description" content="Nexivo založili Roman Richter (Head of Sales) a Nicolas Richter (CTO). Poznejte tým, který staví AI agenty pro servisní firmy v ČR a SR.">
+  <meta name="twitter:title" content="Roman a Nicolas Richterovi, zakladatelé Nexiva | nexivo.">
+  <meta name="twitter:description" content="Nexivo založili bratři Roman a Nicolas Richterovi. Roman vede obchod, Nicolas technologii. Poznejte lidi, kteří vám postaví AI agenta.">
   <meta name="twitter:image" content="https://nexivoai.cz/brand/og-image.png?v=1">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -34,6 +34,20 @@
   <link rel="stylesheet" href="nexivo_marketing.css">
 
   <style>
+    .fd-photos { position: relative; display: flex; justify-content: center; gap: clamp(12px, 2vw, 24px); width: 100%; }
+    .fd { margin: 0; width: min(300px, 46%); text-align: left; }
+    .fd img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.16); }
+    .fd figcaption { margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-500); }
+    .fd strong { display: block; font: 400 24px/1.2 var(--font-display); color: var(--ink-1000); margin-bottom: 4px; }
+    .fd-story p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: var(--ink-600); }
+    .fd-story p:last-child { margin: 0; }
+    .lp-cols.fd-cols { align-items: start; }
+    .fd-facts { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 40px 0 0; border-top: 1px solid var(--ink-100); display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .fd-facts strong { display: block; font: 400 clamp(36px, 4.4vw, 56px)/1 var(--font-display); margin-bottom: 12px; }
+    .fd-facts span { display: block; max-width: 24ch; font-size: 15px; line-height: 1.5; color: var(--ink-500); }
+    .team-section-head.fd-team { padding-top: clamp(64px, 8vw, 104px); }
+    @media (max-width: 600px) { .fd-facts { grid-template-columns: 1fr; } .fd strong { font-size: 20px; } .fd figcaption { font-size: 14px; } }
+
     .page-wrap { max-width: 1080px; margin: 0 auto; padding: 56px 48px 0; }
 
     .page-head { max-width: 720px; margin-bottom: 72px; }
@@ -96,10 +110,20 @@
       <img src="assets/nexivo-logo.png" alt="Nexivo" width="572" height="168">
     </a>
     <div class="nav__links">
+      <details class="nav__sub">
+        <summary class="nav__link">Co vyřešíme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="nav__panel">
+          <a class="nav__item" href="/poptavky"><strong>Utíkají vám poptávky</strong><small>Odpověď máte hotovou do minuty, i večer</small></a>
+          <a class="nav__item" href="/vic-casu"><strong>Nezbývá vám čas</strong><small>E-maily a termíny vám připraví agent</small></a>
+          <a class="nav__item" href="/penize"><strong>Nemáte přehled o penězích</strong><small>Tržby a faktury v mailu každé pondělí</small></a>
+          <a class="nav__item nav__item--quiz" href="/kviz?utm_source=web&amp;utm_campaign=menu"><strong>Nevíte, kde začít?</strong><small>Test zdarma, 7 otázek za 60 vteřin</small></a>
+        </div>
+      </details>
       <a class="nav__link" href="/#agenti">Agenti</a>
       <a class="nav__link" href="/#pro-koho">Pro koho</a>
       <a class="nav__link" href="/#jak-to-funguje">Jak to funguje</a>
       <a class="nav__link" href="/#faq">FAQ</a>
+      <a class="nav__link" href="/tym">O nás</a>
       <a class="nav__link nav__link--mobile-only" href="/klient">Přihlásit</a>
       <a class="nav__link nav__link--mobile-cta" href="/#ukazka">Domluvit ukázku</a>
     </div>
@@ -113,41 +137,51 @@
   </nav>
 
   <main>
-    <div class="page-wrap">
-      <header class="page-head">
-        <span class="page-eyebrow">Tým</span>
-        <h1 class="page-title">Dva zakladatelé. <em>Jeden cíl —&nbsp;méně rutiny, víc byznysu.</em></h1>
-        <p class="page-lead">Nexivo staví Roman a Nicolas Richter — jeden má na starosti obchod a vztahy s klienty, druhý technologii, která za nimi stojí.</p>
-      </header>
-    </div>
-
-    <div class="team-section-head">
-      <span class="team-section-label">Zakladatelé</span>
-    </div>
-    <div class="team-grid team-grid--founders">
-      <article class="team-card">
-        <span class="team-avatar">
-          <img src="assets/team/roman-richter.jpg" alt="Roman Richter" width="152" height="152" loading="lazy">
-        </span>
-        <div>
-          <h2 class="team-name">Roman Richter</h2>
-          <span class="team-role">Co-Founder &amp; Head of Sales</span>
+    <header class="hero hero--center">
+      <div class="hero__copy">
+        <span class="hero__eyebrow">Zakladatelé Nexiva</span>
+        <h1 class="hero__title"><span class="hero__line">Roman</span> <em class="hero__line">a <span class="hero__mark">Nicolas.</span></em></h1>
+        <p class="hero__sub">Dva bratři, jedna firma. Jeden s&nbsp;vámi probere, co vás brzdí. Druhý podle toho postaví agenta.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="/#ukazka">Domluvit ukázku
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#kdo-jsme">Poznejte nás</a>
         </div>
-      </article>
+      </div>
+      <div class="fd-photos">
+        <figure class="fd">
+          <img src="assets/team/roman-richter.jpg" alt="Roman Richter" width="480" height="480">
+          <figcaption><strong>Roman Richter</strong>Obchod a&nbsp;vztahy s&nbsp;klienty</figcaption>
+        </figure>
+        <figure class="fd">
+          <img src="assets/team/nicolas-richter.jpg" alt="Nicolas Richter" width="480" height="480">
+          <figcaption><strong>Nicolas Richter</strong>Technologie, která za agenty stojí</figcaption>
+        </figure>
+      </div>
+    </header>
 
-      <article class="team-card">
-        <span class="team-avatar">
-          <img src="assets/team/nicolas-richter.jpg" alt="Nicolas Richter" width="152" height="152" loading="lazy">
-        </span>
+    <section class="section section--tint" id="kdo-jsme">
+      <div class="lp-cols fd-cols">
         <div>
-          <h2 class="team-name">Nicolas Richter</h2>
-          <span class="team-role">Co-Founder &amp; CTO</span>
+          <span class="section__eyebrow">Kdo jsme</span>
+          <h2 class="section__title">Jeden mluví s&nbsp;vámi. <em>Druhý to postaví.</em></h2>
         </div>
-      </article>
-    </div>
+        <div class="fd-story">
+          <p>Nexivo jsme rozjeli v&nbsp;roce 2026. Stavíme AI agenty pro firmy, kde majitel po práci ještě sedí nad e-maily a&nbsp;odepisuje na poptávky.</p>
+          <p>Roman vede obchod. Zajímá ho, kde vám ve firmě utíká čas a&nbsp;peníze, a&nbsp;řekne vám i&nbsp;to, když agenta nepotřebujete.</p>
+          <p>Nicolas vede technologii. Agenta napojí na váš e-mail, kalendář a&nbsp;programy, které už používáte.</p>
+        </div>
+      </div>
+      <ul class="fd-facts">
+        <li><strong>2026</strong><span>Rok, kdy jsme Nexivo rozjeli.</span></li>
+        <li><strong>14 dní</strong><span>Nejpozději do té doby agenta spustíme.</span></li>
+        <li><strong>100 %</strong><span>Tolik vám vrátíme, když si to do 14 dní od zaplacení rozmyslíte.</span></li>
+      </ul>
+    </section>
 
-    <div class="team-section-head">
-      <span class="team-section-label">Klíčoví členové týmu</span>
+    <div class="team-section-head fd-team">
+      <span class="team-section-label">Další lidé v týmu</span>
     </div>
     <div class="team-grid team-grid--members">
       <article class="team-card">
@@ -219,7 +253,7 @@
     <div>
       <h2 class="footer__h">Firma</h2>
       <ul>
-        <li><a href="/tym">Tým</a></li>
+        <li><a href="/tym">O nás</a></li>
         <li><a href="/kariera">Kariéra</a></li>
         <li><a href="/kontakt">Kontakt</a></li>
       </ul>
@@ -245,10 +279,16 @@
           btn.setAttribute('aria-expanded', 'false');
         }
       });
-      nav.querySelectorAll('.nav__link').forEach(a => a.addEventListener('click', () => {
+      nav.querySelectorAll('a.nav__link, .nav__item').forEach(a => a.addEventListener('click', () => {
         nav.classList.remove('nav--open');
         btn.setAttribute('aria-expanded', 'false');
       }));
+      const sub = nav.querySelector('.nav__sub');
+      const closeSub = () => sub.removeAttribute('open');
+      document.addEventListener('click', e => { if (!sub.contains(e.target) || e.target.closest('.nav__item')) closeSub(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && sub.open) { closeSub(); sub.querySelector('summary').focus(); }
+      });
     })();
   </script>
 

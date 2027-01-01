@@ -24,8 +24,9 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── nabor.html                  ← Nábor cold callerů (nexivoai.cz/nabor): tmavý dotazník krok po kroku, 17 otázek, poslední = e-mail/telefon/Instagram;
 │                                  odesílá přes formsubmit.co na roman@nexivoai.cz, rozpracované odpovědi drží v localStorage, noindex
 ├── diktafon.html, diktafon.js, diktafon-docx.js ← Diktování knihy (nexivoai.cz/diktafon), noindex, za přístupovým kódem; server `api/diktafon.js`
-├── poptavky.html               ← Landing page podle problému „Utíkají vám poptávky“ (nexivoai.cz/poptavky), vzor pro další; místo na video = `data-video` na `.lp-video`
+├── poptavky.html, vic-casu.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); místo na video = `data-video` na `.lp-video`
 │                                  (bez videa se blok na nexivoai.cz sám odstraní)
+├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about; fotky z `assets/team/`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing
 ├── vercel.json                 ← cleanUrls + redirects
@@ -87,7 +88,7 @@ spotlight, mouse parallax were removed: Roman found trackpad control broken).
 - **Hero is fully static** (Roman's call): no reveal, split, parallax, float or tilt anywhere inside `header.hero`; `.hero__layers` (grid, orbs, chips ≥ 1240 px) are static decoration, `.hero__mark` underline is drawn statically. Only the `.taskdemo` internals animate.
 - Elements GSAP transforms must not have a CSS `transform` transition (see `transition-property` override)
 
-**Nav menu „Co vyřešíme“** (`details.nav__sub`, in `index.html` and `poptavky.html`): items by client problem. `/#agtab-<id>` opens that agent tab.
+**Nav menu „Co vyřešíme“** (`details.nav__sub`, same markup in every page with the full nav; change it everywhere): items by client problem. `/#agtab-<id>` opens that agent tab.
 Copy rule: agents prepare drafts and the client approves them, so never promise that replies are sent automatically.
 
 `/#ukazka` opens the booking modal on load (used by subpage nav CTAs).
