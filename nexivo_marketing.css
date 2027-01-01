@@ -2295,3 +2295,5 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .hero__video { width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 3vw, 36px); margin-top: clamp(16px, 3vw, 40px); }
 .hero__video .section__title { margin: 0; text-align: center; font-size: clamp(34px, 4.6vw, 58px); }
 .hero__video .lp-video { max-width: none; }
+.btn--hero { padding: 21px 36px; gap: 14px; font-size: 22.4px; }
+.btn--hero .icon { width: 22px; height: 22px; }
