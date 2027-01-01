@@ -27,6 +27,7 @@ No build system, no package manager. All files are standalone HTML with inline o
 ├── poptavky.html, vic-casu.html, bez-vas.html, penize.html ← Landing pages podle problému klienta (stejná struktura, texty se liší); video hned pod titulkem = `data-video` na `.lp-video`
 ├── lp-video.js                 ← Video na úvodní stránce, landing pages a /tym: samo se pustí bez zvuku, tlačítko „Zapnout zvuk“ ho pustí od začátku;
 │                                  bez `data-video` běží ukázkový klip `assets/video/ukazka.mp4` bez tlačítka (i na živém webu)
+│                                  `.lp-video--subs` = video s titulky dole, tlačítko zvuku je vpravo nahoře; úvodní stránka má `assets/video/uvod.mp4` (Roman, leden 2027)
 ├── tym.html                    ← Zakladatelé + tým (v menu „O nás“), vzor acquisition.com/about, stejné místo na video; fotky z `assets/team/`
 ├── nexivo_marketing.css        ← Shared CSS for all marketing pages
 ├── colors_and_type.css         ← Design tokens: colors, typography, spacing
