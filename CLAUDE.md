@@ -70,7 +70,7 @@ The "APPLE-STYLE LAYER" at the end of `nexivo_marketing.css` overrides the legac
 Positioning: Nexivo sells ONLY AI agents to service firms with 5+ employees. No prices on the site.
 
 Sections in order:
-- Hero (`.hero--center`: title with lime underline `.hero__mark` → sub → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.hero__video`: heading, company video `.lp-video` and CTA, like erevenue.cz)
+- Hero (`.hero--center`: title with lime underline `.hero__mark` → lead `.hero__sub--lead` → small line `.hero__note` → 1 CTA + quiz link `.hero__quiz` → `.hero__checks` trust row incl. guarantee link → `.hero__video`: heading, company video `.lp-video` and CTA, like erevenue.cz)
 - O majitelích (`#o-majitelich`, `.owners`, `.is-hidden` — show only once Nicolas's photo is in): small card under the company video, photo cut-out `assets/team/roman-majitel.webp` (transparent) + link to `/tym`. Nicolas is added as a second `.owners__photo` when his photo arrives
 - Agenti v akci (`#agenti`) — `[data-agtabs]`, 3 tabs (inquiries, calendar, report), one agent at a time: result + 3 bullets left, HTML mockup right, `[data-live]` animates when shown; tabs scroll sideways on mobile. Foot line = custom agents + price on request (`#pricing` id kept for old links)
 - Pro koho (`#pro-koho`) — construction firms first
