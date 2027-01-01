@@ -2320,3 +2320,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 }
 .hero--center .hero__sub--lead { margin-bottom: 12px; max-width: 760px; font-size: clamp(22px, 2.35vw, 30px); line-height: 1.4; color: var(--ink-1000); text-wrap: balance; }
 .hero__note { margin: 0 0 32px; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.5; color: var(--ink-500); text-wrap: balance; }
+
+.footer__social { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: 18px; border: 1px solid rgba(247, 245, 239, 0.22); border-radius: 50%; color: var(--bone-50); transition: background-color .2s, color .2s; }
+.footer__social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.footer__social:hover { background: var(--lime-500); color: var(--ink-1000); }
