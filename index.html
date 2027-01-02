@@ -224,6 +224,21 @@
   ]
 }
   </script>
+  <style>
+    #intro-film .intro-play:not([hidden]) {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:clamp(44px,7vw,72px); aspect-ratio:1; border-radius:50%;
+      display:grid; place-items:center; border:0; padding:0; cursor:pointer;
+      background:var(--lime-500); color:var(--ink-1000); box-shadow:0 6px 26px #0003;
+    }
+    .intro-play svg { width:52%; }
+    .intro-play span {
+      position:absolute; top:calc(100% + 9px); left:50%; transform:translateX(-50%);
+      white-space:nowrap; padding:9px 16px; border-radius:99px;
+      background:var(--ink-1000); color:white; font:600 clamp(13px,1.5vw,16px)/1.1 var(--font-sans);
+    }
+    .intro-play:hover,.intro-play:focus-visible { outline:3px solid white; outline-offset:3px; }
+  </style>
 </head>
 <body data-screen-label="Marketing Landing">
 
@@ -286,10 +301,12 @@
 
     <div class="hero__video">
       <h2 class="section__title">Kdo jsme <em>a&nbsp;co děláme.</em></h2>
-      <!-- Video: do data-video cesta k .mp4 (na šířku 16:9, s titulky). Prázdné = běží ukázkový klip assets/video/ukazka.mp4. -->
-      <div class="lp-video lp-video--subs" data-video="/assets/video/uvod.mp4" data-poster="/assets/video/uvod.jpg">
-        <span class="lp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <p><strong>Tady bude video</strong>Kdo jsme a co děláme</p>
+      <div class="lp-video" id="intro-film">
+        <video playsinline controls preload="none" poster="/assets/video/uvod-roman.webp" src="/assets/video/uvod.mp4" aria-label="Nexivo – kdo jsme a co děláme"></video>
+        <button type="button" class="intro-play" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5Z"/></svg>
+          <span>Přehrát video</span>
+        </button>
       </div>
       <a class="btn btn--primary" data-cta="calendly">Domluvit ukázku
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -962,6 +979,26 @@
       new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); }).observe(document.body);
     });
   </script>
-  <script src="lp-video.js"></script>
+  <script>
+    (() => {
+      const film = document.querySelector('#intro-film video');
+      const play = document.querySelector('#intro-film button');
+      film.controls = false;
+      play.hidden = false;
+      function start() {
+        if (play.hidden) return;
+        play.hidden = true;
+        film.muted = false;
+        film.controls = true;
+        film.play().catch(() => {
+          film.controls = false;
+          play.hidden = false;
+          play.focus({preventScroll:true});
+        });
+      }
+      play.addEventListener('click', start);
+      film.addEventListener('click', start);
+    })();
+  </script>
 </body>
 </html>
