@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kolik poptávek vám utíká? | Test za 60 sekund – Nexivo</title>
-  <meta name="description" content="Odpovězte na 7 otázek a zjistěte, kolik poptávek a peněz vám měsíčně utíká kvůli pomalé odpovědi. Zdarma, za 60 sekund.">
+  <title>Kolik může vaše firma ušetřit díky AI? | Test za 60 sekund – Nexivo</title>
+  <meta name="description" content="Odhadněte úsporu času a jeho hodnotu. Získejte tři konkrétní doporučení pro svou firmu.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://nexivoai.cz/kviz">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nexivoai.cz/kviz">
-  <meta property="og:title" content="Kolik poptávek vám utíká? Test za 60 sekund">
-  <meta property="og:description" content="7 otázek, osobní odhad a 3 konkrétní doporučení pro vaši firmu.">
+  <meta property="og:title" content="Kolik může vaše firma ušetřit díky AI? Test za 60 sekund">
+  <meta property="og:description" content="9 otázek, osobní odhad a 3 konkrétní doporučení pro vaši firmu.">
   <meta property="og:image" content="https://nexivoai.cz/brand/og-image.png?v=1">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Nexivo">
@@ -118,6 +118,15 @@
       .lp-consent { flex-direction: column; align-items: stretch; }
       .lp-consent__btns button { flex: 1; }
     }
+    .kz-big div,.kz-field {min-width:0}
+    .kz-big b {font-size:clamp(23px,4vw,31px);line-height:1.15;overflow-wrap:anywhere}
+    .kz details {margin:0 0 24px}
+    .kz summary {cursor:pointer;font-weight:600;margin-bottom:16px}
+    .kz .btn {max-width:100%;white-space:normal;text-align:center;height:auto;min-height:50px}
+    .kz button:disabled {opacity:.55;cursor:default}
+    #evening-row {margin-bottom:16px;font-size:14px}
+    #evening {font:inherit;background:white;padding:8px;border-radius:10px;margin:6px;border:1px solid var(--ink-100)}
+    @media(max-width:700px){.kz-big{grid-template-columns:1fr}.kz-opt{padding:10px 12px}.kz-next{padding:18px}.kz .btn{padding:14px;font-size:15px}.kz-teaser{flex-wrap:wrap}}
   </style>
 </head>
 <body data-screen-label="Kvíz">
@@ -131,14 +140,14 @@
     <!-- INTRO -->
     <section class="kz-step" data-step="intro">
       <span class="kz-eyebrow" data-c="eyebrow">Test pro majitele firem</span>
-      <h1 class="kz-title" data-c="title">Kolik poptávek vám <em>každý měsíc uteče?</em></h1>
-      <p class="kz-lead" data-c="sub">Odpovězte na 7 krátkých otázek. Spočítáme, kolik zakázek a peněz vás stojí pomalá odpověď, a dostanete 3 konkrétní doporučení pro vaši firmu.</p>
-      <button type="button" class="btn btn--primary" data-start>Spustit test
+      <h1 class="kz-title" data-c="title">Kolik peněz může vaše firma <em>ušetřit díky AI?</em></h1>
+      <p class="kz-lead" data-c="sub">Odpovězte na 9 krátkých otázek. Zjistíte, kolik času vám může AI ušetřit, jakou má tento čas hodnotu a které 3 úkoly se vyplatí řešit jako první.</p>
+      <button type="button" class="btn btn--primary" data-start>Spočítat potenciální úsporu
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
       <ul class="kz-meta">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Zabere 60 sekund</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Výsledek hned</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Výsledek po zadání kontaktu</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Zdarma</li>
       </ul>
     </section>
@@ -149,6 +158,8 @@
       <div class="kz-count"><span data-count></span><button type="button" class="kz-back" data-back>Zpět</button></div>
       <h2 class="kz-q" data-q tabindex="-1"></h2>
       <p class="kz-hint" data-hint></p>
+      <div id="evening-row" hidden><label for="evening">Kdo odpovídá večer? (nepovinné)</label>
+      <select id="evening"><option value="">Nevybráno</option><option value="ja">Já</option><option value="zamestnanec">Kolega</option><option value="nikdo">Nikdo</option></select></div>
       <div class="kz-opts" data-opts></div>
     </section>
 
@@ -156,13 +167,13 @@
     <section class="kz-step" data-step="contact" hidden>
       <div class="kz-bar" aria-hidden="true"><i style="width:100%"></i></div>
       <div class="kz-count"><span>Hotovo</span><button type="button" class="kz-back" data-back-contact>Zpět</button></div>
-      <h2 class="kz-q" tabindex="-1" data-contact-title>Váš výsledek je připravený</h2>
-      <p class="kz-hint">Kam vám ho máme poslat? Ukážeme ho hned tady a kolega vám ho rád krátce vysvětlí po telefonu.</p>
+      <h2 class="kz-q" tabindex="-1" data-contact-title>Vaše analýza je připravena</h2>
+      <p class="kz-hint">Po zadání jména a telefonu uvidíte odhad i 3 doporučení. Specialista z Nexiva vám může zavolat a výsledky s vámi projít.</p>
       <div class="kz-card">
-        <div class="kz-teaser"><b data-teaser>00 000 Kč</b><span>odhad peněz, které vám měsíčně utíkají v nevyřízených poptávkách</span></div>
+        <div class="kz-teaser"><b data-teaser>00 000 Kč</b><span>odhad měsíční hodnoty ušetřeného času</span></div>
         <form data-form novalidate>
           <div class="kz-row">
-            <div class="kz-field"><label for="kz-name">Jméno</label><input id="kz-name" name="name" autocomplete="name" required></div>
+            <div class="kz-field"><label for="kz-name">Jméno a příjmení</label><input id="kz-name" name="name" autocomplete="name" required></div>
             <div class="kz-field"><label for="kz-company">Firma <small>(nepovinné)</small></label><input id="kz-company" name="company" autocomplete="organization"></div>
           </div>
           <div class="kz-row">
@@ -171,7 +182,7 @@
           </div>
           <div class="kz-hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p class="kz-consent">Odesláním souhlasíte, že vás Nexivo kontaktuje ohledně výsledku testu. Údaje zpracováváme podle <a href="/gdpr" target="_blank">zásad ochrany osobních údajů</a>, nikomu je neprodáváme.</p>
-          <button type="submit" class="btn btn--primary kz-submit">Zobrazit můj výsledek</button>
+          <button type="submit" class="btn btn--primary kz-submit">Zobrazit výsledky zdarma</button>
           <p class="kz-error" role="alert" data-error></p>
         </form>
       </div>
@@ -179,25 +190,30 @@
 
     <!-- VÝSLEDEK -->
     <section class="kz-step" data-step="result" hidden>
-      <span class="kz-eyebrow">Váš výsledek</span>
-      <h2 class="kz-q" tabindex="-1" data-result-title></h2>
+      <span class="kz-eyebrow" data-sector></span>
+      <h2 class="kz-q" tabindex="-1" data-result-title>Kolik času vám může AI vrátit?</h2>
       <div class="kz-big">
-        <div><b data-r-leads></b><span>poptávek měsíčně odhadem odejde ke konkurenci, než stihnete odpovědět</span></div>
-        <div><b data-r-kc></b><span>měsíčně v zakázkách, o které tím přicházíte</span></div>
+        <div><b data-hours></b><span>ušetřeného času měsíčně</span></div>
+        <div><b data-month></b><span>hodnota času za měsíc</span></div>
+        <div><b data-year></b><span>hodnota času za rok</span></div>
+        <div><b data-extra></b><span>možný dodatečný obrat měsíčně</span></div>
       </div>
-      <p class="kz-note">Hrubý odhad z vašich odpovědí. Počítáme opatrně: s dolní hranicí hodnoty zakázky a s tím, že získáte jen každou šestou až sedmou poptávku.</p>
-      <h3 class="kz-q" style="font-size:26px;margin-bottom:16px">3 doporučení pro vás</h3>
-      <ol class="kz-recs" data-recs></ol>
-      <div class="kz-next">
-        <h3 data-next-title>Co teď?</h3>
-        <p data-next-text>Do 24 hodin (v pracovní dny) vám zavolá kolega z Nexiva a ukáže, jak by to u vás fungovalo. Nechcete čekat? Vyberte si termín sami, nebo si agenta rovnou vyzkoušejte.</p>
-        <div class="lp-cta">
-          <a class="btn btn--primary" data-cta="calendly">Vybrat termín ukázky
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="/vyzkouset" data-trial>Vyzkoušet 3 dny zdarma</a>
+      <p class="kz-note">Orientační scénář. Hodnotu času a obrat nesčítáme. Předpoklady si můžete upravit.</p>
+      <details>
+        <summary>Jak počítáme výsledek? Upravit odhad</summary>
+        <p class="kz-note" data-model></p>
+        <div class="kz-row">
+          <div class="kz-field"><label for="hourly">Hodnota hodiny v Kč</label><input id="hourly" type="number" min="0" max="100000" required value="400"></div>
+          <div class="kz-field"><label for="conversion">Poptávky proměněné v zakázky (%)</label><input id="conversion" type="number" min="0" max="100" required value="15"></div>
         </div>
+      </details>
+      <div class="kz-next">
+        <h3>Ověřte si úsporu na vlastní zakázce</h3>
+        <p>Za 30 minut spolu projdeme výsledky, ukážeme vám řešení na konkrétním příkladu z vaší firmy a odhadneme návratnost. Online a nezávazně.</p>
+        <a class="btn btn--primary" data-cta="calendly" href="https://calendly.com/romecrichter/nexivo">Získat AI audit zdarma</a>
       </div>
+      <h3 class="kz-q" style="font-size:26px;margin:28px 0 16px">3 doporučení pro vaši firmu</h3>
+      <ol class="kz-recs" data-recs></ol>
     </section>
   </main>
 
@@ -208,7 +224,7 @@
 
   <div id="booking-modal" class="bm" aria-hidden="true" inert>
     <div class="bm__backdrop"></div>
-    <div class="bm__panel" role="dialog" aria-modal="true" aria-label="Domluvit ukázku">
+    <div class="bm__panel" role="dialog" aria-modal="true" aria-label="Získat AI audit zdarma">
       <div class="bm__head">
         <img class="bm__brand" src="assets/nexivo-logo.png" alt="Nexivo" width="572" height="168">
         <button class="bm__close" aria-label="Zavřít"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -233,105 +249,158 @@
     var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
     // ── Koncepty z reklamy: /kviz?c=<klíč> mění úvod ────────────────
-    var CONCEPTS = {
-      zmeskane: { eyebrow: 'Test pro firmy, které nestíhají odpovídat', title: 'Kolik poptávek vám uteče, <em>než stihnete odpovědět?</em>' },
-      vecery: { eyebrow: 'Test pro majitele, kteří večer sedí nad e-maily', title: 'Kolik vás stojí, <em>že na všechno odpovídáte sami?</em>' },
-      konkurence: { eyebrow: 'Vaše konkurence už odpovídá do minuty', title: 'Kolik zakázek vám <em>bere rychlejší konkurence?</em>' }
-    };
-    var conceptKey = CONCEPTS[params.get('c')] ? params.get('c') : '';
-    if (conceptKey) $$('[data-c]').forEach(function (el) {
-      var v = CONCEPTS[conceptKey][el.getAttribute('data-c')]; if (v) el.innerHTML = v;
-    });
-
-    // ── Otázky (klíče musí sedět s n8n workflow nexivo-kviz) ────────
-    var Q = [
-      { key: 'obor', q: 'Čím se vaše firma zabývá?', opts: [['remeslo', 'Řemeslo nebo stavba'], ['sluzby', 'Služby pro firmy nebo lidi'], ['salon', 'Salon, zdraví, krása'], ['ubytovani', 'Ubytování nebo gastro'], ['eshop', 'E-shop nebo obchod'], ['jine', 'Něco jiného']] },
-      { key: 'objem', q: 'Kolik poptávek a dotazů vám přijde za týden?', hint: 'E-maily, formuláře, zprávy, telefony dohromady.', opts: [['0-5', 'Do 5'], ['5-15', '5 až 15'], ['15-40', '15 až 40'], ['40+', 'Víc než 40']] },
-      { key: 'rychlost', q: 'Jak rychle obvykle odpovíte na novou poptávku?', opts: [['hodina', 'Do hodiny'], ['den', 'Ještě ten den'], ['druhy', 'Druhý den nebo později'], ['ruzne', 'Různě, jak to stihnu']] },
-      { key: 'vecer', q: 'Kdo odpovídá večer a o víkendu?', opts: [['ja', 'Já, z mobilu nebo po večerech'], ['nikdo', 'Nikdo, počká to do pondělí'], ['zamestnanec', 'Máme na to člověka']] },
-      { key: 'hodnota', q: 'Kolik má průměrná zakázka?', opts: [['do5', 'Do 5 000 Kč'], ['5-20', '5 000 až 20 000 Kč'], ['20-100', '20 000 až 100 000 Kč'], ['100+', 'Přes 100 000 Kč']] },
-      { key: 'zdrzuje', q: 'Co vás v práci nejvíc zdržuje?', opts: [['emaily', 'Odpovídání na e-maily'], ['telefon', 'Telefony a dotazy'], ['nabidky', 'Psaní nabídek a kalkulací'], ['terminy', 'Domlouvání a přesouvání termínů']] },
-      { key: 'kdy', q: 'Kdy byste to chtěli řešit?', opts: [['hned', 'Co nejdřív'], ['mesic', 'Během měsíce'], ['rozhlizim', 'Zatím se jen rozhlížím']] }
+    const conceptKey = ['zmeskane','vecery','konkurence'].includes(params.get('c')) ? params.get('c') : '';
+    if (conceptKey) $('[data-c="eyebrow"]').textContent = conceptKey==='vecery'?'Méně večerů nad e-maily':'Rychlejší odpovědi na poptávky';
+    const Q = [
+      ['obor','V jakém oboru podnikáte?',[
+        ['remeslo','Stavebnictví a řemesla'],['klinika','Zdravotnictví a kliniky'],['prodej','Obchod a prodej'],['ubytovani','Ubytování a gastronomie'],['sluzby','Služby'],['eshop','E-commerce'],['jine','Jiný obor']]],
+      ['tym','Kolik máte zaměstnanců?', ['Podnikám sám','1–5','6–15','16–30','31–50','51 a více']],
+      ['problemy','Co vás ve firmě nejvíc trápí?',[
+        ['emaily','Příliš mnoho administrativy'],['poptavky','Pomalé odpovědi zákazníkům'],['dotazy','Časté dotazy zaměstnanců'],['report','Chybí mi přehled o výkonu firmy'],['terminy','Chaos v úkolech a termínech'],['naklady','Vysoké personální náklady'],['rozvoj','Málo času na rozvoj firmy']]],
+      ['minuty','Kolik času denně trávíte administrativou?',[[0,'Žádný'],[15,'Méně než 30 minut'],[45,'30–59 minut'],[90,'1 až necelé 2 hodiny'],[180,'2 až 4 hodiny'],[270,'Přes 4 hodiny']]],
+      ['mesicne','Kolik nových poptávek dostanete za měsíc?',[[0,'Žádné'],[5,'1–10'],[20,'11–30'],[65,'31–100'],[200,'101–300'],[301,'Více než 300']]],
+      ['reakce','Jak rychle odpovídáte na novou poptávku?',[
+        ['rychle','Do 15 minut'],['hodina','Za 16–60 minut'],['den','Později, ale ještě tentýž den'],['druhy','Další den nebo později'],['ruzne','Některé nestíháme vůbec'],['bez','Poptávky nevyřizujeme']]],
+      ['cena','Jaká je průměrná hodnota zakázky?',[[2500,'Do 5 000 Kč'],[12500,'5 001–20 000 Kč'],[35000,'20 001–50 000 Kč'],[75000,'50 001–100 000 Kč'],[300000,'100 001–500 000 Kč'],[500000,'Nad 500 000 Kč'],[0,'Nevím nebo se mě to netýká']]],
+      ['nabor','Plánujete v příštích 6 měsících nábor?', ['Už aktivně hledáme','Pravděpodobně ano','Zvažujeme to kvůli množství práce','Neplánujeme']],
+      ['kdy','Kdy chcete začít využívat AI ve firmě?', [['hned','Co nejdřív'],['mesic','Do měsíce'],['ctvrtleti','Za 2–3 měsíce'],['rozhlizim','Zatím zjišťuji možnosti']]]
     ];
-    var answers = {};
-    var idx = 0;
-
+    const answers = {problemy:[]};
+    let idx = 0, pending;
     function show(step) {
-      $$('.kz-step').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== step; });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      $$('.kz-step').forEach(s => s.hidden = s.dataset.step !== step);
+      window.scrollTo(0,0);
+    }
+    function advance() {
+      clearTimeout(pending);
+      if (idx === Q.length - 1) toContact();
+      else { idx++; renderQ(); }
     }
     function renderQ() {
-      var item = Q[idx];
-      $('[data-count]').textContent = 'Otázka ' + (idx + 1) + ' ze ' + Q.length;
-      $('.kz-step[data-step="quiz"] .kz-bar i').style.width = (idx / Q.length * 100) + '%';
-      $('[data-q]').textContent = item.q;
-      $('[data-hint]').textContent = item.hint || '';
-      $('[data-hint]').hidden = !item.hint;
-      var box = $('[data-opts]');
-      box.innerHTML = '';
-      item.opts.forEach(function (o, i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'kz-opt';
-        b.setAttribute('aria-pressed', answers[item.key] === o[0] ? 'true' : 'false');
-        b.innerHTML = '<b>' + String.fromCharCode(65 + i) + '</b>';
-        b.appendChild(document.createTextNode(o[1]));
-        b.addEventListener('click', function () { pick(item.key, o[0], b); });
-        box.appendChild(b);
+      window.scrollTo(0,0);
+      const [key,title,options] = Q[idx], multi = key === 'problemy';
+      $('[data-count]').textContent = 'Otázka ' + (idx+1) + ' z 9';
+      $('[data-step="quiz"] .kz-bar i').style.width = ((idx+1)/9*100)+'%';
+      $('[data-q]').textContent = title;
+      $('[data-hint]').hidden = !multi;
+      $('[data-hint]').textContent = multi ? 'Vyberte jednu nebo více možností.' : '';
+      const box = $('[data-opts]');
+      $('#evening-row').hidden=key!=='reakce';
+      box.replaceChildren();
+      const next = document.createElement('button');
+      next.className = 'btn btn--primary';
+      next.textContent = 'Pokračovat';
+      next.disabled = !answers.problemy.length;
+      next.onclick = advance;
+      options.forEach((opt,i)=>{
+        const [v,label] = Array.isArray(opt) ? opt : [opt,opt];
+        const b = document.createElement('button');
+        b.type='button'; b.className='kz-opt';
+        const badge=document.createElement('b');
+        b.append(badge,label);
+        function paint(){
+          const selected = multi ? answers[key].includes(v) : answers[key]===v;
+          b.setAttribute('aria-pressed',String(selected));
+          badge.textContent=multi ? (selected?'✓':'+') : String.fromCharCode(65+i);
+        }
+        paint();
+        b.onclick=()=>{
+          if(multi){
+            const set=new Set(answers[key]);
+            if(!set.delete(v)) set.add(v);
+            answers[key]=Array.from(set);
+            next.disabled=!set.size;
+            paint();
+          } else {
+            answers[key]=v;
+            $$('.kz-opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+            clearTimeout(pending);
+            pending=setTimeout(advance,180);
+          }
+        };
+        box.append(b);
       });
-      $('[data-q]').focus({ preventScroll: true });
+      if(multi) box.append(next);
+      $('[data-q]').focus({preventScroll:true});
     }
-    function pick(key, val, btn) {
-      answers[key] = val;
-      $$('.kz-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
-      setTimeout(function () {
-        if (idx < Q.length - 1) { idx++; renderQ(); }
-        else { toContact(); }
-      }, 220);
+    $('[data-start]').onclick=()=>{
+      track('trackCustom','QuizStart',{concept:conceptKey||'none'});
+      show('quiz');renderQ();
+    };
+    $('[data-back]').onclick=()=>{
+      clearTimeout(pending);
+      if(idx){ idx--;renderQ(); } else show('intro');
+    };
+    $('[data-back-contact]').onclick=()=>{show('quiz');renderQ();};
+    function estimate(a,rate=400,conversion=15){
+      const hours = a.minuty*20/60;
+      const share = {rychle:0,hodina:0,den:0.03,druhy:0.06,ruzne:0.1,bez:0}[a.reakce];
+      const volume = a.mesicne*share;
+      return {hours:[hours*.2,hours*.4],monthly:[hours*.2*rate,hours*.4*rate],
+        annual:[hours*.2*rate*12,hours*.4*rate*12],opportunities:volume,
+        turnover:[0,volume*a.cena*conversion/100],rate,conversion,share};
     }
-    $('[data-start]').addEventListener('click', function () {
-      track('trackCustom', 'QuizStart', { concept: conceptKey || 'none' });
-      show('quiz'); renderQ();
-    });
-    $('[data-back]').addEventListener('click', function () {
-      if (idx > 0) { idx--; renderQ(); } else { show('intro'); }
-    });
-    $('[data-back-contact]').addEventListener('click', function () { show('quiz'); renderQ(); });
-
-    // ── Odhad (stejný vzorec jako v n8n) ────────────────────────────
-    function estimate(a) {
-      var weekly = { '0-5': 3, '5-15': 10, '15-40': 25, '40+': 50 }[a.objem] || 0;
-      var loss = ({ hodina: 0.05, den: 0.15, druhy: 0.3, ruzne: 0.25 }[a.rychlost] || 0) + ({ nikdo: 0.1, ja: 0.05 }[a.vecer] || 0);
-      var value = { do5: 1500, '5-20': 5000, '20-100': 20000, '100+': 100000 }[a.hodnota] || 0;
-      var leads = Math.round(weekly * 4.3 * loss);
-      return { leads: leads, kc: Math.round(leads * 0.15 * value / 1000) * 1000 };
+    // Preserve legacy categories for the existing n8n flow. Exact selections travel separately.
+    function legacy(a){
+      const w=a.mesicne/4.3;
+      return {obor:({klinika:'salon',prodej:'eshop'})[a.obor]||a.obor,
+        objem:w<=5?'0-5':w<=15?'5-15':w<=40?'15-40':'40+',
+        rychlost:({rychle:'hodina',bez:'ruzne'})[a.reakce]||a.reakce,
+        vecer:$('#evening').value,
+        hodnota:!a.cena?'':a.cena<=5000?'do5':a.cena<=20000?'5-20':a.cena<=100000?'20-100':'100+',
+        zdrzuje:a.problemy.includes('terminy')?'terminy':a.problemy.includes('emaily')?'emaily':a.problemy[0],
+        kdy:a.kdy==='ctvrtleti'?'rozhlizim':a.kdy};
     }
-    var fmt = function (n) { return n.toLocaleString('cs-CZ'); };
-
-    function toContact() {
-      track('trackCustom', 'QuizComplete', { concept: conceptKey || 'none' });
+    function toContact(){
+      track('trackCustom','QuizComplete',{concept:conceptKey||'none'});
       show('contact');
-      $('[data-contact-title]').focus({ preventScroll: true });
-      setTimeout(function () { $('#kz-name').focus(); }, 400);
+      $('[data-contact-title]').focus({preventScroll:true});
     }
-
-    // ── Doporučení podle odpovědí ───────────────────────────────────
-    function recommendations(a) {
-      var r = [];
-      if (a.rychlost !== 'hodina' || a.vecer === 'nikdo') r.push(['Odpovídejte do 5 minut, i večer', 'Kdo odpoví první, má největší šanci na zakázku. AI agent pošle zákazníkovi odpověď s otázkami a volnými termíny do minuty. Vy jen schválíte.']);
-      if (a.vecer === 'ja') r.push(['Vraťte si večery', 'Agent připraví odpovědi na poptávky i běžné e-maily za vás. Místo hodiny psaní večer jen projdete koncepty a kliknete „Odeslat“.']);
-      var by = {
-        emaily: ['Přestaňte psát stejné e-maily pořád dokola', 'Většina dotazů se opakuje. Agent je pozná, odpoví podle informací o vaší firmě a na vás nechá jen to, co opravdu potřebuje vás.'],
-        telefon: ['Méně telefonů během práce', 'Chat na webu a automatické odpovědi vyřeší běžné dotazy písemně. Telefon pak zvoní jen u věcí, které stojí za to.'],
-        nabidky: ['Nabídka za minuty, ne za večer', 'Agent z poptávky vytáhne, co zákazník chce, a připraví návrh nabídky podle vašeho ceníku. Vy ho jen zkontrolujete.'],
-        terminy: ['Termíny bez telefonování sem a tam', 'Zákazník dostane rovnou volné termíny z vašeho kalendáře, vybere si a agent mu den předem připomene schůzku.']
+    function recommendations(a){
+      const example={remeslo:'poptávku na zaměření a fotky stavby',klinika:'žádost o termín návštěvy',prodej:'dotaz na cenu a dostupnost',ubytovani:'dotaz na rezervaci',sluzby:'žádost o nacenění služby',eshop:'dotaz na stav objednávky',jine:'dotaz zákazníka'}[a.obor];
+      const library={
+        emaily:['Příprava e-mailů','Nechte AI připravit odpověď na '+example+'. Vy jen zkontrolujete údaje a potvrdíte odeslání.'],
+        poptavky:['Rychlejší reakce na poptávky','Agent zpracuje '+example+', vyžádá si chybějící údaje a navrhne další krok.'],
+        dotazy:['Asistent pro tým','Zpřístupněte postupy a ceníky na jednom místě. Asistent odpoví podle vašich dokumentů a nejasnosti předá odpovědné osobě.'],
+        report:['Týdenní přehled','Nechte si každé pondělí shrnout nové zakázky, nevyřízené požadavky a faktury po splatnosti.'],
+        terminy:['Správa termínů','Propojte kalendář s e-mailem. Agent navrhne volné časy, zapíše potvrzený termín a připomene ho klientovi.'],
+        naklady:['Rozbor opakované práce','Týden měřte čas přepisování údajů. Na jednom procesu ověřte, kolik práce lze převzít před dalším náborem.'],
+        rozvoj:['Denní plán pro majitele','AI seřadí zprávy podle naléhavosti a oddělí rozhodnutí, která vyžadují vás, od běžných úkolů.'],
+        follow:['Připomenutí nabídek','Pošlete si denně přehled nabídek bez odpovědi a návrhy následných zpráv pro klienty.']
       };
-      if (by[a.zdrzuje]) r.push(by[a.zdrzuje]);
-      r.push(['Mějte přehled o každé poptávce', 'Všechny poptávky na jednom místě, s tím, kdo odpověděl a co dál. Žádná se neztratí v e-mailu ani v hlavě.']);
-      r.push(['Připomínejte se zákazníkům, kteří neodpověděli', 'Často rozhodne až druhý nebo třetí kontakt. Agent se zákazníkovi slušně ozve znovu, abyste nemuseli hlídat, komu napsat.']);
-      return r.slice(0, 3);
+      const keys=[...a.problemy];
+      if(a.nabor!=='Neplánujeme') keys.push('naklady');
+      if(estimate(a).opportunities>0) keys.push('poptavky','follow');
+      if(a.tym!=='Podnikám sám') keys.push('dotazy');
+      keys.push('emaily','terminy','report','rozvoj');
+      return [...new Set(keys)].slice(0,3).map(k=>library[k]);
     }
-
+    function refresh(){
+      const e=estimate(answers,$('#hourly').valueAsNumber,$('#conversion').valueAsNumber);
+      const fmt=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:1});
+      function range(pair,unit){
+        return [...new Set(pair.map(fmt))].join('–')+' '+unit;
+      }
+      $('[data-hours]').textContent=range(e.hours,'h');
+      $('[data-month]').textContent=range(e.monthly,'Kč');
+      $('[data-year]').textContent=range(e.annual,'Kč');
+      $('[data-extra]').textContent=answers.cena?range(e.turnover,'Kč'):'Bez odhadu';
+      $('[data-model]').textContent='Počítáme s '+answers.minuty+' minutami administrativy denně, 20 pracovními dny a modelovou úsporou 20–40 % tohoto času. Hodnota času není hotovostní úspora. Pro obrat počítáme s tím, že díky rychlejší odpovědi znovu oslovíte až '+fmt(e.share*100)+' % z '+answers.mesicne+' měsíčních poptávek. '+(answers.cena?'Používáme hodnotu zakázky '+fmt(answers.cena)+' Kč a níže uvedenou konverzi.':'Bez hodnoty zakázky obrat neodhadujeme.')+' Čísla zastupují vybraná pásma. Jde o scénář před náklady na AI, nikoli garantovaný výsledek.';
+    }
+    function showResult(){
+      const sector=Q[0][2].find(o=>o[0]===answers.obor)[1];
+      $('[data-sector]').textContent=sector+' · '+answers.tym;
+      $('[data-recs]').replaceChildren();
+      recommendations(answers).forEach(([title,desc])=>{
+        const li=document.createElement('li'),wrap=document.createElement('div'),b=document.createElement('strong');
+        b.textContent=title; wrap.append(b,desc);li.append(wrap);$('[data-recs]').append(li);
+      });
+      refresh(); show('result');
+      $('[data-result-title]').focus({preventScroll:true});
+    }
+    ['#hourly','#conversion'].forEach(id=>$(id).oninput=()=>{
+      if($('#hourly').checkValidity()&&$('#conversion').checkValidity()) refresh();
+    });
     // ── Odeslání ────────────────────────────────────────────────────
     var form = $('[data-form]');
     var errBox = $('[data-error]');
@@ -351,7 +420,7 @@
         name: name, phone: phone, email: email,
         company: String(data.get('company') || '').trim(),
         website: String(data.get('website') || ''),
-        answers: answers, c: conceptKey,
+        answers: legacy(answers), audit: {version:2, selections:answers, labels:Object.fromEntries(Q.map(([key,,opts])=>[key,opts.filter(o=>[].concat(answers[key]).includes(Array.isArray(o)?o[0]:o)).map(o=>Array.isArray(o)?o[1]:o).join(', ')])), estimate:estimate(answers)}, c: conceptKey,
         utm: { source: params.get('utm_source') || '', campaign: params.get('utm_campaign') || '', content: params.get('utm_content') || '' },
         test: params.get('test') === '1'
       };
@@ -360,47 +429,13 @@
         .then(function (res) {
           if (!res.ok) throw new Error(res.j.error || 'Odeslání se nepovedlo.');
           track('track', 'Lead', { content_name: 'kviz-' + (conceptKey || 'none') });
-          showResult(name);
+          showResult();
         })
         .catch(function (err) {
-          btn.disabled = false; btn.textContent = 'Zobrazit můj výsledek';
+          btn.disabled = false; btn.textContent = 'Zobrazit výsledky zdarma';
           errBox.textContent = (err && err.message && err.message.indexOf('Vyplňte') === 0) ? err.message : 'Nepodařilo se odeslat. Zkuste to prosím znovu, nebo nám zavolejte.';
         });
     });
-
-    function showResult(name) {
-      var est = estimate(answers);
-      var first = name.split(/\s+/)[0];
-      $('[data-result-title]').textContent = est.leads > 0
-        ? first + ', tady je, kolik vám utíká'
-        : first + ', odpovídáte rychle. Tady je, kde ještě ušetřit';
-      $('[data-r-leads]').textContent = fmt(est.leads);
-      $('[data-r-kc]').textContent = '~' + fmt(est.kc) + ' Kč';
-      var ol = $('[data-recs]');
-      ol.innerHTML = '';
-      recommendations(answers).forEach(function (r) {
-        var li = document.createElement('li');
-        var wrap = document.createElement('div');
-        var s = document.createElement('strong'); s.textContent = r[0];
-        wrap.appendChild(s); wrap.appendChild(document.createTextNode(r[1]));
-        li.appendChild(wrap); ol.appendChild(li);
-      });
-      if (answers.kdy === 'rozhlizim') {
-        $('[data-next-title]').textContent = 'Chcete to vidět v praxi?';
-        $('[data-next-text]').textContent = 'Nikam nespěcháte, chápeme. Nejrychleji si uděláte obrázek, když si agenta 3 dny zdarma vyzkoušíte na vlastních poptávkách.';
-      }
-      show('result');
-      $('[data-result-title]').focus({ preventScroll: true });
-    }
-
-    // Teaser: číslo rozmazané, ať je důvod vyplnit kontakt
-    $('[data-teaser]').textContent = '00 000 Kč';
-
-    // ── UTM do trialu ───────────────────────────────────────────────
-    var pass = new URLSearchParams();
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'].forEach(function (k) { if (params.get(k)) pass.set(k, params.get(k)); });
-    pass.set('c', 'kviz');
-    $$('[data-trial]').forEach(function (a) { a.href = '/vyzkouset?' + pass.toString(); });
 
     // ── Meta Pixel jen se souhlasem ─────────────────────────────────
     var KEY = 'nexivo-consent-marketing';
@@ -445,11 +480,11 @@
       if (!initialized) {
         initialized = true;
         var init = function () {
-          var u = window.CALENDLY_URL + '?utm_source=meta&utm_campaign=kviz-' + (conceptKey || 'none')
+          var u = window.CALENDLY_URL + '?utm_source=' + encodeURIComponent(params.get('utm_source')||'web') + '&utm_campaign=kviz-' + (conceptKey || 'audit')
             + '&name=' + encodeURIComponent($('#kz-name').value) + '&email=' + encodeURIComponent($('#kz-email').value);
           window.Calendly.initInlineWidget({ url: u, parentElement: $('#booking-inline') });
         };
-        if (window.Calendly) init(); else window.addEventListener('load', init, { once: true });
+        if (window.Calendly) init(); else { close(); initialized=false; window.location.assign(window.CALENDLY_URL); return; }
       }
       setTimeout(function () { closeBtn.focus(); }, 50);
     }
